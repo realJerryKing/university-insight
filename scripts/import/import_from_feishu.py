@@ -79,7 +79,7 @@ def calculate_potential_score(employee):
     if isinstance(hire_date, str):
         try:
             hire_date = datetime.strptime(hire_date, '%Y-%m-%d').date()
-        except:
+        except (ValueError, TypeError):
             hire_date = date(2023, 1, 1)
     
     years = (date.today() - hire_date).days / 365.25

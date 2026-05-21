@@ -7,7 +7,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUTPUT_PATH = os.path.join(BASE_DIR, "高校信息检索", "data", "rankings.csv")
+OUTPUT_PATH = os.path.join(BASE_DIR, "data", "rankings.csv")
 
 TARGET_GRADES = {"A+", "A", "A-", "B+"}
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Data integrity validation for 高校信息检索 Skill."""
+"""Data integrity validation for University Insight."""
 
 import json
 import csv
@@ -8,7 +8,7 @@ import sys
 import os
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "高校信息检索", "data")
+DATA_DIR = os.path.join(BASE_DIR, "data")
 
 errors = []
 warnings = []

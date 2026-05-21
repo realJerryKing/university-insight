@@ -1,0 +1,5 @@
+# Core dependencies
+pyyaml>=6.0
+
+# Optional dependencies for crawling (not required for basic usage)
+# playwright>=1.40.0

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 生成排名脚本
-用法：python scripts/人才排名/generate_rankings.py --input <db> --output <db>
+用法：python skills/人才排名/scripts/generate_rankings.py --input <db> --output <db>
 """
 
 import argparse
 import sqlite3
 import json
+import statistics
 from datetime import datetime
 
 
@@ -15,11 +16,10 @@ def calculate_university_rankings(metrics_db, output_db):
     conn = sqlite3.connect(metrics_db)
     cursor = conn.cursor()
     
-    # 获取所有高校和岗位类型的组合
+    # 获取所有高校和岗位类型的组合（不使用 STDEV，改用 Python 计算）
     cursor.execute('''
         SELECT university, position_type, 
                AVG(composite_score) as avg_score,
-               STDEV(composite_score) as std_score,
                COUNT(*) as sample_size
         FROM employee_metrics
         GROUP BY university, position_type
@@ -60,7 +60,15 @@ def calculate_university_rankings(metrics_db, output_db):
     ''')
     
     # 处理每个组合
-    for university, position_type, avg_score, std_score, sample_size in results:
+    for university, position_type, avg_score, sample_size in results:
+        # 使用 Python 计算标准差
+        cursor.execute('''
+            SELECT composite_score FROM employee_metrics
+            WHERE university = ? AND position_type = ?
+        ''', (university, position_type))
+        scores = [row[0] for row in cursor.fetchall()]
+        std_score = statistics.stdev(scores) if len(scores) > 1 else 0
+        
         # 计算置信度
         confidence = min(1.0, sample_size / 50)
         
