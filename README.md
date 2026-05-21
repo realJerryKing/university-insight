@@ -202,7 +202,7 @@ python scripts/import/import_employee_data.py --input <file>
 python scripts/generate_report.py --type overall --top 10
 
 # 备份数据
-python scripts/backup/backup_data.py
+python scripts/backup_data.py
 
 # 恢复数据
 python scripts/backup/restore_data.py --backup <backup_dir>

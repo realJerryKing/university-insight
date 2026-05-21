@@ -36,7 +36,7 @@ def check_scores():
 
 
 def check_admission():
-    db_path = SKILL_ROOT.parent / "择校分析" / "data" / "admission.db"
+    db_path = SKILL_ROOT / "skills" / "择校分析" / "data" / "admission.db"
     conn = sqlite3.connect(db_path)
     c = conn.cursor()
     c.execute("SELECT year, COUNT(*) FROM admission_ratio GROUP BY year ORDER BY year")

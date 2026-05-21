@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = SKILL_ROOT.parent / "择校分析" / "data" / "admission.db"
+DB_PATH = SKILL_ROOT / "skills" / "择校分析" / "data" / "admission.db"
 
 
 def import_admission(json_path):

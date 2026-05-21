@@ -13,7 +13,7 @@ from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = SKILL_ROOT / "data"
-REF_DIR = SKILL_ROOT / "references"
+REF_DIR = SKILL_ROOT / "skills" / "高校信息检索" / "references"
 
 class ValidationReport:
     def __init__(self):
@@ -246,7 +246,7 @@ def check_scores_db(report):
 
 
 def check_admission_db(report):
-    db_path = SKILL_ROOT.parent / "择校分析" / "data" / "admission.db"
+    db_path = SKILL_ROOT / "skills" / "择校分析" / "data" / "admission.db"
     if not db_path.exists():
         report.warn("admission.db", "择校分析数据文件不存在")
         return
