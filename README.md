@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/MRLMRML/university-insight/main/docs/banner.svg" alt="University Insight Banner" width="100%">
-
 # 🎓 University Insight
 
 **高校信息 + 人才分析 + 排名洞察的一站式解决方案**
