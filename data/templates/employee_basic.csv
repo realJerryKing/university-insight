@@ -1,4 +1,6 @@
-employee_id,university,major,degree,hire_date,department,position,position_type
-EMP001,清华大学,计算机科学与技术,硕士,2023-07-01,技术部,软件工程师,技术类
-EMP002,北京大学,软件工程,本科,2022-09-01,技术部,前端工程师,技术类
-EMP003,浙江大学,人工智能,博士,2021-03-15,算法部,算法工程师,技术类
+employee_id,university,major,degree,hire_date,department,position,position_type,ability_score,ai_capability_score,performance_score,potential_score,culture_fit_score,business_contribution_score
+EMP001,清华大学,计算机科学与技术,硕士,2023-07-01,技术部,软件工程师,技术类,85,78,90,82,88,75
+EMP002,北京大学,软件工程,本科,2022-09-01,技术部,前端工程师,技术类,80,75,85,78,82,70
+EMP003,浙江大学,人工智能,博士,2021-03-15,算法部,算法工程师,技术类,92,88,95,90,85,80
+EMP004,复旦大学,金融学,硕士,2023-01-10,金融部,产品经理,产品类,78,72,82,76,80,75
+EMP005,上海交通大学,设计学,本科,2022-06-01,设计部,UI设计师,设计类,82,70,78,75,85,68

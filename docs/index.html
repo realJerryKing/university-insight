@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Insight - 数据看板</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f8f9fc;
+    --card: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #6b7280;
+    --border: rgba(0,0,0,0.08);
+    --accent: #6366f1;
+    --accent-light: rgba(99,102,241,0.1);
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .header {
+    padding: 80px 0 60px;
+    text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+  }
+
+  .header h1 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header p {
+    font-size: 18px;
+    color: var(--text-secondary);
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 32px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .stat-number {
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    margin-bottom: 24px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .skill-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+  }
+
+  .skill-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .skill-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .data-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-item:last-child {
+    border-bottom: none;
+  }
+
+  .data-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .data-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 100px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #a855f7);
+    border-radius: 100px;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .status-ok {
+    background: rgba(34,197,94,0.1);
+    color: var(--success);
+  }
+
+  .status-warning {
+    background: rgba(245,158,11,0.1);
+    color: var(--warning);
+  }
+
+  .status-missing {
+    background: rgba(239,68,68,0.1);
+    color: #ef4444;
+  }
+
+  .footer {
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr; }
+    .data-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <h1>University Insight</h1>
+    <p>高校信息 + 人才分析 + 排名洞察</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">📊 数据概览</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">323+</div>
+        <div class="stat-label">高校覆盖</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1483</div>
+        <div class="stat-label">学科评估</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">功能 Skills</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">30</div>
+        <div class="stat-label">查询类型</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">🎯 功能 Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🏛️</div>
+        <div class="skill-name">高校信息检索</div>
+        <div class="skill-desc">通用查询：学科实力、大学排名、就业质量、科研水平、师资力量、学术会议、竞赛赛事、实验室、留学费用</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📚</div>
+        <div class="skill-name">择校分析</div>
+        <div class="skill-desc">学生场景：考研难度评估、性价比择校推荐、分数线参考、调剂方向建议</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💼</div>
+        <div class="skill-name">校招助手</div>
+        <div class="skill-desc">HR 专用：目标校筛选、校招策略报告、招聘 ROI 估算、毕业生流向分析</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🏆</div>
+        <div class="skill-name">人才排名</div>
+        <div class="skill-desc">人才分析：人才画像匹配、结果导向排名、JD 解析、多维对比分析</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">📈 数据状态</h2>
+    <div class="card">
+      <div class="card-title">数据文件</div>
+      <div class="data-grid">
+        <div>
+          <div class="data-item">
+            <span class="data-label">中国高校</span>
+            <span class="data-value">148 所</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">国际高校</span>
+            <span class="data-value">175 所</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">学科评估</span>
+            <span class="data-value">1483 条</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">大学排名</span>
+            <span class="data-value">239 条</span>
+          </div>
+        </div>
+        <div>
+          <div class="data-item">
+            <span class="data-label">学术会议</span>
+            <span class="data-value">50 个</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">竞赛赛事</span>
+            <span class="data-value">48 个</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">实验室</span>
+            <span class="data-value">56 个</span>
+          </div>
+          <div class="data-item">
+            <span class="data-label">录取分数线</span>
+            <span class="data-value">504 条</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">人才排名数据</div>
+      <div class="data-item">
+        <span class="data-label">员工指标</span>
+        <span class="status-badge status-missing">未导入</span>
+      </div>
+      <div class="data-item">
+        <span class="data-label">排名数据</span>
+        <span class="status-badge status-missing">未生成</span>
+      </div>
+      <p style="margin-top: 16px; font-size: 14px; color: var(--text-secondary);">
+        💡 首次使用需要导入员工数据，请参考文档完成数据导入
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">📥 数据导入</h2>
+    <div class="card">
+      <div class="card-title">导入步骤</div>
+      <div class="data-item">
+        <span class="data-label">1. 准备数据文件</span>
+        <span class="data-value">CSV / Excel / JSON</span>
+      </div>
+      <div class="data-item">
+        <span class="data-label">2. 告诉 Agent 文件路径</span>
+        <span class="data-value">本地文件或飞书链接</span>
+      </div>
+      <div class="data-item">
+        <span class="data-label">3. Agent 自动处理</span>
+        <span class="data-value">验证、计算、脱敏、存储</span>
+      </div>
+      <div class="data-item">
+        <span class="data-label">4. 生成排名</span>
+        <span class="data-value">综合排名 / 按岗位排名</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>
+      <a href="https://github.com/MRLMRML/university-insight">GitHub</a> · 
+      <a href="https://github.com/MRLMRML/university-insight/blob/main/LICENSE">MIT License</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
