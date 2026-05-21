@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🎓 University Insight
+# 🎓 全球高校洞察系统
 
-**高校信息 + 人才分析 + 排名洞察的一站式解决方案**
+**覆盖 323+ 高校 · 4 大功能模块 · 结果导向排名的 AI Agent 高校情报 + 人才分析系统**
 
-覆盖 323+ 高校 · 4 大功能模块 · 结果导向排名
+[![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/MRLMRML/JerryKing-s-Trove)
 
 [![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-blue.svg)](https://github.com/sst/opencode)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-purple.svg)](https://docs.anthropic.com/en/docs/claude-code)
@@ -20,9 +20,15 @@
 
 ---
 
+## 📢 关联项目
+
+> 💡 本项目是 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的**升级版**，在原有 3 个 Skill 的基础上新增了**人才排名**功能，支持基于企业内部数据的结果导向高校排名。
+
+---
+
 ## ✨ 特性
 
-- **100% 兼容** — 完整包含 university-info-skill 的所有数据和能力
+- **100% 兼容** — 完整包含 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的所有数据和能力
 - **人才排名** — 基于企业内部数据的结果导向高校排名
 - **JD 解析** — 自然语言输入，自动解析岗位需求
 - **多维指标** — 6 个一级指标，覆盖专业能力、AI 能力、潜力等
