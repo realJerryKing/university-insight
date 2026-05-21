@@ -1,0 +1,4 @@
+employee_id,university,major,degree,hire_date,department,position,position_type
+EMP001,清华大学,计算机科学与技术,硕士,2023-07-01,技术部,软件工程师,技术类
+EMP002,北京大学,软件工程,本科,2022-09-01,技术部,前端工程师,技术类
+EMP003,浙江大学,人工智能,博士,2021-03-15,算法部,算法工程师,技术类

@@ -1,0 +1,765 @@
+{
+  "说明": "QS 2026 学科排名",
+  "数据来源": "QS World University Rankings by Subject 2026",
+  "更新日期": "2026-04-28",
+  "学科排名": {
+    "计算机科学": [
+      {
+        "rank": 1,
+        "university": "Massachusetts Institute of Technology",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 98.5
+      },
+      {
+        "rank": 3,
+        "university": "Carnegie Mellon University",
+        "country": "美国",
+        "score": 97.8
+      },
+      {
+        "rank": 4,
+        "university": "University of California, Berkeley",
+        "country": "美国",
+        "score": 97.2
+      },
+      {
+        "rank": 5,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 96.5
+      },
+      {
+        "rank": 6,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 96.0
+      },
+      {
+        "rank": 7,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 95.5
+      },
+      {
+        "rank": 8,
+        "university": "ETH Zurich",
+        "country": "瑞士",
+        "score": 95.0
+      },
+      {
+        "rank": 9,
+        "university": "National University of Singapore",
+        "country": "新加坡",
+        "score": 94.5
+      },
+      {
+        "rank": 10,
+        "university": "University of Toronto",
+        "country": "加拿大",
+        "score": 94.0
+      },
+      {
+        "rank": 11,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 93.5
+      },
+      {
+        "rank": 12,
+        "university": "Princeton University",
+        "country": "美国",
+        "score": 93.0
+      },
+      {
+        "rank": 13,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 92.5
+      },
+      {
+        "rank": 14,
+        "university": "University of Edinburgh",
+        "country": "英国",
+        "score": 92.0
+      },
+      {
+        "rank": 15,
+        "university": "Nanyang Technological University",
+        "country": "新加坡",
+        "score": 91.5
+      },
+      {
+        "rank": 16,
+        "university": "University of Washington",
+        "country": "美国",
+        "score": 91.0
+      },
+      {
+        "rank": 17,
+        "university": "Imperial College London",
+        "country": "英国",
+        "score": 90.5
+      },
+      {
+        "rank": 18,
+        "university": "Georgia Institute of Technology",
+        "country": "美国",
+        "score": 90.0
+      },
+      {
+        "rank": 19,
+        "university": "University of Illinois Urbana-Champaign",
+        "country": "美国",
+        "score": 89.5
+      },
+      {
+        "rank": 20,
+        "university": "Cornell University",
+        "country": "美国",
+        "score": 89.0
+      },
+      {
+        "rank": 26,
+        "university": "上海交通大学",
+        "country": "中国",
+        "score": 87.0
+      },
+      {
+        "rank": 30,
+        "university": "浙江大学",
+        "country": "中国",
+        "score": 86.0
+      }
+    ],
+    "工程与技术": [
+      {
+        "rank": 1,
+        "university": "Massachusetts Institute of Technology",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 98.0
+      },
+      {
+        "rank": 3,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 97.0
+      },
+      {
+        "rank": 4,
+        "university": "ETH Zurich",
+        "country": "瑞士",
+        "score": 96.5
+      },
+      {
+        "rank": 5,
+        "university": "National University of Singapore",
+        "country": "新加坡",
+        "score": 96.0
+      },
+      {
+        "rank": 6,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 95.5
+      },
+      {
+        "rank": 7,
+        "university": "University of California, Berkeley",
+        "country": "美国",
+        "score": 95.0
+      },
+      {
+        "rank": 8,
+        "university": "Imperial College London",
+        "country": "英国",
+        "score": 94.5
+      },
+      {
+        "rank": 9,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 94.0
+      },
+      {
+        "rank": 10,
+        "university": "Nanyang Technological University",
+        "country": "新加坡",
+        "score": 93.5
+      },
+      {
+        "rank": 11,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 93.0
+      },
+      {
+        "rank": 15,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 91.0
+      }
+    ],
+    "电气电子": [
+      {
+        "rank": 1,
+        "university": "Massachusetts Institute of Technology",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 98.0
+      },
+      {
+        "rank": 3,
+        "university": "University of California, Berkeley",
+        "country": "美国",
+        "score": 97.0
+      },
+      {
+        "rank": 4,
+        "university": "ETH Zurich",
+        "country": "瑞士",
+        "score": 96.5
+      },
+      {
+        "rank": 5,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 96.0
+      },
+      {
+        "rank": 6,
+        "university": "National University of Singapore",
+        "country": "新加坡",
+        "score": 95.5
+      },
+      {
+        "rank": 7,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 95.0
+      },
+      {
+        "rank": 8,
+        "university": "Imperial College London",
+        "country": "英国",
+        "score": 94.5
+      },
+      {
+        "rank": 9,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 94.0
+      },
+      {
+        "rank": 10,
+        "university": "Nanyang Technological University",
+        "country": "新加坡",
+        "score": 93.5
+      },
+      {
+        "rank": 16,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 91.0
+      }
+    ],
+    "机械工程": [
+      {
+        "rank": 1,
+        "university": "Massachusetts Institute of Technology",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 98.0
+      },
+      {
+        "rank": 3,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 97.0
+      },
+      {
+        "rank": 4,
+        "university": "ETH Zurich",
+        "country": "瑞士",
+        "score": 96.5
+      },
+      {
+        "rank": 5,
+        "university": "University of California, Berkeley",
+        "country": "美国",
+        "score": 96.0
+      },
+      {
+        "rank": 6,
+        "university": "Imperial College London",
+        "country": "英国",
+        "score": 95.5
+      },
+      {
+        "rank": 7,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 95.0
+      },
+      {
+        "rank": 8,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 94.5
+      },
+      {
+        "rank": 9,
+        "university": "National University of Singapore",
+        "country": "新加坡",
+        "score": 94.0
+      },
+      {
+        "rank": 10,
+        "university": "Georgia Institute of Technology",
+        "country": "美国",
+        "score": 93.5
+      },
+      {
+        "rank": 14,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 91.5
+      }
+    ],
+    "数据科学与人工智能": [
+      {
+        "rank": 1,
+        "university": "Massachusetts Institute of Technology",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 98.5
+      },
+      {
+        "rank": 3,
+        "university": "Carnegie Mellon University",
+        "country": "美国",
+        "score": 97.8
+      },
+      {
+        "rank": 4,
+        "university": "University of California, Berkeley",
+        "country": "美国",
+        "score": 97.2
+      },
+      {
+        "rank": 5,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 96.5
+      },
+      {
+        "rank": 6,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 96.0
+      },
+      {
+        "rank": 7,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 95.5
+      },
+      {
+        "rank": 8,
+        "university": "ETH Zurich",
+        "country": "瑞士",
+        "score": 95.0
+      },
+      {
+        "rank": 9,
+        "university": "National University of Singapore",
+        "country": "新加坡",
+        "score": 94.5
+      },
+      {
+        "rank": 10,
+        "university": "University of Toronto",
+        "country": "加拿大",
+        "score": 94.0
+      },
+      {
+        "rank": 18,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 91.0
+      },
+      {
+        "rank": 19,
+        "university": "上海交通大学",
+        "country": "中国",
+        "score": 90.5
+      }
+    ],
+    "商业与管理": [
+      {
+        "rank": 1,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "London Business School",
+        "country": "英国",
+        "score": 98.0
+      },
+      {
+        "rank": 3,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 97.0
+      },
+      {
+        "rank": 4,
+        "university": "INSEAD",
+        "country": "法国",
+        "score": 96.5
+      },
+      {
+        "rank": 5,
+        "university": "Massachusetts Institute of Technology",
+        "country": "美国",
+        "score": 96.0
+      },
+      {
+        "rank": 6,
+        "university": "University of Pennsylvania",
+        "country": "美国",
+        "score": 95.5
+      },
+      {
+        "rank": 7,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 95.0
+      },
+      {
+        "rank": 8,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 94.5
+      },
+      {
+        "rank": 9,
+        "university": "Columbia University",
+        "country": "美国",
+        "score": 94.0
+      },
+      {
+        "rank": 10,
+        "university": "HEC Paris",
+        "country": "法国",
+        "score": 93.5
+      }
+    ],
+    "医学": [
+      {
+        "rank": 1,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 98.5
+      },
+      {
+        "rank": 3,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 97.8
+      },
+      {
+        "rank": 4,
+        "university": "Johns Hopkins University",
+        "country": "美国",
+        "score": 97.2
+      },
+      {
+        "rank": 5,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 96.5
+      },
+      {
+        "rank": 6,
+        "university": "University of California, San Francisco",
+        "country": "美国",
+        "score": 96.0
+      },
+      {
+        "rank": 7,
+        "university": "Karolinska Institute",
+        "country": "瑞典",
+        "score": 95.5
+      },
+      {
+        "rank": 8,
+        "university": "University of Toronto",
+        "country": "加拿大",
+        "score": 95.0
+      },
+      {
+        "rank": 9,
+        "university": "University of Melbourne",
+        "country": "澳大利亚",
+        "score": 94.5
+      },
+      {
+        "rank": 10,
+        "university": "Yale University",
+        "country": "美国",
+        "score": 94.0
+      }
+    ],
+    "自然科学": [
+      {
+        "rank": 1,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "Massachusetts Institute of Technology",
+        "country": "美国",
+        "score": 98.5
+      },
+      {
+        "rank": 3,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 97.8
+      },
+      {
+        "rank": 4,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 97.2
+      },
+      {
+        "rank": 5,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 96.5
+      },
+      {
+        "rank": 6,
+        "university": "California Institute of Technology",
+        "country": "美国",
+        "score": 96.0
+      },
+      {
+        "rank": 7,
+        "university": "ETH Zurich",
+        "country": "瑞士",
+        "score": 95.5
+      },
+      {
+        "rank": 8,
+        "university": "University of California, Berkeley",
+        "country": "美国",
+        "score": 95.0
+      },
+      {
+        "rank": 9,
+        "university": "Princeton University",
+        "country": "美国",
+        "score": 94.5
+      },
+      {
+        "rank": 10,
+        "university": "National University of Singapore",
+        "country": "新加坡",
+        "score": 94.0
+      },
+      {
+        "rank": 12,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 93.0
+      },
+      {
+        "rank": 13,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 92.5
+      }
+    ],
+    "法学": [
+      {
+        "rank": 1,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 98.5
+      },
+      {
+        "rank": 3,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 97.8
+      },
+      {
+        "rank": 4,
+        "university": "Yale University",
+        "country": "美国",
+        "score": 97.2
+      },
+      {
+        "rank": 5,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 96.5
+      },
+      {
+        "rank": 6,
+        "university": "London School of Economics",
+        "country": "英国",
+        "score": 96.0
+      },
+      {
+        "rank": 7,
+        "university": "Columbia University",
+        "country": "美国",
+        "score": 95.5
+      },
+      {
+        "rank": 8,
+        "university": "University of Chicago",
+        "country": "美国",
+        "score": 95.0
+      },
+      {
+        "rank": 9,
+        "university": "New York University",
+        "country": "美国",
+        "score": 94.5
+      },
+      {
+        "rank": 10,
+        "university": "University of Melbourne",
+        "country": "澳大利亚",
+        "score": 94.0
+      },
+      {
+        "rank": 14,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 91.5
+      },
+      {
+        "rank": 17,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 90.5
+      }
+    ],
+    "教育学": [
+      {
+        "rank": 1,
+        "university": "UCL Institute of Education",
+        "country": "英国",
+        "score": 100
+      },
+      {
+        "rank": 2,
+        "university": "Harvard University",
+        "country": "美国",
+        "score": 98.0
+      },
+      {
+        "rank": 3,
+        "university": "Stanford University",
+        "country": "美国",
+        "score": 97.0
+      },
+      {
+        "rank": 4,
+        "university": "University of Oxford",
+        "country": "英国",
+        "score": 96.5
+      },
+      {
+        "rank": 5,
+        "university": "University of Cambridge",
+        "country": "英国",
+        "score": 96.0
+      },
+      {
+        "rank": 6,
+        "university": "University of Toronto",
+        "country": "加拿大",
+        "score": 95.5
+      },
+      {
+        "rank": 7,
+        "university": "University of Melbourne",
+        "country": "澳大利亚",
+        "score": 95.0
+      },
+      {
+        "rank": 8,
+        "university": "University of Hong Kong",
+        "country": "中国香港",
+        "score": 94.5
+      },
+      {
+        "rank": 9,
+        "university": "北京大学",
+        "country": "中国",
+        "score": 94.0
+      },
+      {
+        "rank": 10,
+        "university": "University of Michigan",
+        "country": "美国",
+        "score": 93.5
+      },
+      {
+        "rank": 20,
+        "university": "清华大学",
+        "country": "中国",
+        "score": 89.0
+      }
+    ]
+  }
+}

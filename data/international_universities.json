@@ -1,0 +1,7543 @@
+{
+  "说明": "国际高校数据 - QS World University Rankings 2026",
+  "数据来源": "QS/THE/ARWU/US News",
+  "更新日期": "2026-04-28",
+  "数据时效": {
+    "qs排名": "2026",
+    "the排名": "2026",
+    "arwu排名": "2025"
+  },
+  "高校": [
+    {
+      "name": "Massachusetts Institute of Technology",
+      "name_cn": "麻省理工学院",
+      "abbreviation": [
+        "MIT"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Cambridge, MA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 1,
+        "the_2026": 3,
+        "arwu_2025": 4
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "物理",
+        "数学"
+      ],
+      "enrollment": {
+        "total": 11800,
+        "international_ratio": "34%"
+      },
+      "admission": {
+        "acceptance_rate": "~4%",
+        "avg_gpa": "3.9-4.0",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 107000
+      },
+      "website": "https://www.mit.edu"
+    },
+    {
+      "name": "Stanford University",
+      "name_cn": "斯坦福大学",
+      "abbreviation": [
+        "斯坦福"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Stanford, CA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 2,
+        "the_2026": 4,
+        "arwu_2025": 2
+      },
+      "strengths": [
+        "计算机科学",
+        "工程",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 17680,
+        "international_ratio": "24%"
+      },
+      "admission": {
+        "acceptance_rate": "~4%",
+        "avg_gpa": "3.9-4.0",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 105000
+      },
+      "website": "https://www.stanford.edu"
+    },
+    {
+      "name": "Harvard University",
+      "name_cn": "哈佛大学",
+      "abbreviation": [
+        "哈佛"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Cambridge, MA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 4,
+        "the_2026": 1,
+        "arwu_2025": 1
+      },
+      "strengths": [
+        "法学",
+        "医学",
+        "商学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 23731,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.9-4.0",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 100000
+      },
+      "website": "https://www.harvard.edu"
+    },
+    {
+      "name": "California Institute of Technology",
+      "name_cn": "加州理工学院",
+      "abbreviation": [
+        "Caltech"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Pasadena, CA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 6,
+        "the_2026": 7,
+        "arwu_2025": 9
+      },
+      "strengths": [
+        "物理",
+        "工程",
+        "计算机科学",
+        "化学"
+      ],
+      "enrollment": {
+        "total": 2240,
+        "international_ratio": "33%"
+      },
+      "admission": {
+        "acceptance_rate": "~6%",
+        "avg_gpa": "3.9-4.0",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 105000
+      },
+      "website": "https://www.caltech.edu"
+    },
+    {
+      "name": "Princeton University",
+      "name_cn": "普林斯顿大学",
+      "abbreviation": [
+        "普林斯顿"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Princeton, NJ",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 7,
+        "the_2026": 6,
+        "arwu_2025": 6
+      },
+      "strengths": [
+        "数学",
+        "物理",
+        "计算机科学",
+        "经济学"
+      ],
+      "enrollment": {
+        "total": 8478,
+        "international_ratio": "24%"
+      },
+      "admission": {
+        "acceptance_rate": "~6%",
+        "avg_gpa": "3.9-4.0",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 95000
+      },
+      "website": "https://www.princeton.edu"
+    },
+    {
+      "name": "Yale University",
+      "name_cn": "耶鲁大学",
+      "abbreviation": [
+        "耶鲁"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "New Haven, CT",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 10,
+        "the_2026": 8,
+        "arwu_2025": 11
+      },
+      "strengths": [
+        "法学",
+        "人文",
+        "艺术",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 14776,
+        "international_ratio": "22%"
+      },
+      "admission": {
+        "acceptance_rate": "~6%",
+        "avg_gpa": "3.9-4.0",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 90000
+      },
+      "website": "https://www.yale.edu"
+    },
+    {
+      "name": "Columbia University",
+      "name_cn": "哥伦比亚大学",
+      "abbreviation": [
+        "哥大"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "New York, NY",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 12,
+        "the_2026": 11,
+        "arwu_2025": 8
+      },
+      "strengths": [
+        "新闻学",
+        "法学",
+        "国际关系",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 33776,
+        "international_ratio": "36%"
+      },
+      "admission": {
+        "acceptance_rate": "~6%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 92000
+      },
+      "website": "https://www.columbia.edu"
+    },
+    {
+      "name": "University of Pennsylvania",
+      "name_cn": "宾夕法尼亚大学",
+      "abbreviation": [
+        "宾大",
+        "UPenn"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Philadelphia, PA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 13,
+        "the_2026": 13,
+        "arwu_2025": 15
+      },
+      "strengths": [
+        "商学",
+        "医学",
+        "法学",
+        "工程"
+      ],
+      "enrollment": {
+        "total": 28210,
+        "international_ratio": "22%"
+      },
+      "admission": {
+        "acceptance_rate": "~8%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "极难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 95000
+      },
+      "website": "https://www.upenn.edu"
+    },
+    {
+      "name": "Cornell University",
+      "name_cn": "康奈尔大学",
+      "abbreviation": [
+        "康奈尔"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Ithaca, NY",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 14,
+        "the_2026": 14,
+        "arwu_2025": 12
+      },
+      "strengths": [
+        "工程",
+        "酒店管理",
+        "农业",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 25898,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~11%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 90000
+      },
+      "website": "https://www.cornell.edu"
+    },
+    {
+      "name": "Duke University",
+      "name_cn": "杜克大学",
+      "abbreviation": [
+        "杜克"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Durham, NC",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 16,
+        "the_2026": 16,
+        "arwu_2025": 22
+      },
+      "strengths": [
+        "医学",
+        "法学",
+        "商学",
+        "公共政策"
+      ],
+      "enrollment": {
+        "total": 17620,
+        "international_ratio": "21%"
+      },
+      "admission": {
+        "acceptance_rate": "~8%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 88000
+      },
+      "website": "https://www.duke.edu"
+    },
+    {
+      "name": "Johns Hopkins University",
+      "name_cn": "约翰霍普金斯大学",
+      "abbreviation": [
+        "JHU"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Baltimore, MD",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 17,
+        "the_2026": 15,
+        "arwu_2025": 16
+      },
+      "strengths": [
+        "医学",
+        "公共卫生",
+        "国际关系",
+        "工程"
+      ],
+      "enrollment": {
+        "total": 28890,
+        "international_ratio": "23%"
+      },
+      "admission": {
+        "acceptance_rate": "~11%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 85000
+      },
+      "website": "https://www.jhu.edu"
+    },
+    {
+      "name": "Northwestern University",
+      "name_cn": "西北大学",
+      "abbreviation": [
+        "西北"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Evanston, IL",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 18,
+        "the_2026": 18,
+        "arwu_2025": 24
+      },
+      "strengths": [
+        "新闻学",
+        "商学",
+        "工程",
+        "表演艺术"
+      ],
+      "enrollment": {
+        "total": 22404,
+        "international_ratio": "21%"
+      },
+      "admission": {
+        "acceptance_rate": "~9%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 85000
+      },
+      "website": "https://www.northwestern.edu"
+    },
+    {
+      "name": "Brown University",
+      "name_cn": "布朗大学",
+      "abbreviation": [
+        "布朗"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Providence, RI",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 19,
+        "the_2026": 19,
+        "arwu_2025": 35
+      },
+      "strengths": [
+        "计算机科学",
+        "应用数学",
+        "经济学",
+        "文学"
+      ],
+      "enrollment": {
+        "total": 10696,
+        "international_ratio": "20%"
+      },
+      "admission": {
+        "acceptance_rate": "~8%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 82000
+      },
+      "website": "https://www.brown.edu"
+    },
+    {
+      "name": "Dartmouth College",
+      "name_cn": "达特茅斯学院",
+      "abbreviation": [
+        "达特茅斯"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Hanover, NH",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 20,
+        "the_2026": 20,
+        "arwu_2025": 40
+      },
+      "strengths": [
+        "商学",
+        "工程",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 6761,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~9%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 85000
+      },
+      "website": "https://www.dartmouth.edu"
+    },
+    {
+      "name": "Rice University",
+      "name_cn": "莱斯大学",
+      "abbreviation": [
+        "莱斯"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Houston, TX",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 21,
+        "the_2026": 21,
+        "arwu_2025": 45
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "音乐",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 4247,
+        "international_ratio": "27%"
+      },
+      "admission": {
+        "acceptance_rate": "~11%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 82000
+      },
+      "website": "https://www.rice.edu"
+    },
+    {
+      "name": "Vanderbilt University",
+      "name_cn": "范德堡大学",
+      "abbreviation": [
+        "范德堡"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Nashville, TN",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 22,
+        "the_2026": 22,
+        "arwu_2025": 50
+      },
+      "strengths": [
+        "医学",
+        "教育",
+        "法学",
+        "工程"
+      ],
+      "enrollment": {
+        "total": 13798,
+        "international_ratio": "14%"
+      },
+      "admission": {
+        "acceptance_rate": "~11%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 80000
+      },
+      "website": "https://www.vanderbilt.edu"
+    },
+    {
+      "name": "University of Notre Dame",
+      "name_cn": "圣母大学",
+      "abbreviation": [
+        "圣母"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Notre Dame, IN",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 23,
+        "the_2026": 23,
+        "arwu_2025": 55
+      },
+      "strengths": [
+        "商学",
+        "法学",
+        "工程",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 12809,
+        "international_ratio": "13%"
+      },
+      "admission": {
+        "acceptance_rate": "~15%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 78000
+      },
+      "website": "https://www.nd.edu"
+    },
+    {
+      "name": "Georgetown University",
+      "name_cn": "乔治城大学",
+      "abbreviation": [
+        "乔治城"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Washington, DC",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 24,
+        "the_2026": 24,
+        "arwu_2025": 60
+      },
+      "strengths": [
+        "国际关系",
+        "法学",
+        "商学",
+        "外交"
+      ],
+      "enrollment": {
+        "total": 19872,
+        "international_ratio": "18%"
+      },
+      "admission": {
+        "acceptance_rate": "~15%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 78000
+      },
+      "website": "https://www.georgetown.edu"
+    },
+    {
+      "name": "Emory University",
+      "name_cn": "埃默里大学",
+      "abbreviation": [
+        "埃默里"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Atlanta, GA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 25,
+        "the_2026": 25,
+        "arwu_2025": 65
+      },
+      "strengths": [
+        "医学",
+        "商学",
+        "法学",
+        "公共卫生"
+      ],
+      "enrollment": {
+        "total": 15488,
+        "international_ratio": "19%"
+      },
+      "admission": {
+        "acceptance_rate": "~19%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 76000
+      },
+      "website": "https://www.emory.edu"
+    },
+    {
+      "name": "Carnegie Mellon University",
+      "name_cn": "卡内基梅隆大学",
+      "abbreviation": [
+        "CMU"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Pittsburgh, PA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 26,
+        "the_2026": 26,
+        "arwu_2025": 28
+      },
+      "strengths": [
+        "计算机科学",
+        "人工智能",
+        "机器人",
+        "戏剧"
+      ],
+      "enrollment": {
+        "total": 16763,
+        "international_ratio": "44%"
+      },
+      "admission": {
+        "acceptance_rate": "~15%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 100000
+      },
+      "website": "https://www.cmu.edu"
+    },
+    {
+      "name": "University of Virginia",
+      "name_cn": "弗吉尼亚大学",
+      "abbreviation": [
+        "UVA"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Charlottesville, VA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 27,
+        "the_2026": 27,
+        "arwu_2025": 70
+      },
+      "strengths": [
+        "法学",
+        "商学",
+        "人文",
+        "工程"
+      ],
+      "enrollment": {
+        "total": 25628,
+        "international_ratio": "12%"
+      },
+      "admission": {
+        "acceptance_rate": "~24%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 72000
+      },
+      "website": "https://www.virginia.edu"
+    },
+    {
+      "name": "University of California, Los Angeles",
+      "name_cn": "加州大学洛杉矶分校",
+      "abbreviation": [
+        "UCLA"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Los Angeles, CA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 28,
+        "the_2026": 17,
+        "arwu_2025": 14
+      },
+      "strengths": [
+        "电影",
+        "医学",
+        "心理学",
+        "工程"
+      ],
+      "enrollment": {
+        "total": 45900,
+        "international_ratio": "16%"
+      },
+      "admission": {
+        "acceptance_rate": "~14%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 78000
+      },
+      "website": "https://www.ucla.edu"
+    },
+    {
+      "name": "University of California, Berkeley",
+      "name_cn": "加州大学伯克利分校",
+      "abbreviation": [
+        "UCB",
+        "Berkeley"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Berkeley, CA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 29,
+        "the_2026": 9,
+        "arwu_2025": 5
+      },
+      "strengths": [
+        "计算机科学",
+        "工程",
+        "化学",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 45307,
+        "international_ratio": "17%"
+      },
+      "admission": {
+        "acceptance_rate": "~17%",
+        "avg_gpa": "3.8-3.9",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 95000
+      },
+      "website": "https://www.berkeley.edu"
+    },
+    {
+      "name": "University of California, San Diego",
+      "name_cn": "加州大学圣地亚哥分校",
+      "abbreviation": [
+        "UCSD"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "San Diego, CA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 30,
+        "the_2026": 30,
+        "arwu_2025": 18
+      },
+      "strengths": [
+        "生物",
+        "工程",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 42046,
+        "international_ratio": "22%"
+      },
+      "admission": {
+        "acceptance_rate": "~34%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 75000
+      },
+      "website": "https://www.ucsd.edu"
+    },
+    {
+      "name": "University of California, Davis",
+      "name_cn": "加州大学戴维斯分校",
+      "abbreviation": [
+        "UCD"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Davis, CA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 31,
+        "the_2026": 31,
+        "arwu_2025": 30
+      },
+      "strengths": [
+        "农业",
+        "兽医",
+        "生物",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 40050,
+        "international_ratio": "18%"
+      },
+      "admission": {
+        "acceptance_rate": "~46%",
+        "avg_gpa": "3.6-3.7",
+        "toefl_min": 80,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 68000
+      },
+      "website": "https://www.ucdavis.edu"
+    },
+    {
+      "name": "University of California, San Francisco",
+      "name_cn": "加州大学旧金山分校",
+      "abbreviation": [
+        "UCSF"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "San Francisco, CA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 32,
+        "the_2026": 32,
+        "arwu_2025": 20
+      },
+      "strengths": [
+        "医学",
+        "药学",
+        "生物",
+        "护理"
+      ],
+      "enrollment": {
+        "total": 3100,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~25%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": true,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 85000
+      },
+      "website": "https://www.ucsf.edu"
+    },
+    {
+      "name": "University of Michigan",
+      "name_cn": "密歇根大学",
+      "abbreviation": [
+        "密歇根",
+        "UMich"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Ann Arbor, MI",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 33,
+        "the_2026": 22,
+        "arwu_2025": 23
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "法学"
+      ],
+      "enrollment": {
+        "total": 48090,
+        "international_ratio": "16%"
+      },
+      "admission": {
+        "acceptance_rate": "~23%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 78000
+      },
+      "website": "https://umich.edu"
+    },
+    {
+      "name": "Georgia Institute of Technology",
+      "name_cn": "佐治亚理工学院",
+      "abbreviation": [
+        "Georgia Tech",
+        "Gatech"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Atlanta, GA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 34,
+        "the_2026": 33,
+        "arwu_2025": 35
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "设计"
+      ],
+      "enrollment": {
+        "total": 43859,
+        "international_ratio": "28%"
+      },
+      "admission": {
+        "acceptance_rate": "~21%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 82000
+      },
+      "website": "https://www.gatech.edu"
+    },
+    {
+      "name": "University of Illinois Urbana-Champaign",
+      "name_cn": "伊利诺伊大学厄巴纳-香槟分校",
+      "abbreviation": [
+        "UIUC"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Champaign, IL",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 35,
+        "the_2026": 34,
+        "arwu_2025": 26
+      },
+      "strengths": [
+        "计算机科学",
+        "工程",
+        "商学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 56403,
+        "international_ratio": "24%"
+      },
+      "admission": {
+        "acceptance_rate": "~60%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 78000
+      },
+      "website": "https://www.illinois.edu"
+    },
+    {
+      "name": "Purdue University",
+      "name_cn": "普渡大学",
+      "abbreviation": [
+        "普渡"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "West Lafayette, IN",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 36,
+        "the_2026": 35,
+        "arwu_2025": 40
+      },
+      "strengths": [
+        "工程",
+        "农业",
+        "航天",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 50884,
+        "international_ratio": "22%"
+      },
+      "admission": {
+        "acceptance_rate": "~60%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 88,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 72000
+      },
+      "website": "https://www.purdue.edu"
+    },
+    {
+      "name": "University of Texas at Austin",
+      "name_cn": "德克萨斯大学奥斯汀分校",
+      "abbreviation": [
+        "UT Austin"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Austin, TX",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 37,
+        "the_2026": 36,
+        "arwu_2025": 30
+      },
+      "strengths": [
+        "商学",
+        "工程",
+        "计算机科学",
+        "法学"
+      ],
+      "enrollment": {
+        "total": 52384,
+        "international_ratio": "12%"
+      },
+      "admission": {
+        "acceptance_rate": "~32%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 75000
+      },
+      "website": "https://www.utexas.edu"
+    },
+    {
+      "name": "University of Wisconsin-Madison",
+      "name_cn": "威斯康星大学麦迪逊分校",
+      "abbreviation": [
+        "威斯康星"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Madison, WI",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 38,
+        "the_2026": 37,
+        "arwu_2025": 28
+      },
+      "strengths": [
+        "工程",
+        "农业",
+        "医学",
+        "教育"
+      ],
+      "enrollment": {
+        "total": 47932,
+        "international_ratio": "14%"
+      },
+      "admission": {
+        "acceptance_rate": "~57%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 70000
+      },
+      "website": "https://www.wisc.edu"
+    },
+    {
+      "name": "University of Maryland",
+      "name_cn": "马里兰大学",
+      "abbreviation": [
+        "马里兰"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "College Park, MD",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 39,
+        "the_2026": 38,
+        "arwu_2025": 45
+      },
+      "strengths": [
+        "计算机科学",
+        "工程",
+        "商学",
+        "新闻学"
+      ],
+      "enrollment": {
+        "total": 41200,
+        "international_ratio": "12%"
+      },
+      "admission": {
+        "acceptance_rate": "~49%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 72000
+      },
+      "website": "https://www.umd.edu"
+    },
+    {
+      "name": "Ohio State University",
+      "name_cn": "俄亥俄州立大学",
+      "abbreviation": [
+        "OSU"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Columbus, OH",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 40,
+        "the_2026": 39,
+        "arwu_2025": 50
+      },
+      "strengths": [
+        "商学",
+        "工程",
+        "医学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 61677,
+        "international_ratio": "12%"
+      },
+      "admission": {
+        "acceptance_rate": "~53%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 88,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 68000
+      },
+      "website": "https://www.osu.edu"
+    },
+    {
+      "name": "Pennsylvania State University",
+      "name_cn": "宾夕法尼亚州立大学",
+      "abbreviation": [
+        "Penn State"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "University Park, PA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 41,
+        "the_2026": 40,
+        "arwu_2025": 55
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "地球科学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 46810,
+        "international_ratio": "14%"
+      },
+      "admission": {
+        "acceptance_rate": "~56%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 88,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 68000
+      },
+      "website": "https://www.psu.edu"
+    },
+    {
+      "name": "University of North Carolina",
+      "name_cn": "北卡罗来纳大学教堂山分校",
+      "abbreviation": [
+        "UNC"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Chapel Hill, NC",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 42,
+        "the_2026": 41,
+        "arwu_2025": 30
+      },
+      "strengths": [
+        "公共卫生",
+        "新闻学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 31656,
+        "international_ratio": "8%"
+      },
+      "admission": {
+        "acceptance_rate": "~23%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 68000
+      },
+      "website": "https://www.unc.edu"
+    },
+    {
+      "name": "Virginia Tech",
+      "name_cn": "弗吉尼亚理工学院",
+      "abbreviation": [
+        "VT"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Blacksburg, VA",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 43,
+        "the_2026": 42,
+        "arwu_2025": 60
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "建筑",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 38294,
+        "international_ratio": "14%"
+      },
+      "admission": {
+        "acceptance_rate": "~65%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 88,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 70000
+      },
+      "website": "https://www.vt.edu"
+    },
+    {
+      "name": "New York University",
+      "name_cn": "纽约大学",
+      "abbreviation": [
+        "NYU"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "New York, NY",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 44,
+        "the_2026": 28,
+        "arwu_2025": 25
+      },
+      "strengths": [
+        "商学",
+        "法学",
+        "艺术",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 59144,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~21%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 78000
+      },
+      "website": "https://www.nyu.edu"
+    },
+    {
+      "name": "Boston University",
+      "name_cn": "波士顿大学",
+      "abbreviation": [
+        "BU"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Boston, MA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 45,
+        "the_2026": 43,
+        "arwu_2025": 65
+      },
+      "strengths": [
+        "传播学",
+        "医学",
+        "法学",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 36104,
+        "international_ratio": "24%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.6-3.7",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 72000
+      },
+      "website": "https://www.bu.edu"
+    },
+    {
+      "name": "Northeastern University",
+      "name_cn": "东北大学",
+      "abbreviation": [
+        "Northeastern"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Boston, MA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 46,
+        "the_2026": 44,
+        "arwu_2025": 70
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "健康科学"
+      ],
+      "enrollment": {
+        "total": 28167,
+        "international_ratio": "32%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.6-3.7",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 75000
+      },
+      "website": "https://www.northeastern.edu"
+    },
+    {
+      "name": "Rensselaer Polytechnic Institute",
+      "name_cn": "伦斯勒理工学院",
+      "abbreviation": [
+        "RPI"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Troy, NY",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 47,
+        "the_2026": 45,
+        "arwu_2025": 75
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "建筑",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 7501,
+        "international_ratio": "18%"
+      },
+      "admission": {
+        "acceptance_rate": "~57%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 88,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 75000
+      },
+      "website": "https://www.rpi.edu"
+    },
+    {
+      "name": "Tufts University",
+      "name_cn": "塔夫茨大学",
+      "abbreviation": [
+        "塔夫茨"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Medford, MA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 48,
+        "the_2026": 46,
+        "arwu_2025": 80
+      },
+      "strengths": [
+        "国际关系",
+        "医学",
+        "兽医",
+        "工程"
+      ],
+      "enrollment": {
+        "total": 13293,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~16%",
+        "avg_gpa": "3.7-3.8",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 72000
+      },
+      "website": "https://www.tufts.edu"
+    },
+    {
+      "name": "Brandeis University",
+      "name_cn": "布兰迪斯大学",
+      "abbreviation": [
+        "布兰迪斯"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Waltham, MA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 49,
+        "the_2026": 47,
+        "arwu_2025": 85
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "商学",
+        "科学"
+      ],
+      "enrollment": {
+        "total": 5825,
+        "international_ratio": "22%"
+      },
+      "admission": {
+        "acceptance_rate": "~33%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 68000
+      },
+      "website": "https://www.brandeis.edu"
+    },
+    {
+      "name": "Case Western Reserve University",
+      "name_cn": "凯斯西储大学",
+      "abbreviation": [
+        "CWRU"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Cleveland, OH",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 50,
+        "the_2026": 48,
+        "arwu_2025": 90
+      },
+      "strengths": [
+        "医学",
+        "工程",
+        "法学",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 12201,
+        "international_ratio": "19%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 70000
+      },
+      "website": "https://www.case.edu"
+    },
+    {
+      "name": "Tulane University",
+      "name_cn": "杜兰大学",
+      "abbreviation": [
+        "杜兰"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "New Orleans, LA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 51,
+        "the_2026": 49,
+        "arwu_2025": 95
+      },
+      "strengths": [
+        "商学",
+        "法学",
+        "医学",
+        "公共卫生"
+      ],
+      "enrollment": {
+        "total": 14017,
+        "international_ratio": "12%"
+      },
+      "admission": {
+        "acceptance_rate": "~13%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 65000
+      },
+      "website": "https://tulane.edu"
+    },
+    {
+      "name": "University of Rochester",
+      "name_cn": "罗切斯特大学",
+      "abbreviation": [
+        "罗切斯特"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Rochester, NY",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 52,
+        "the_2026": 50,
+        "arwu_2025": 100
+      },
+      "strengths": [
+        "医学",
+        "光学",
+        "音乐",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 12233,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~35%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 7.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 68000
+      },
+      "website": "https://www.rochester.edu"
+    },
+    {
+      "name": "Lehigh University",
+      "name_cn": "里海大学",
+      "abbreviation": [
+        "里海"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Bethlehem, PA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 53,
+        "the_2026": 51,
+        "arwu_2025": 105
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "教育",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 7067,
+        "international_ratio": "16%"
+      },
+      "admission": {
+        "acceptance_rate": "~49%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 70000
+      },
+      "website": "https://www.lehigh.edu"
+    },
+    {
+      "name": "Southern Methodist University",
+      "name_cn": "南卫理公会大学",
+      "abbreviation": [
+        "SMU"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Dallas, TX",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 54,
+        "the_2026": 52,
+        "arwu_2025": 110
+      },
+      "strengths": [
+        "商学",
+        "工程",
+        "法学",
+        "艺术"
+      ],
+      "enrollment": {
+        "total": 12385,
+        "international_ratio": "14%"
+      },
+      "admission": {
+        "acceptance_rate": "~53%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 65000
+      },
+      "website": "https://www.smu.edu"
+    },
+    {
+      "name": "Syracuse University",
+      "name_cn": "雪城大学",
+      "abbreviation": [
+        "雪城"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Syracuse, NY",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 55,
+        "the_2026": 53,
+        "arwu_2025": 115
+      },
+      "strengths": [
+        "新闻学",
+        "公共事务",
+        "建筑",
+        "信息科学"
+      ],
+      "enrollment": {
+        "total": 22850,
+        "international_ratio": "20%"
+      },
+      "admission": {
+        "acceptance_rate": "~69%",
+        "avg_gpa": "3.4-3.6",
+        "toefl_min": 88,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较易"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 62000
+      },
+      "website": "https://www.syracuse.edu"
+    },
+    {
+      "name": "Drexel University",
+      "name_cn": "德雷塞尔大学",
+      "abbreviation": [
+        "德雷塞尔"
+      ],
+      "country": "美国",
+      "region": "北美",
+      "city": "Philadelphia, PA",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 56,
+        "the_2026": 54,
+        "arwu_2025": 120
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "设计"
+      ],
+      "enrollment": {
+        "total": 24190,
+        "international_ratio": "18%"
+      },
+      "admission": {
+        "acceptance_rate": "~77%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 88,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较易"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 62000
+      },
+      "website": "https://drexel.edu"
+    },
+    {
+      "name": "University of Oxford",
+      "name_cn": "牛津大学",
+      "abbreviation": [
+        "牛津"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Oxford",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 3,
+        "the_2026": 2,
+        "arwu_2025": 7
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Cambridge",
+      "name_cn": "剑桥大学",
+      "abbreviation": [
+        "剑桥"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Cambridge",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 5,
+        "the_2026": 5,
+        "arwu_2025": 3
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "Imperial College London",
+      "name_cn": "帝国理工学院",
+      "abbreviation": [
+        "帝国理工"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "London",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 8,
+        "the_2026": 10,
+        "arwu_2025": 23
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.imperialco.ac.uk"
+    },
+    {
+      "name": "University College London",
+      "name_cn": "伦敦大学学院",
+      "abbreviation": [
+        "UCL"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "London",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 9,
+        "the_2026": 12,
+        "arwu_2025": 17
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Edinburgh",
+      "name_cn": "爱丁堡大学",
+      "abbreviation": [
+        "爱丁堡"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Edinburgh",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 11,
+        "the_2026": 13,
+        "arwu_2025": 32
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "King's College London",
+      "name_cn": "伦敦国王学院",
+      "abbreviation": [
+        "KCL"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "London",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 15,
+        "the_2026": 14,
+        "arwu_2025": 36
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.king'scoll.ac.uk"
+    },
+    {
+      "name": "University of Manchester",
+      "name_cn": "曼彻斯特大学",
+      "abbreviation": [
+        "曼大"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Manchester",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 30,
+        "the_2026": 25,
+        "arwu_2025": 38
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "London School of Economics",
+      "name_cn": "伦敦政治经济学院",
+      "abbreviation": [
+        "LSE"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "London",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 45,
+        "the_2026": 27,
+        "arwu_2025": 48
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.londonscho.ac.uk"
+    },
+    {
+      "name": "University of Bristol",
+      "name_cn": "布里斯托大学",
+      "abbreviation": [
+        "布里斯托"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Bristol",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 55,
+        "the_2026": 30,
+        "arwu_2025": 55
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Warwick",
+      "name_cn": "华威大学",
+      "abbreviation": [
+        "华威"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Coventry",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 60,
+        "the_2026": 32,
+        "arwu_2025": 60
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Glasgow",
+      "name_cn": "格拉斯哥大学",
+      "abbreviation": [
+        "格拉斯哥"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Glasgow",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 75,
+        "the_2026": 35,
+        "arwu_2025": 65
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Birmingham",
+      "name_cn": "伯明翰大学",
+      "abbreviation": [
+        "伯明翰"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Birmingham",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 80,
+        "the_2026": 38,
+        "arwu_2025": 70
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Sheffield",
+      "name_cn": "谢菲尔德大学",
+      "abbreviation": [
+        "谢菲尔德"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Sheffield",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 85,
+        "the_2026": 40,
+        "arwu_2025": 75
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Leeds",
+      "name_cn": "利兹大学",
+      "abbreviation": [
+        "利兹"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Leeds",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 90,
+        "the_2026": 42,
+        "arwu_2025": 80
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Nottingham",
+      "name_cn": "诺丁汉大学",
+      "abbreviation": [
+        "诺丁汉"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Nottingham",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 95,
+        "the_2026": 44,
+        "arwu_2025": 85
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Southampton",
+      "name_cn": "南安普顿大学",
+      "abbreviation": [
+        "南安普顿"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Southampton",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 100,
+        "the_2026": 46,
+        "arwu_2025": 90
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "Durham University",
+      "name_cn": "杜伦大学",
+      "abbreviation": [
+        "杜伦"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Durham",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 105,
+        "the_2026": 48,
+        "arwu_2025": 95
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.durhamuniv.ac.uk"
+    },
+    {
+      "name": "University of St Andrews",
+      "name_cn": "圣安德鲁斯大学",
+      "abbreviation": [
+        "圣安"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "St Andrews",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 110,
+        "the_2026": 50,
+        "arwu_2025": 100
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "Lancaster University",
+      "name_cn": "兰卡斯特大学",
+      "abbreviation": [
+        "兰卡"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Lancaster",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 115,
+        "the_2026": 52,
+        "arwu_2025": 105
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.lancasteru.ac.uk"
+    },
+    {
+      "name": "University of York",
+      "name_cn": "约克大学",
+      "abbreviation": [
+        "约克"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "York",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 120,
+        "the_2026": 54,
+        "arwu_2025": 110
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Exeter",
+      "name_cn": "埃克塞特大学",
+      "abbreviation": [
+        "埃克塞特"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Exeter",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 125,
+        "the_2026": 56,
+        "arwu_2025": 115
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Bath",
+      "name_cn": "巴斯大学",
+      "abbreviation": [
+        "巴斯"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Bath",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 130,
+        "the_2026": 58,
+        "arwu_2025": 120
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "Queen Mary University of London",
+      "name_cn": "伦敦玛丽女王大学",
+      "abbreviation": [
+        "QMUL"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "London",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 135,
+        "the_2026": 60,
+        "arwu_2025": 125
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.queenmaryu.ac.uk"
+    },
+    {
+      "name": "University of Aberdeen",
+      "name_cn": "阿伯丁大学",
+      "abbreviation": [
+        "阿伯丁"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Aberdeen",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 140,
+        "the_2026": 62,
+        "arwu_2025": 130
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Leicester",
+      "name_cn": "莱斯特大学",
+      "abbreviation": [
+        "莱斯特"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Leicester",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 145,
+        "the_2026": 64,
+        "arwu_2025": 135
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Sussex",
+      "name_cn": "萨塞克斯大学",
+      "abbreviation": [
+        "萨塞克斯"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Brighton",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 150,
+        "the_2026": 66,
+        "arwu_2025": 140
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "Loughborough University",
+      "name_cn": "拉夫堡大学",
+      "abbreviation": [
+        "拉夫堡"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Loughborough",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 155,
+        "the_2026": 68,
+        "arwu_2025": 145
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.loughborou.ac.uk"
+    },
+    {
+      "name": "University of Reading",
+      "name_cn": "雷丁大学",
+      "abbreviation": [
+        "雷丁"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Reading",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 160,
+        "the_2026": 70,
+        "arwu_2025": 150
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "University of Surrey",
+      "name_cn": "萨里大学",
+      "abbreviation": [
+        "萨里"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Guildford",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 165,
+        "the_2026": 72,
+        "arwu_2025": 155
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.university.ac.uk"
+    },
+    {
+      "name": "Heriot-Watt University",
+      "name_cn": "赫瑞瓦特大学",
+      "abbreviation": [
+        "赫瑞瓦特"
+      ],
+      "country": "英国",
+      "region": "欧洲",
+      "city": "Edinburgh",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 170,
+        "the_2026": 74,
+        "arwu_2025": 160
+      },
+      "strengths": [
+        "人文",
+        "社会科学",
+        "工程",
+        "商学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "30%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "咨询",
+          "科技"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.heriot-wat.ac.uk"
+    },
+    {
+      "name": "University of Toronto",
+      "name_cn": "多伦多大学",
+      "abbreviation": [
+        "多大"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Toronto",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 18,
+        "the_2026": 23,
+        "arwu_2025": 28
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.universi.ca"
+    },
+    {
+      "name": "University of British Columbia",
+      "name_cn": "英属哥伦比亚大学",
+      "abbreviation": [
+        "UBC"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Vancouver",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 34,
+        "the_2026": 39,
+        "arwu_2025": 44
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.universi.ca"
+    },
+    {
+      "name": "McGill University",
+      "name_cn": "麦吉尔大学",
+      "abbreviation": [
+        "麦吉尔"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Montreal",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 30,
+        "the_2026": 35,
+        "arwu_2025": 40
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.mcgillun.ca"
+    },
+    {
+      "name": "University of Alberta",
+      "name_cn": "阿尔伯塔大学",
+      "abbreviation": [
+        "阿尔伯塔"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Edmonton",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 110,
+        "the_2026": 115,
+        "arwu_2025": 120
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.universi.ca"
+    },
+    {
+      "name": "McMaster University",
+      "name_cn": "麦克马斯特大学",
+      "abbreviation": [
+        "麦克马斯特"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Hamilton",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 140,
+        "the_2026": 145,
+        "arwu_2025": 150
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.mcmaster.ca"
+    },
+    {
+      "name": "University of Waterloo",
+      "name_cn": "滑铁卢大学",
+      "abbreviation": [
+        "滑铁卢"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Waterloo",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 112,
+        "the_2026": 117,
+        "arwu_2025": 122
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.universi.ca"
+    },
+    {
+      "name": "University of Ottawa",
+      "name_cn": "渥太华大学",
+      "abbreviation": [
+        "渥太华"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Ottawa",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 203,
+        "the_2026": 208,
+        "arwu_2025": 213
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.universi.ca"
+    },
+    {
+      "name": "University of Calgary",
+      "name_cn": "卡尔加里大学",
+      "abbreviation": [
+        "卡尔加里"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Calgary",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 182,
+        "the_2026": 187,
+        "arwu_2025": 192
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.universi.ca"
+    },
+    {
+      "name": "Western University",
+      "name_cn": "西安大略大学",
+      "abbreviation": [
+        "Western"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "London",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 172,
+        "the_2026": 177,
+        "arwu_2025": 182
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.westernu.ca"
+    },
+    {
+      "name": "Queen's University",
+      "name_cn": "女王大学",
+      "abbreviation": [
+        "女王"
+      ],
+      "country": "加拿大",
+      "region": "北美",
+      "city": "Kingston",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 209,
+        "the_2026": 214,
+        "arwu_2025": 219
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "能源"
+        ],
+        "avg_salary_usd": 55000
+      },
+      "website": "https://www.queen'su.ca"
+    },
+    {
+      "name": "University of Melbourne",
+      "name_cn": "墨尔本大学",
+      "abbreviation": [
+        "墨大"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Melbourne",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 14,
+        "the_2026": 19,
+        "arwu_2025": 24
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.melbourn.edu.au"
+    },
+    {
+      "name": "University of Sydney",
+      "name_cn": "悉尼大学",
+      "abbreviation": [
+        "悉大"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Sydney",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 19,
+        "the_2026": 24,
+        "arwu_2025": 29
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.sydney.edu.au"
+    },
+    {
+      "name": "Australian National University",
+      "name_cn": "澳大利亚国立大学",
+      "abbreviation": [
+        "ANU"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Canberra",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 30,
+        "the_2026": 35,
+        "arwu_2025": 40
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.australi.edu.au"
+    },
+    {
+      "name": "University of New South Wales",
+      "name_cn": "新南威尔士大学",
+      "abbreviation": [
+        "UNSW"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Sydney",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 19,
+        "the_2026": 24,
+        "arwu_2025": 29
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.newsouth.edu.au"
+    },
+    {
+      "name": "Monash University",
+      "name_cn": "莫纳什大学",
+      "abbreviation": [
+        "莫纳什"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Melbourne",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 42,
+        "the_2026": 47,
+        "arwu_2025": 52
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.monash.edu.au"
+    },
+    {
+      "name": "University of Queensland",
+      "name_cn": "昆士兰大学",
+      "abbreviation": [
+        "昆大"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Brisbane",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 43,
+        "the_2026": 48,
+        "arwu_2025": 53
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.queensla.edu.au"
+    },
+    {
+      "name": "University of Adelaide",
+      "name_cn": "阿德莱德大学",
+      "abbreviation": [
+        "阿德莱德"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Adelaide",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 89,
+        "the_2026": 94,
+        "arwu_2025": 99
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.adelaide.edu.au"
+    },
+    {
+      "name": "University of Western Australia",
+      "name_cn": "西澳大学",
+      "abbreviation": [
+        "西澳"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Perth",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 72,
+        "the_2026": 77,
+        "arwu_2025": 82
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.westerna.edu.au"
+    },
+    {
+      "name": "Macquarie University",
+      "name_cn": "麦考瑞大学",
+      "abbreviation": [
+        "麦考瑞"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Sydney",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 178,
+        "the_2026": 183,
+        "arwu_2025": 188
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.macquari.edu.au"
+    },
+    {
+      "name": "RMIT University",
+      "name_cn": "皇家墨尔本理工大学",
+      "abbreviation": [
+        "RMIT"
+      ],
+      "country": "澳大利亚",
+      "region": "大洋洲",
+      "city": "Melbourne",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 140,
+        "the_2026": 145,
+        "arwu_2025": 150
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "医学",
+        "环境科学"
+      ],
+      "enrollment": {
+        "total": 50000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~50%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "矿业"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.rmit.edu.au"
+    },
+    {
+      "name": "The University of Tokyo",
+      "name_cn": "东京大学",
+      "abbreviation": [
+        "东大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "东京",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 32,
+        "the_2026": 37,
+        "arwu_2025": 42
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Kyoto University",
+      "name_cn": "京都大学",
+      "abbreviation": [
+        "京大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "京都",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 50,
+        "the_2026": 55,
+        "arwu_2025": 60
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Osaka University",
+      "name_cn": "大阪大学",
+      "abbreviation": [
+        "阪大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "大阪",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 68,
+        "the_2026": 73,
+        "arwu_2025": 78
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Tohoku University",
+      "name_cn": "东北大学",
+      "abbreviation": [
+        "东北大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "仙台",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 79,
+        "the_2026": 84,
+        "arwu_2025": 89
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Nagoya University",
+      "name_cn": "名古屋大学",
+      "abbreviation": [
+        "名大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "名古屋",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 112,
+        "the_2026": 117,
+        "arwu_2025": 122
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Kyushu University",
+      "name_cn": "九州大学",
+      "abbreviation": [
+        "九大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "福冈",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 135,
+        "the_2026": 140,
+        "arwu_2025": 145
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Hokkaido University",
+      "name_cn": "北海道大学",
+      "abbreviation": [
+        "北大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "札幌",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 145,
+        "the_2026": 150,
+        "arwu_2025": 155
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Waseda University",
+      "name_cn": "早稻田大学",
+      "abbreviation": [
+        "早稻田"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "东京",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 181,
+        "the_2026": 186,
+        "arwu_2025": 191
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Keio University",
+      "name_cn": "庆应义塾大学",
+      "abbreviation": [
+        "庆应"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "东京",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 188,
+        "the_2026": 193,
+        "arwu_2025": 198
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "Tokyo Institute of Technology",
+      "name_cn": "东京工业大学",
+      "abbreviation": [
+        "东工大"
+      ],
+      "country": "日本",
+      "region": "亚洲",
+      "city": "东京",
+      "type": "国立",
+      "rankings": {
+        "qs_2026": 91,
+        "the_2026": 96,
+        "arwu_2025": 101
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "15%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "制造",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.u-tokyo.ac.jp"
+    },
+    {
+      "name": "ETH Zurich",
+      "name_cn": "苏黎世联邦理工学院",
+      "abbreviation": [
+        "ETH"
+      ],
+      "country": "瑞士",
+      "region": "欧洲",
+      "city": "Zurich",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 7,
+        "the_2026": 12,
+        "arwu_2025": 17
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "EPFL",
+      "name_cn": "洛桑联邦理工学院",
+      "abbreviation": [
+        "EPFL"
+      ],
+      "country": "瑞士",
+      "region": "欧洲",
+      "city": "Lausanne",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 14,
+        "the_2026": 19,
+        "arwu_2025": 24
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Technical University of Munich",
+      "name_cn": "慕尼黑工业大学",
+      "abbreviation": [
+        "TUM"
+      ],
+      "country": "德国",
+      "region": "欧洲",
+      "city": "Munich",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 37,
+        "the_2026": 42,
+        "arwu_2025": 47
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "LMU Munich",
+      "name_cn": "慕尼黑大学",
+      "abbreviation": [
+        "LMU"
+      ],
+      "country": "德国",
+      "region": "欧洲",
+      "city": "Munich",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 54,
+        "the_2026": 59,
+        "arwu_2025": 64
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Heidelberg University",
+      "name_cn": "海德堡大学",
+      "abbreviation": [
+        "海德堡"
+      ],
+      "country": "德国",
+      "region": "欧洲",
+      "city": "Heidelberg",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 65,
+        "the_2026": 70,
+        "arwu_2025": 75
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "TU Delft",
+      "name_cn": "代尔夫特理工大学",
+      "abbreviation": [
+        "TUDelft"
+      ],
+      "country": "荷兰",
+      "region": "欧洲",
+      "city": "Delft",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 47,
+        "the_2026": 52,
+        "arwu_2025": 57
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "University of Amsterdam",
+      "name_cn": "阿姆斯特丹大学",
+      "abbreviation": [
+        "UvA"
+      ],
+      "country": "荷兰",
+      "region": "欧洲",
+      "city": "Amsterdam",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 53,
+        "the_2026": 58,
+        "arwu_2025": 63
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "KTH Royal Institute of Technology",
+      "name_cn": "皇家理工学院",
+      "abbreviation": [
+        "KTH"
+      ],
+      "country": "瑞典",
+      "region": "欧洲",
+      "city": "Stockholm",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 73,
+        "the_2026": 78,
+        "arwu_2025": 83
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Uppsala University",
+      "name_cn": "乌普萨拉大学",
+      "abbreviation": [
+        "乌普萨拉"
+      ],
+      "country": "瑞典",
+      "region": "欧洲",
+      "city": "Uppsala",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 105,
+        "the_2026": 110,
+        "arwu_2025": 115
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Lund University",
+      "name_cn": "隆德大学",
+      "abbreviation": [
+        "隆德"
+      ],
+      "country": "瑞典",
+      "region": "欧洲",
+      "city": "Lund",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 85,
+        "the_2026": 90,
+        "arwu_2025": 95
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Aalto University",
+      "name_cn": "阿尔托大学",
+      "abbreviation": [
+        "阿尔托"
+      ],
+      "country": "芬兰",
+      "region": "欧洲",
+      "city": "Helsinki",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 113,
+        "the_2026": 118,
+        "arwu_2025": 123
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "University of Helsinki",
+      "name_cn": "赫尔辛基大学",
+      "abbreviation": [
+        "赫尔辛基"
+      ],
+      "country": "芬兰",
+      "region": "欧洲",
+      "city": "Helsinki",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 115,
+        "the_2026": 120,
+        "arwu_2025": 125
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "University of Copenhagen",
+      "name_cn": "哥本哈根大学",
+      "abbreviation": [
+        "哥本哈根"
+      ],
+      "country": "丹麦",
+      "region": "欧洲",
+      "city": "Copenhagen",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 107,
+        "the_2026": 112,
+        "arwu_2025": 117
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Aarhus University",
+      "name_cn": "奥胡斯大学",
+      "abbreviation": [
+        "奥胡斯"
+      ],
+      "country": "丹麦",
+      "region": "欧洲",
+      "city": "Aarhus",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 143,
+        "the_2026": 148,
+        "arwu_2025": 153
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "University of Oslo",
+      "name_cn": "奥斯陆大学",
+      "abbreviation": [
+        "奥斯陆"
+      ],
+      "country": "挪威",
+      "region": "欧洲",
+      "city": "Oslo",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 119,
+        "the_2026": 124,
+        "arwu_2025": 129
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "University of Zurich",
+      "name_cn": "苏黎世大学",
+      "abbreviation": [
+        "苏黎世"
+      ],
+      "country": "瑞士",
+      "region": "欧洲",
+      "city": "Zurich",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 91,
+        "the_2026": 96,
+        "arwu_2025": 101
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "University of Geneva",
+      "name_cn": "日内瓦大学",
+      "abbreviation": [
+        "日内瓦"
+      ],
+      "country": "瑞士",
+      "region": "欧洲",
+      "city": "Geneva",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 128,
+        "the_2026": 133,
+        "arwu_2025": 138
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "University of Barcelona",
+      "name_cn": "巴塞罗那大学",
+      "abbreviation": [
+        "巴塞罗那"
+      ],
+      "country": "西班牙",
+      "region": "欧洲",
+      "city": "Barcelona",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 149,
+        "the_2026": 154,
+        "arwu_2025": 159
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Complutense University of Madrid",
+      "name_cn": "马德里康普顿斯大学",
+      "abbreviation": [
+        "马德里"
+      ],
+      "country": "西班牙",
+      "region": "欧洲",
+      "city": "Madrid",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 171,
+        "the_2026": 176,
+        "arwu_2025": 181
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "Politecnico di Milano",
+      "name_cn": "米兰理工大学",
+      "abbreviation": [
+        "米兰理工"
+      ],
+      "country": "意大利",
+      "region": "欧洲",
+      "city": "Milan",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 111,
+        "the_2026": 116,
+        "arwu_2025": 121
+      },
+      "strengths": [
+        "工程",
+        "理学",
+        "医学",
+        "人文"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "25%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "制造"
+        ],
+        "avg_salary_usd": 50000
+      },
+      "website": "https://www.eth.ch"
+    },
+    {
+      "name": "National University of Singapore",
+      "name_cn": "新加坡国立大学",
+      "abbreviation": [
+        "NUS"
+      ],
+      "country": "新加坡",
+      "region": "亚洲",
+      "city": "Singapore",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 8,
+        "the_2026": 13,
+        "arwu_2025": 18
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "Nanyang Technological University",
+      "name_cn": "南洋理工大学",
+      "abbreviation": [
+        "NTU"
+      ],
+      "country": "新加坡",
+      "region": "亚洲",
+      "city": "Singapore",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 15,
+        "the_2026": 20,
+        "arwu_2025": 25
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "Singapore Management University",
+      "name_cn": "新加坡管理大学",
+      "abbreviation": [
+        "SMU"
+      ],
+      "country": "新加坡",
+      "region": "亚洲",
+      "city": "Singapore",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 120,
+        "the_2026": 125,
+        "arwu_2025": 130
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "The University of Hong Kong",
+      "name_cn": "香港大学",
+      "abbreviation": [
+        "港大"
+      ],
+      "country": "中国香港",
+      "region": "亚洲",
+      "city": "Hong Kong",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 17,
+        "the_2026": 22,
+        "arwu_2025": 27
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "The Chinese University of Hong Kong",
+      "name_cn": "香港中文大学",
+      "abbreviation": [
+        "港中文",
+        "CUHK"
+      ],
+      "country": "中国香港",
+      "region": "亚洲",
+      "city": "Hong Kong",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 36,
+        "the_2026": 41,
+        "arwu_2025": 46
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "The Hong Kong University of Science and Technology",
+      "name_cn": "香港科技大学",
+      "abbreviation": [
+        "港科大",
+        "HKUST"
+      ],
+      "country": "中国香港",
+      "region": "亚洲",
+      "city": "Hong Kong",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 40,
+        "the_2026": 45,
+        "arwu_2025": 50
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "City University of Hong Kong",
+      "name_cn": "香港城市大学",
+      "abbreviation": [
+        "港城大"
+      ],
+      "country": "中国香港",
+      "region": "亚洲",
+      "city": "Hong Kong",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 62,
+        "the_2026": 67,
+        "arwu_2025": 72
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "The Hong Kong Polytechnic University",
+      "name_cn": "香港理工大学",
+      "abbreviation": [
+        "港理工"
+      ],
+      "country": "中国香港",
+      "region": "亚洲",
+      "city": "Hong Kong",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 65,
+        "the_2026": 70,
+        "arwu_2025": 75
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "Hong Kong Baptist University",
+      "name_cn": "香港浸会大学",
+      "abbreviation": [
+        "浸大"
+      ],
+      "country": "中国香港",
+      "region": "亚洲",
+      "city": "Hong Kong",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 252,
+        "the_2026": 257,
+        "arwu_2025": 262
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "The Education University of Hong Kong",
+      "name_cn": "香港教育大学",
+      "abbreviation": [
+        "教大"
+      ],
+      "country": "中国香港",
+      "region": "亚洲",
+      "city": "Hong Kong",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 301,
+        "the_2026": 306,
+        "arwu_2025": 311
+      },
+      "strengths": [
+        "工程",
+        "商学",
+        "计算机科学",
+        "医学"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "35%"
+      },
+      "admission": {
+        "acceptance_rate": "~20%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 100,
+        "ielts_min": 6.5,
+        "gre_required": false,
+        "difficulty": "较难"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "科技",
+          "咨询"
+        ],
+        "avg_salary_usd": 45000
+      },
+      "website": "https://www.nus.edu.sg"
+    },
+    {
+      "name": "IIT Bombay",
+      "name_cn": "印度理工学院孟买分校",
+      "abbreviation": [
+        "IITB"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Mumbai",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 149,
+        "the_2026": 159,
+        "arwu_2025": 164
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Delhi",
+      "name_cn": "印度理工学院德里分校",
+      "abbreviation": [
+        "IITD"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Delhi",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 150,
+        "the_2026": 160,
+        "arwu_2025": 165
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Madras",
+      "name_cn": "印度理工学院马德拉斯分校",
+      "abbreviation": [
+        "IITM"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Chennai",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 227,
+        "the_2026": 237,
+        "arwu_2025": 242
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Kanpur",
+      "name_cn": "印度理工学院坎普尔分校",
+      "abbreviation": [
+        "IITK"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Kanpur",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 264,
+        "the_2026": 274,
+        "arwu_2025": 279
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Kharagpur",
+      "name_cn": "印度理工学院卡拉格普尔分校",
+      "abbreviation": [
+        "IITKgp"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Kharagpur",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 271,
+        "the_2026": 281,
+        "arwu_2025": 286
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Roorkee",
+      "name_cn": "印度理工学院鲁尔基分校",
+      "abbreviation": [
+        "IITR"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Roorkee",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 339,
+        "the_2026": 349,
+        "arwu_2025": 354
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Guwahati",
+      "name_cn": "印度理工学院古瓦哈提分校",
+      "abbreviation": [
+        "IITG"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Guwahati",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 359,
+        "the_2026": 369,
+        "arwu_2025": 374
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Hyderabad",
+      "name_cn": "印度理工学院海得拉巴分校",
+      "abbreviation": [
+        "IITH"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Hyderabad",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 383,
+        "the_2026": 393,
+        "arwu_2025": 398
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIT Indore",
+      "name_cn": "印度理工学院印多尔分校",
+      "abbreviation": [
+        "IITI"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Indore",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 400,
+        "the_2026": 410,
+        "arwu_2025": 415
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIM Ahmedabad",
+      "name_cn": "印度管理学院艾哈迈达巴德分校",
+      "abbreviation": [
+        "IIMA"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Ahmedabad",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 500,
+        "the_2026": 510,
+        "arwu_2025": 515
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIM Bangalore",
+      "name_cn": "印度管理学院班加罗尔分校",
+      "abbreviation": [
+        "IIMB"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Bangalore",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 510,
+        "the_2026": 520,
+        "arwu_2025": 525
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIM Calcutta",
+      "name_cn": "印度管理学院加尔各答分校",
+      "abbreviation": [
+        "IIMC"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Kolkata",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 520,
+        "the_2026": 530,
+        "arwu_2025": 535
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIM Lucknow",
+      "name_cn": "印度管理学院勒克瑙分校",
+      "abbreviation": [
+        "IIML"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Lucknow",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 530,
+        "the_2026": 540,
+        "arwu_2025": 545
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "IIM Kozhikode",
+      "name_cn": "印度管理学院科泽科德分校",
+      "abbreviation": [
+        "IIMK"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Kozhikode",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 540,
+        "the_2026": 550,
+        "arwu_2025": 555
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "BITS Pilani",
+      "name_cn": "比尔拉理工学院",
+      "abbreviation": [
+        "BITS"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Pilani",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 550,
+        "the_2026": 560,
+        "arwu_2025": 565
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "BITS Hyderabad",
+      "name_cn": "比尔拉理工学院海得拉巴分校",
+      "abbreviation": [
+        "BITSHyd"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Hyderabad",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 560,
+        "the_2026": 570,
+        "arwu_2025": 575
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "VIT University",
+      "name_cn": "维洛尔理工学院",
+      "abbreviation": [
+        "VIT"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Vellore",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 570,
+        "the_2026": 580,
+        "arwu_2025": 585
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "SRM University",
+      "name_cn": "SRM大学",
+      "abbreviation": [
+        "SRM"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Chennai",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 580,
+        "the_2026": 590,
+        "arwu_2025": 595
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "Manipal Academy of Higher Education",
+      "name_cn": "马尼帕尔高等教育学院",
+      "abbreviation": [
+        "Manipal"
+      ],
+      "country": "印度",
+      "region": "亚洲",
+      "city": "Manipal",
+      "type": "私立",
+      "rankings": {
+        "qs_2026": 590,
+        "the_2026": 600,
+        "arwu_2025": 605
+      },
+      "strengths": [
+        "工程",
+        "计算机科学",
+        "商学",
+        "理学"
+      ],
+      "enrollment": {
+        "total": 15000,
+        "international_ratio": "5%"
+      },
+      "admission": {
+        "acceptance_rate": "~5%",
+        "avg_gpa": "3.5-3.7",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "很难"
+      },
+      "employment": {
+        "top_industries": [
+          "科技",
+          "金融",
+          "咨询"
+        ],
+        "avg_salary_usd": 25000
+      },
+      "website": "https://www.iitb.ac.in"
+    },
+    {
+      "name": "King Abdullah University of Science and Technology",
+      "name_cn": "阿卜杜拉国王科技大学",
+      "abbreviation": [
+        "KAUST"
+      ],
+      "country": "沙特阿拉伯",
+      "region": "中东",
+      "city": "Thuwal",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 100,
+        "the_2026": 105,
+        "arwu_2025": 110
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Technion - Israel Institute of Technology",
+      "name_cn": "以色列理工学院",
+      "abbreviation": [
+        "Technion"
+      ],
+      "country": "以色列",
+      "region": "中东",
+      "city": "Haifa",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 400,
+        "the_2026": 405,
+        "arwu_2025": 410
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Tel Aviv University",
+      "name_cn": "特拉维夫大学",
+      "abbreviation": [
+        "TAU"
+      ],
+      "country": "以色列",
+      "region": "中东",
+      "city": "Tel Aviv",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 260,
+        "the_2026": 265,
+        "arwu_2025": 270
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Hebrew University of Jerusalem",
+      "name_cn": "希伯来大学",
+      "abbreviation": [
+        "希伯来"
+      ],
+      "country": "以色列",
+      "region": "中东",
+      "city": "Jerusalem",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 220,
+        "the_2026": 225,
+        "arwu_2025": 230
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Ben-Gurion University",
+      "name_cn": "本-古里安大学",
+      "abbreviation": [
+        "BGU"
+      ],
+      "country": "以色列",
+      "region": "中东",
+      "city": "Beer Sheva",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 380,
+        "the_2026": 385,
+        "arwu_2025": 390
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Weizmann Institute of Science",
+      "name_cn": "魏茨曼科学研究所",
+      "abbreviation": [
+        "魏茨曼"
+      ],
+      "country": "以色列",
+      "region": "中东",
+      "city": "Rehovot",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 350,
+        "the_2026": 355,
+        "arwu_2025": 360
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "King Fahd University of Petroleum and Minerals",
+      "name_cn": "法赫德国王石油与矿业大学",
+      "abbreviation": [
+        "KFUPM"
+      ],
+      "country": "沙特阿拉伯",
+      "region": "中东",
+      "city": "Dhahran",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 180,
+        "the_2026": 185,
+        "arwu_2025": 190
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Khalifa University",
+      "name_cn": "哈利法大学",
+      "abbreviation": [
+        "哈利法"
+      ],
+      "country": "阿联酋",
+      "region": "中东",
+      "city": "Abu Dhabi",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 210,
+        "the_2026": 215,
+        "arwu_2025": 220
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Masdar Institute",
+      "name_cn": "马斯达尔理工学院",
+      "abbreviation": [
+        "马斯达尔"
+      ],
+      "country": "阿联酋",
+      "region": "中东",
+      "city": "Abu Dhabi",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 300,
+        "the_2026": 305,
+        "arwu_2025": 310
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Qatar University",
+      "name_cn": "卡塔尔大学",
+      "abbreviation": [
+        "卡塔尔"
+      ],
+      "country": "卡塔尔",
+      "region": "中东",
+      "city": "Doha",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 330,
+        "the_2026": 335,
+        "arwu_2025": 340
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "American University of Beirut",
+      "name_cn": "贝鲁特美国大学",
+      "abbreviation": [
+        "AUB"
+      ],
+      "country": "黎巴嫩",
+      "region": "中东",
+      "city": "Beirut",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 250,
+        "the_2026": 255,
+        "arwu_2025": 260
+      },
+      "strengths": [
+        "工程",
+        "能源",
+        "理学",
+        "计算机科学"
+      ],
+      "enrollment": {
+        "total": 10000,
+        "international_ratio": "50%"
+      },
+      "admission": {
+        "acceptance_rate": "~30%",
+        "avg_gpa": "3.3-3.5",
+        "toefl_min": 90,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "能源",
+          "科技",
+          "金融"
+        ],
+        "avg_salary_usd": 40000
+      },
+      "website": "https://www.kaust.edu.sa"
+    },
+    {
+      "name": "Chulalongkorn University",
+      "name_cn": "朱拉隆功大学",
+      "abbreviation": [
+        "朱拉"
+      ],
+      "country": "泰国",
+      "region": "东南亚",
+      "city": "Bangkok",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 211,
+        "the_2026": 216,
+        "arwu_2025": 221
+      },
+      "strengths": [
+        "医学",
+        "工程",
+        "商学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "20%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.0-3.3",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "制造",
+          "服务"
+        ],
+        "avg_salary_usd": 20000
+      },
+      "website": "https://www.chula.ac.th"
+    },
+    {
+      "name": "Mahidol University",
+      "name_cn": "玛希隆大学",
+      "abbreviation": [
+        "玛希隆"
+      ],
+      "country": "泰国",
+      "region": "东南亚",
+      "city": "Bangkok",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 256,
+        "the_2026": 261,
+        "arwu_2025": 266
+      },
+      "strengths": [
+        "医学",
+        "工程",
+        "商学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "20%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.0-3.3",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "制造",
+          "服务"
+        ],
+        "avg_salary_usd": 20000
+      },
+      "website": "https://www.chula.ac.th"
+    },
+    {
+      "name": "Universiti Malaya",
+      "name_cn": "马来亚大学",
+      "abbreviation": [
+        "UM"
+      ],
+      "country": "马来西亚",
+      "region": "东南亚",
+      "city": "Kuala Lumpur",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 65,
+        "the_2026": 70,
+        "arwu_2025": 75
+      },
+      "strengths": [
+        "医学",
+        "工程",
+        "商学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "20%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.0-3.3",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "制造",
+          "服务"
+        ],
+        "avg_salary_usd": 20000
+      },
+      "website": "https://www.chula.ac.th"
+    },
+    {
+      "name": "Universiti Putra Malaysia",
+      "name_cn": "马来西亚博特拉大学",
+      "abbreviation": [
+        "UPM"
+      ],
+      "country": "马来西亚",
+      "region": "东南亚",
+      "city": "Serdang",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 123,
+        "the_2026": 128,
+        "arwu_2025": 133
+      },
+      "strengths": [
+        "医学",
+        "工程",
+        "商学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "20%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.0-3.3",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "制造",
+          "服务"
+        ],
+        "avg_salary_usd": 20000
+      },
+      "website": "https://www.chula.ac.th"
+    },
+    {
+      "name": "Universiti Sains Malaysia",
+      "name_cn": "马来西亚理科大学",
+      "abbreviation": [
+        "USM"
+      ],
+      "country": "马来西亚",
+      "region": "东南亚",
+      "city": "Penang",
+      "type": "公立",
+      "rankings": {
+        "qs_2026": 137,
+        "the_2026": 142,
+        "arwu_2025": 147
+      },
+      "strengths": [
+        "医学",
+        "工程",
+        "商学",
+        "农业"
+      ],
+      "enrollment": {
+        "total": 30000,
+        "international_ratio": "20%"
+      },
+      "admission": {
+        "acceptance_rate": "~40%",
+        "avg_gpa": "3.0-3.3",
+        "toefl_min": 80,
+        "ielts_min": 6.0,
+        "gre_required": false,
+        "difficulty": "中等"
+      },
+      "employment": {
+        "top_industries": [
+          "金融",
+          "制造",
+          "服务"
+        ],
+        "avg_salary_usd": 20000
+      },
+      "website": "https://www.chula.ac.th"
+    }
+  ]
+}

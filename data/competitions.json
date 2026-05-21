@@ -1,0 +1,513 @@
+{
+  "说明": "国际+国内顶级赛事",
+  "数据来源": "教育部A/B类赛事目录、各赛事官网",
+  "更新日期": "2026-04-28",
+  "数据时效": {
+    "教育部目录": "2024年版",
+    "赛事信息": "2025-2026年数据"
+  },
+  "国际赛事": [
+    {
+      "name": "ACM-ICPC",
+      "full_name": "ACM International Collegiate Programming Contest",
+      "field": "编程",
+      "level": "国际顶级",
+      "organizer": "ACM",
+      "frequency": "每年",
+      "description": "全球最具影响力的大学生程序设计竞赛",
+      "website": "https://icpc.global"
+    },
+    {
+      "name": "Google Code Jam",
+      "full_name": "Google Code Jam",
+      "field": "编程",
+      "level": "国际顶级",
+      "organizer": "Google",
+      "frequency": "每年",
+      "description": "谷歌全球编程挑战赛",
+      "website": "https://codingcompetitions.withgoogle.com"
+    },
+    {
+      "name": "Facebook Hacker Cup",
+      "full_name": "Meta Hacker Cup",
+      "field": "编程",
+      "level": "国际顶级",
+      "organizer": "Meta",
+      "frequency": "每年",
+      "description": "Meta全球编程竞赛",
+      "website": "https://www.facebook.com/codingcompetitions"
+    },
+    {
+      "name": "TopCoder Open",
+      "full_name": "TopCoder Open",
+      "field": "编程",
+      "level": "国际顶级",
+      "organizer": "TopCoder",
+      "frequency": "每年",
+      "description": "TopCoder年度公开赛",
+      "website": "https://www.topcoder.com"
+    },
+    {
+      "name": "Codeforces Round",
+      "full_name": "Codeforces Round",
+      "field": "编程",
+      "level": "国际知名",
+      "organizer": "Codeforces",
+      "frequency": "每周",
+      "description": "全球最受欢迎的在线编程竞赛平台",
+      "website": "https://codeforces.com"
+    },
+    {
+      "name": "LeetCode Contest",
+      "full_name": "LeetCode Weekly Contest",
+      "field": "编程",
+      "level": "国际知名",
+      "organizer": "LeetCode",
+      "frequency": "每周",
+      "description": "LeetCode周赛",
+      "website": "https://leetcode.com"
+    },
+    {
+      "name": "AtCoder",
+      "full_name": "AtCoder Contest",
+      "field": "编程",
+      "level": "国际知名",
+      "organizer": "AtCoder",
+      "frequency": "每周",
+      "description": "日本知名编程竞赛平台",
+      "website": "https://atcoder.jp"
+    },
+    {
+      "name": "IMO",
+      "full_name": "International Mathematical Olympiad",
+      "field": "数学",
+      "level": "国际顶级",
+      "organizer": "IMO基金会",
+      "frequency": "每年",
+      "description": "国际数学奥林匹克竞赛",
+      "website": "https://www.imo-official.org"
+    },
+    {
+      "name": "Putnam",
+      "full_name": "William Lowell Putnam Mathematical Competition",
+      "field": "数学",
+      "level": "国际顶级",
+      "organizer": "MAA",
+      "frequency": "每年",
+      "description": "北美最权威的大学生数学竞赛",
+      "website": "https://www.maa.org"
+    },
+    {
+      "name": "MCM/ICM",
+      "full_name": "Mathematical Contest in Modeling",
+      "field": "数学建模",
+      "level": "国际顶级",
+      "organizer": "COMAP",
+      "frequency": "每年",
+      "description": "美国大学生数学建模竞赛",
+      "website": "https://www.comap.com"
+    },
+    {
+      "name": "Simon Marais",
+      "full_name": "Simon Marais Mathematics Competition",
+      "field": "数学",
+      "level": "国际知名",
+      "organizer": "Simon Marais",
+      "frequency": "每年",
+      "description": "南半球大学生数学竞赛",
+      "website": "https://www.simonmarais.org"
+    },
+    {
+      "name": "Kaggle",
+      "full_name": "Kaggle Competition",
+      "field": "数据科学",
+      "level": "国际顶级",
+      "organizer": "Google",
+      "frequency": "持续",
+      "description": "全球最大的数据科学竞赛平台",
+      "website": "https://www.kaggle.com"
+    },
+    {
+      "name": "DrivenData",
+      "full_name": "DrivenData Competition",
+      "field": "数据科学",
+      "level": "国际知名",
+      "organizer": "DrivenData",
+      "frequency": "持续",
+      "description": "社会公益数据科学竞赛平台",
+      "website": "https://www.drivendata.org"
+    },
+    {
+      "name": "CodaLab",
+      "full_name": "CodaLab Competition",
+      "field": "数据科学",
+      "level": "国际知名",
+      "organizer": "Microsoft",
+      "frequency": "持续",
+      "description": "微软数据科学竞赛平台",
+      "website": "https://codalab.org"
+    },
+    {
+      "name": "MIT 100K",
+      "full_name": "MIT $100K Entrepreneurship Competition",
+      "field": "创新创业",
+      "level": "国际顶级",
+      "organizer": "MIT",
+      "frequency": "每年",
+      "description": "MIT十万美元创业大赛",
+      "website": "https://mit100k.mit.edu"
+    },
+    {
+      "name": "Hult Prize",
+      "full_name": "Hult Prize",
+      "field": "创新创业",
+      "level": "国际顶级",
+      "organizer": "Hult Prize Foundation",
+      "frequency": "每年",
+      "description": "全球最大的学生创业竞赛",
+      "website": "https://www.hultprize.org"
+    },
+    {
+      "name": "GSEA",
+      "full_name": "Global Student Entrepreneur Awards",
+      "field": "创新创业",
+      "level": "国际知名",
+      "organizer": "EO",
+      "frequency": "每年",
+      "description": "全球学生企业家奖",
+      "website": "https://www.eonetwork.org/gsea"
+    },
+    {
+      "name": "Red Dot",
+      "full_name": "Red Dot Design Award",
+      "field": "设计",
+      "level": "国际顶级",
+      "organizer": "Red Dot",
+      "frequency": "每年",
+      "description": "全球三大设计奖之一",
+      "website": "https://www.red-dot.org"
+    },
+    {
+      "name": "iF Design",
+      "full_name": "iF Design Award",
+      "field": "设计",
+      "level": "国际顶级",
+      "organizer": "iF",
+      "frequency": "每年",
+      "description": "全球三大设计奖之一",
+      "website": "https://ifdesign.com"
+    },
+    {
+      "name": "IDEA",
+      "full_name": "International Design Excellence Awards",
+      "field": "设计",
+      "level": "国际顶级",
+      "organizer": "IDSA",
+      "frequency": "每年",
+      "description": "美国工业设计优秀奖",
+      "website": "https://www.idsa.org"
+    },
+    {
+      "name": "Enactus",
+      "full_name": "Enactus World Cup",
+      "field": "商业",
+      "level": "国际顶级",
+      "organizer": "Enactus",
+      "frequency": "每年",
+      "description": "全球大学生社会实践创新大赛",
+      "website": "https://www.enactus.org"
+    },
+    {
+      "name": "CFA Challenge",
+      "full_name": "CFA Institute Research Challenge",
+      "field": "金融",
+      "level": "国际顶级",
+      "organizer": "CFA",
+      "frequency": "每年",
+      "description": "CFA协会全球投资分析大赛",
+      "website": "https://www.cfainstitute.org"
+    },
+    {
+      "name": "RoboCup",
+      "full_name": "RoboCup",
+      "field": "机器人",
+      "level": "国际顶级",
+      "organizer": "RoboCup联合会",
+      "frequency": "每年",
+      "description": "全球最大的机器人竞赛",
+      "website": "https://www.robocup.org"
+    },
+    {
+      "name": "FIRST Robotics",
+      "full_name": "FIRST Robotics Competition",
+      "field": "机器人",
+      "level": "国际顶级",
+      "organizer": "FIRST",
+      "frequency": "每年",
+      "description": "全球最大的青少年机器人竞赛",
+      "website": "https://www.firstinspires.org"
+    },
+    {
+      "name": "VEX Robotics",
+      "full_name": "VEX Robotics Competition",
+      "field": "机器人",
+      "level": "国际知名",
+      "organizer": "REC Foundation",
+      "frequency": "每年",
+      "description": "全球最大的机器人竞赛之一",
+      "website": "https://www.vexrobotics.com"
+    },
+    {
+      "name": "MLH",
+      "full_name": "Major League Hacking",
+      "field": "黑客马拉松",
+      "level": "国际顶级",
+      "organizer": "MLH",
+      "frequency": "每年",
+      "description": "全球最大的学生黑客马拉松联盟",
+      "website": "https://mlh.io"
+    },
+    {
+      "name": "HackMIT",
+      "full_name": "HackMIT",
+      "field": "黑客马拉松",
+      "level": "国际顶级",
+      "organizer": "MIT",
+      "frequency": "每年",
+      "description": "MIT年度黑客马拉松",
+      "website": "https://hackmit.org"
+    },
+    {
+      "name": "TreeHacks",
+      "full_name": "TreeHacks",
+      "field": "黑客马拉松",
+      "level": "国际顶级",
+      "organizer": "Stanford",
+      "frequency": "每年",
+      "description": "斯坦福年度黑客马拉松",
+      "website": "https://www.treehacks.com"
+    }
+  ],
+  "国内赛事": [
+    {
+      "name": "挑战杯",
+      "full_name": "挑战杯全国大学生课外学术科技作品竞赛",
+      "field": "综合创新",
+      "level": "A类",
+      "organizer": "共青团中央、中国科协、教育部、全国学联",
+      "frequency": "两年一届",
+      "description": "被誉为中国大学生科技创新的奥林匹克盛会",
+      "保研加分": true,
+      "website": "https://tiaozhanbei.net"
+    },
+    {
+      "name": "互联网+",
+      "full_name": "中国国际大学生创新大赛",
+      "field": "创新创业",
+      "level": "A类",
+      "organizer": "教育部",
+      "frequency": "每年",
+      "description": "中国最大的大学生创新创业大赛",
+      "保研加分": true,
+      "website": "https://cy.ncss.cn"
+    },
+    {
+      "name": "数学建模",
+      "full_name": "全国大学生数学建模竞赛",
+      "field": "数学建模",
+      "level": "A类",
+      "organizer": "中国工业与应用数学学会",
+      "frequency": "每年",
+      "description": "全国规模最大的基础学科竞赛",
+      "保研加分": true,
+      "website": "https://www.mcm.edu.cn"
+    },
+    {
+      "name": "ACM-CCPC",
+      "full_name": "中国大学生程序设计竞赛",
+      "field": "编程",
+      "level": "A类",
+      "organizer": "中国大学生程序设计竞赛组委会",
+      "frequency": "每年",
+      "description": "中国版ACM-ICPC",
+      "保研加分": true,
+      "website": "https://ccpc.io"
+    },
+    {
+      "name": "电子设计",
+      "full_name": "全国大学生电子设计竞赛",
+      "field": "电子",
+      "level": "A类",
+      "organizer": "教育部",
+      "frequency": "两年一届",
+      "description": "全国电子类最高赛事",
+      "保研加分": true,
+      "website": "https://nuedc.sjtu.edu.cn"
+    },
+    {
+      "name": "机械创新",
+      "full_name": "全国大学生机械创新设计大赛",
+      "field": "机械",
+      "level": "A类",
+      "organizer": "教育部",
+      "frequency": "两年一届",
+      "description": "全国机械类最高赛事",
+      "保研加分": true,
+      "website": "https://cmid.sjtu.edu.cn"
+    },
+    {
+      "name": "节能减排",
+      "full_name": "全国大学生节能减排社会实践与科技竞赛",
+      "field": "能源",
+      "level": "A类",
+      "organizer": "教育部",
+      "frequency": "每年",
+      "description": "全国节能减排类最高赛事",
+      "保研加分": true,
+      "website": "https://www.jienengjianpai.org"
+    },
+    {
+      "name": "智能车",
+      "full_name": "全国大学生智能汽车竞赛",
+      "field": "自动化",
+      "level": "A类",
+      "organizer": "教育部",
+      "frequency": "每年",
+      "description": "全国自动化类最高赛事",
+      "保研加分": true,
+      "website": "https://smartcar.cdstm.cn"
+    },
+    {
+      "name": "化工设计",
+      "full_name": "全国大学生化工设计竞赛",
+      "field": "化工",
+      "level": "A类",
+      "organizer": "中国化工学会",
+      "frequency": "每年",
+      "description": "全国化工类最高赛事",
+      "保研加分": true,
+      "website": "https://iche.zju.edu.cn"
+    },
+    {
+      "name": "结构设计",
+      "full_name": "全国大学生结构设计竞赛",
+      "field": "土木",
+      "level": "A类",
+      "organizer": "教育部",
+      "frequency": "两年一届",
+      "description": "全国土木类最高赛事",
+      "保研加分": true,
+      "website": "https://www.structurecontest.com"
+    },
+    {
+      "name": "蓝桥杯",
+      "full_name": "蓝桥杯全国软件和信息技术专业人才大赛",
+      "field": "编程",
+      "level": "B类",
+      "organizer": "工信部",
+      "frequency": "每年",
+      "description": "全国最大的IT类学科赛事",
+      "保研加分": true,
+      "website": "https://dasai.lanqiao.cn"
+    },
+    {
+      "name": "英语竞赛",
+      "full_name": "全国大学生英语竞赛",
+      "field": "英语",
+      "level": "B类",
+      "organizer": "高等学校大学外语教学指导委员会",
+      "frequency": "每年",
+      "description": "全国大学生英语综合能力竞赛",
+      "保研加分": true,
+      "website": "https://www.chinaneccs.cn"
+    },
+    {
+      "name": "外研社杯",
+      "full_name": "外研社杯全国英语演讲/写作/阅读大赛",
+      "field": "英语",
+      "level": "B类",
+      "organizer": "外语教学与研究出版社",
+      "frequency": "每年",
+      "description": "全国英语类最高赛事",
+      "保研加分": true,
+      "website": "https://uchallenge.unipus.cn"
+    },
+    {
+      "name": "大创",
+      "full_name": "全国大学生创新创业训练计划",
+      "field": "创新创业",
+      "level": "B类",
+      "organizer": "教育部",
+      "frequency": "每年",
+      "description": "国家级大学生创新创业训练项目",
+      "保研加分": true,
+      "website": "https://cxcy.edu.cn"
+    },
+    {
+      "name": "华为智能计算",
+      "full_name": "华为智能计算大赛",
+      "field": "AI",
+      "level": "B类",
+      "organizer": "华为",
+      "frequency": "每年",
+      "description": "华为AI计算竞赛",
+      "保研加分": false,
+      "website": "https://developer.huawei.com"
+    },
+    {
+      "name": "百度之星",
+      "full_name": "百度之星程序设计大赛",
+      "field": "编程",
+      "level": "B类",
+      "organizer": "百度",
+      "frequency": "每年",
+      "description": "百度程序设计竞赛",
+      "保研加分": false,
+      "website": "https://star.baidu.com"
+    },
+    {
+      "name": "天池",
+      "full_name": "阿里云天池大数据竞赛",
+      "field": "数据科学",
+      "level": "B类",
+      "organizer": "阿里云",
+      "frequency": "持续",
+      "description": "阿里云数据科学竞赛平台",
+      "保研加分": false,
+      "website": "https://tianchi.aliyun.com"
+    },
+    {
+      "name": "市场调查",
+      "full_name": "全国大学生市场调查与分析大赛",
+      "field": "商学",
+      "level": "B类",
+      "organizer": "教育部",
+      "frequency": "每年",
+      "description": "全国商学类最高赛事",
+      "保研加分": true,
+      "website": "https://www.china-cssc.org"
+    },
+    {
+      "name": "商业精英",
+      "full_name": "全国高校商业精英挑战赛",
+      "field": "商学",
+      "level": "B类",
+      "organizer": "中国国际贸易促进委员会",
+      "frequency": "每年",
+      "description": "全国商学类综合赛事",
+      "保研加分": true,
+      "website": "https://www.ccpitedu.com"
+    },
+    {
+      "name": "广告艺术",
+      "full_name": "全国大学生广告艺术大赛",
+      "field": "设计",
+      "level": "B类",
+      "organizer": "教育部",
+      "frequency": "两年一届",
+      "description": "全国广告设计类最高赛事",
+      "保研加分": true,
+      "website": "https://www.sun-ada.net"
+    }
+  ]
+}
