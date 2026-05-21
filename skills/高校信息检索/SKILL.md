@@ -20,7 +20,7 @@ description: 中国高校信息查询与情报分析工具。覆盖全国 985/21
 | `data/conferences.json` | 国际+国内顶级学术会议（CCF-A/B等） | 直接读取 |
 | `data/competitions.json` | 国际+国内顶级赛事（A类/B类） | 直接读取 |
 | `data/international_universities.json` | 全球 TOP100 国际高校（QS 2026） | 直接读取 |
-| `data/subject_rankings.json` | QS 2026 学科排名（10学科 TOP10/30） | 直接读取 |
+| `data/subject_rankings.json` | QS 2026 学科排名（10学科，每科10-22条） | 直接读取 |
 | `data/india_universities.json` | 印度TOP20高校（IIT/IIM等） | 直接读取 |
 | `data/tuition_costs.json` | 留学费用参考（学费+生活成本+奖学金） | 直接读取 |
 

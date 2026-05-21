@@ -51,7 +51,7 @@ cd ~/.opencode/skills/university-insight && git pull
 |-------|---------|------------------|
 | 🏛️ **University Info Search** | General queries (disciplines/rankings/employment/faculty/scores) | Ready to use |
 | 📚 **School Selection Analysis** | Student scenarios (exam difficulty/value-for-money/transfer suggestions) | Ready to use |
-| 💼 **Campus Recruitment Assistant** | HR专用 (target school filtering/strategy/ROI estimation) | Ready to use |
+| 💼 **Campus Recruitment Assistant** | HR-specific (target school filtering/strategy/ROI estimation) | Ready to use |
 | 🏆 **Talent Ranking** | Talent analysis (talent portrait/matching/outcome-oriented ranking) | Requires data import |
 
 ---
@@ -170,7 +170,7 @@ university-insight/
 ├── skills/
 │   ├── University Info Search/       # General queries
 │   ├── School Selection Analysis/    # Student scenarios
-│   ├── Campus Recruitment Assistant/ # HR专用
+│   ├── Campus Recruitment Assistant/ # HR-specific
 │   └── Talent Ranking/              # Talent analysis
 │
 ├── data/
