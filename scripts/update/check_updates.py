@@ -73,10 +73,10 @@ def check_admission():
         conn = sqlite3.connect(admission_file)
         cursor = conn.cursor()
         
-        cursor.execute('SELECT MAX(year) FROM admission_ratios')
+        cursor.execute('SELECT MAX(year) FROM admission_ratio')
         max_year = cursor.fetchone()[0]
         
-        cursor.execute('SELECT COUNT(*) FROM admission_ratios')
+        cursor.execute('SELECT COUNT(*) FROM admission_ratio')
         count = cursor.fetchone()[0]
         
         conn.close()
