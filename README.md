@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/MRLMRML/university-insight/main/docs/banner.png" alt="University Insight Banner" width="100%">
+<img src="https://raw.githubusercontent.com/MRLMRML/university-insight/main/docs/banner.svg" alt="University Insight Banner" width="100%">
 
 # 🎓 University Insight
 
