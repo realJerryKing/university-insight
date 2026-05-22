@@ -1,6 +1,6 @@
 ---
 name: 高校信息检索
-description: 中国高校信息查询与情报分析工具。覆盖全国 985/211/双一流高校、全球 TOP100 国际高校、印度 TOP20 高校，支持基础信息、学科实力、科研水平、就业质量、生源结构、学术会议、竞赛赛事、国际高校、学科排名、留学费用等多维度查询。当用户提到中国大学、高校查询、校园招聘、校企合作、学科评估、985/211/双一流筛选、高校对比、就业数据、毕业生去向、顶会、学术会议、竞赛、挑战杯、数学建模、Kaggle、ACM、MIT、斯坦福、牛津、剑桥、QS排名、留学、海归、海外校招、IIT、印度理工、学费、生活费、奖学金、CS排名、学科排名时，务必使用此 Skill。
+description: 中国高校信息查询与情报分析工具。覆盖全国 985/211/双一流高校、全球 TOP100 国际高校（含印度），支持基础信息、学科实力、科研水平、就业质量、生源结构、学术会议、竞赛赛事、国际高校、学科排名、留学费用等多维度查询。当用户提到中国大学、高校查询、校园招聘、校企合作、学科评估、985/211/双一流筛选、高校对比、就业数据、毕业生去向、顶会、学术会议、竞赛、挑战杯、数学建模、Kaggle、ACM、MIT、斯坦福、牛津、剑桥、QS排名、留学、海归、海外校招、IIT、印度理工、学费、生活费、奖学金、CS排名、学科排名时，务必使用此 Skill。
 ---
 
 # 高校信息检索 Skill
@@ -19,9 +19,8 @@ description: 中国高校信息查询与情报分析工具。覆盖全国 985/21
 | `data/config.yaml` | 985/211/双一流名单 | 直接读取 |
 | `data/conferences.json` | 国际+国内顶级学术会议（CCF-A/B等） | 直接读取 |
 | `data/competitions.json` | 国际+国内顶级赛事（A类/B类） | 直接读取 |
-| `data/international_universities.json` | 全球 TOP100 国际高校（QS 2026） | 直接读取 |
+| `data/international_universities.json` | 全球国际高校（含印度），覆盖 QS 2026 | 直接读取 |
 | `data/subject_rankings.json` | QS 2026 学科排名（10学科，每科10-22条） | 直接读取 |
-| `data/india_universities.json` | 印度TOP20高校（IIT/IIM等） | 直接读取 |
 | `data/tuition_costs.json` | 留学费用参考（学费+生活成本+奖学金） | 直接读取 |
 
 **推荐使用 universities.db（SQLite）进行复杂查询**，支持 JOIN/WHERE/ORDER BY：
@@ -90,7 +89,7 @@ sqlite3 data/universities.db "SELECT u.name, f.academicians FROM universities u 
 | 25 | 学科排名查询 | CS全球TOP10是哪些、商学排名 | subject_rankings.json |
 | 26 | 学费查询 | MIT学费多少、留学费用 | tuition_costs.json |
 | 27 | 生活成本查询 | 伦敦和纽约留学哪个贵 | tuition_costs.json |
-| 28 | 印度高校查询 | IIT Bombay排名、印度最好的大学 | india_universities.json |
+| 28 | 印度高校查询 | IIT Bombay排名、印度最好的大学 | international_universities.json |
 | 29 | 录取难度评估 | 我GPA3.5能冲CMU吗、MIT录取要求 | international_universities.json |
 | 30 | 海归评估增强 | 帝国理工回国认可度、NUS回国薪资 | international_universities.json |
 
@@ -119,7 +118,7 @@ sqlite3 data/universities.db "SELECT u.name, f.academicians FROM universities u 
 - 稳妥校：录取率 15-40% 且与用户背景匹配
 - 保底校：录取率>40% 且 QS 排名仍具价值
 
-**印度高校查询**：IIT/IIM 等印度高校数据在 india_universities.json 中，支持查询排名/录取/就业。IIT 系统需通过 JEE Advanced 考试，IIM 需通过 CAT 考试。
+**印度高校查询**：IIT/IIM 等印度高校数据已合并到 international_universities.json 中，支持查询排名/录取/就业。IIT 系统需通过 JEE Advanced 考试，IIM 需通过 CAT 考试。
 
 ## 参考文件
 
