@@ -35,7 +35,7 @@ body {
 
 #deck {
   display: flex;
-  width: calc(100vw * 12);
+  width: calc(100vw * 13);
   height: 100vh;
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -205,6 +205,16 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 2vw;
   align-items: stretch;
+}
+
+.grid-2 > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+}
+
+.grid-2 > div > .feature-card {
+  flex: 1;
 }
 
 .grid-3 {
@@ -477,7 +487,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Problem · 痛点</div>
-    <div>02 / 12</div>
+    <div>03 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>THE PROBLEM</div>
@@ -519,7 +529,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Users · 用户</div>
-    <div>02 / 12</div>
+    <div>03 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>TARGET USERS</div>
@@ -561,7 +571,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Solution · 方案</div>
-    <div>02 / 12</div>
+    <div>03 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>THE SOLUTION</div>
@@ -616,7 +626,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Skills · 功能</div>
-    <div>03 / 12</div>
+    <div>04 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>4 SKILLS</div>
@@ -658,7 +668,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Data · 数据</div>
-    <div>04 / 12</div>
+    <div>05 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>DATA COVERAGE</div>
@@ -720,7 +730,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Update · 更新</div>
-    <div>05 / 12</div>
+    <div>06 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>DATA UPDATE</div>
@@ -775,7 +785,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Innovation · 创新</div>
-    <div>06 / 12</div>
+    <div>07 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>OUTCOME-BASED RANKING</div>
@@ -847,7 +857,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Metrics · 指标</div>
-    <div>07 / 12</div>
+    <div>08 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>6-DIMENSION MODEL</div>
@@ -895,7 +905,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Security · 安全</div>
-    <div>08 / 12</div>
+    <div>09 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>DATA SECURITY</div>
@@ -950,7 +960,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Demo · 演示</div>
-    <div>09 / 12</div>
+    <div>10 / 13</div>
   </div>
   <div style="display:grid; gap:2vh; align-content:center; min-height:85vh">
     <div class="kicker" data-anim>LIVE DEMO</div>
@@ -1004,7 +1014,7 @@ body {
 <section class="slide">
   <div class="chrome">
     <div>Install · 安装</div>
-    <div>10 / 12</div>
+    <div>11 / 13</div>
   </div>
   <div style="padding-top:4vh">
     <div class="kicker" data-anim>QUICK START</div>
@@ -1098,6 +1108,7 @@ body {
   <button data-slide="9"></button>
   <button data-slide="10"></button>
   <button data-slide="11"></button>
+  <button data-slide="12"></button>
 </div>
 
 <script>
