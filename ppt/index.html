@@ -12,12 +12,12 @@
 :root {
   --bg: #000000;
   --text: #ffffff;
-  --text-secondary: rgba(255,255,255,0.7);
-  --text-tertiary: rgba(255,255,255,0.5);
+  --text-secondary: rgba(255,255,255,0.75);
+  --text-tertiary: rgba(255,255,255,0.55);
   --accent: #6366f1;
   --accent-light: rgba(99,102,241,0.15);
-  --card-bg: rgba(255,255,255,0.06);
-  --card-border: rgba(255,255,255,0.12);
+  --card-bg: rgba(255,255,255,0.07);
+  --card-border: rgba(255,255,255,0.14);
   --font-serif: 'Noto Serif SC', Georgia, serif;
   --font-sans: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', 'SF Mono', monospace;
@@ -43,7 +43,7 @@ body {
 .slide {
   width: 100vw;
   height: 100vh;
-  padding: 5vh 6vw;
+  padding: 4vh 5vw;
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
@@ -57,8 +57,8 @@ body {
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(ellipse at 30% 20%, rgba(99,102,241,0.06) 0%, transparent 50%),
-              radial-gradient(ellipse at 70% 80%, rgba(168,85,247,0.04) 0%, transparent 50%);
+  background: radial-gradient(ellipse at 30% 20%, rgba(99,102,241,0.05) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(168,85,247,0.03) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -66,32 +66,32 @@ body {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-tertiary);
   position: absolute;
-  top: 3vh;
-  left: 6vw;
-  right: 6vw;
+  top: 2.5vh;
+  left: 5vw;
+  right: 5vw;
 }
 
 .foot {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0.1em;
   color: var(--text-tertiary);
   position: absolute;
-  bottom: 3vh;
-  left: 6vw;
-  right: 6vw;
+  bottom: 2.5vh;
+  left: 5vw;
+  right: 5vw;
 }
 
 .h-hero {
   font-family: var(--font-serif);
-  font-size: clamp(64px, 10vw, 160px);
+  font-size: clamp(72px, 11vw, 180px);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -102,7 +102,7 @@ body {
 
 .h-xl {
   font-family: var(--font-serif);
-  font-size: clamp(42px, 6.5vw, 84px);
+  font-size: clamp(48px, 7vw, 96px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -110,14 +110,14 @@ body {
 
 .h-lg {
   font-family: var(--font-serif);
-  font-size: clamp(32px, 4.5vw, 64px);
+  font-size: clamp(36px, 5vw, 72px);
   font-weight: 600;
   line-height: 1.2;
 }
 
 .h-sub {
   font-family: var(--font-serif);
-  font-size: clamp(24px, 3.2vw, 48px);
+  font-size: clamp(28px, 3.5vw, 56px);
   font-weight: 500;
   line-height: 1.3;
   color: var(--text-secondary);
@@ -125,7 +125,7 @@ body {
 
 .lead {
   font-family: var(--font-sans);
-  font-size: clamp(18px, 2vw, 26px);
+  font-size: clamp(20px, 2.2vw, 30px);
   font-weight: 400;
   line-height: 1.6;
   color: var(--text-secondary);
@@ -133,7 +133,7 @@ body {
 
 .kicker {
   font-family: var(--font-mono);
-  font-size: clamp(14px, 1.4vw, 20px);
+  font-size: clamp(16px, 1.6vw, 22px);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -144,15 +144,15 @@ body {
   display: flex;
   gap: 1.5em;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 17px;
   color: var(--text-tertiary);
 }
 
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2vw;
-  margin-top: 5vh;
+  gap: 1.5vw;
+  margin-top: 4vh;
 }
 
 .stat-card {
@@ -166,14 +166,14 @@ body {
 }
 
 .stat-card:hover {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.12);
   border-color: rgba(99,102,241,0.4);
   transform: translateY(-4px);
 }
 
 .stat-nb {
   font-family: var(--font-serif);
-  font-size: clamp(40px, 5.5vw, 72px);
+  font-size: clamp(48px, 6vw, 80px);
   font-weight: 900;
   line-height: 1;
   background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
@@ -188,14 +188,14 @@ body {
 
 .stat-label {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   margin-top: 1vh;
 }
 
 .stat-note {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-tertiary);
   margin-top: 0.5vh;
 }
@@ -203,25 +203,19 @@ body {
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.5vw;
+  gap: 2vw;
   align-items: start;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2vw;
+  gap: 1.5vw;
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5vw;
-}
-
-.grid-5 {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
   gap: 1.2vw;
 }
 
@@ -229,20 +223,20 @@ body {
   padding: 2.5vh 2vw;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 18px;
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
 }
 
 .feature-card:hover {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.12);
   border-color: rgba(99,102,241,0.3);
   transform: translateY(-2px);
 }
 
 .feature-icon {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   background: var(--accent-light);
   border-radius: 14px;
   display: flex;
@@ -252,29 +246,29 @@ body {
 }
 
 .feature-icon svg {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   color: var(--accent);
 }
 
 .feature-title {
   font-family: var(--font-sans);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
-  margin-bottom: 0.8vh;
+  margin-bottom: 1vh;
 }
 
 .feature-desc {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--text-secondary);
   line-height: 1.6;
 }
 
 .tag {
   display: inline-block;
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: 100px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   margin-top: 1.5vh;
 }
@@ -291,8 +285,8 @@ body {
 
 .pipeline {
   display: flex;
-  gap: 1.2vw;
-  margin-top: 4vh;
+  gap: 1vw;
+  margin-top: 3vh;
 }
 
 .step {
@@ -300,13 +294,13 @@ body {
   padding: 2.5vh 1.5vw;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 14px;
+  border-radius: 16px;
   text-align: center;
 }
 
 .step-nb {
   font-family: var(--font-serif);
-  font-size: 42px;
+  font-size: 48px;
   font-weight: 900;
   background: linear-gradient(135deg, var(--accent), #a855f7);
   -webkit-background-clip: text;
@@ -316,22 +310,22 @@ body {
 
 .step-title {
   font-family: var(--font-sans);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
-  margin-top: 0.8vh;
+  margin-top: 1vh;
 }
 
 .step-desc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-secondary);
-  margin-top: 0.3vh;
+  margin-top: 0.5vh;
 }
 
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 3vh;
-  font-size: 15px;
+  margin-top: 2vh;
+  font-size: 17px;
 }
 
 .data-table th {
@@ -339,7 +333,7 @@ body {
   padding: 1.5vh 1.5vw;
   border-bottom: 1px solid rgba(255,255,255,0.15);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--text-tertiary);
@@ -363,29 +357,29 @@ body {
   padding: 2.5vh 2.5vw;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 18px;
   backdrop-filter: blur(10px);
 }
 
 .callout-title {
   font-weight: 700;
   margin-bottom: 1.5vh;
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .callout-text {
   color: var(--text-secondary);
   line-height: 1.7;
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .code-block {
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 14px;
-  padding: 2.5vh 2.5vw;
+  border-radius: 16px;
+  padding: 2vh 2vw;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 17px;
   line-height: 2;
 }
 
@@ -399,7 +393,7 @@ body {
 
 #nav {
   position: fixed;
-  bottom: 3.5vh;
+  bottom: 3vh;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -448,7 +442,6 @@ body {
   .grid-2 { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
-  .grid-5 { grid-template-columns: repeat(2, 1fr); }
   .pipeline { flex-direction: column; }
 }
 </style>
@@ -463,11 +456,11 @@ body {
     <div>University Insight · 2026</div>
     <div>Vol.01</div>
   </div>
-  <div style="display:grid; gap:2.5vh; align-content:center; min-height:80vh">
+  <div style="display:grid; gap:3vh; align-content:center; min-height:85vh">
     <div class="kicker" data-anim>AI Agent Skill</div>
     <h1 class="h-hero" data-anim>全球高校洞察系统</h1>
     <h2 class="h-sub" data-anim>高校信息 + 人才分析 + 排名洞察的一站式解决方案</h2>
-    <p class="lead" style="max-width:55vw" data-anim>
+    <p class="lead" style="max-width:60vw" data-anim>
       覆盖 323+ 高校 · 4 大功能模块 · 30 种查询类型 · 结果导向排名
     </p>
     <div class="meta-row" data-anim>
@@ -486,34 +479,33 @@ body {
     <div>Problem · 痛点</div>
     <div>02 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>THE PROBLEM</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">为什么需要这个工具？</h1>
-    <div class="grid-3" data-anim style="margin-top:4vh">
-      <div class="feature-card">
-        <div class="feature-icon"><i data-lucide="search"></i></div>
-        <div class="feature-title">信息碎片化</div>
-        <div class="feature-desc">高校数据分散在数十个网站、PDF 和数据库中，没有统一的数据源，查询效率极低</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><i data-lucide="clock"></i></div>
-        <div class="feature-title">人工对比成本高</div>
-        <div class="feature-desc">跨多个维度对比高校（学科、就业、科研、师资）需要数小时的人工调研</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><i data-lucide="shield-off"></i></div>
-        <div class="feature-title">缺乏结果导向排名</div>
-        <div class="feature-desc">传统排名基于输入指标（论文、经费），企业需要基于员工实际表现的排名</div>
-      </div>
-    </div>
+    <h1 class="h-xl" data-anim style="margin-top:1vh">为什么需要这个工具？</h1>
     <div class="grid-2" data-anim style="margin-top:3vh">
-      <div class="callout">
-        <div class="callout-title">语言和格式障碍</div>
-        <div class="callout-text">中国高校数据（985/211/双一流）和国际高校数据（QS/THE/ARWU）存在于不同的语言、格式和系统中，难以统一查询</div>
+      <div>
+        <div class="feature-card" style="margin-bottom:1.5vh">
+          <div class="feature-icon"><i data-lucide="search"></i></div>
+          <div class="feature-title">信息碎片化</div>
+          <div class="feature-desc">高校数据分散在数十个网站、PDF 和数据库中，没有统一的数据源，查询效率极低。中国高校数据（985/211/双一流）和国际高校数据（QS/THE/ARWU）存在于不同的语言、格式和系统中。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="clock"></i></div>
+          <div class="feature-title">人工对比成本高</div>
+          <div class="feature-desc">跨多个维度对比高校（学科实力、就业成果、科研产出、师资质量）需要数小时的人工调研。每次需要从零开始收集数据，效率极低。</div>
+        </div>
       </div>
-      <div class="callout">
-        <div class="callout-title">数据安全顾虑</div>
-        <div class="callout-text">企业需要数据驱动的招聘决策，但无法将敏感的员工绩效数据分享给外部服务</div>
+      <div>
+        <div class="feature-card" style="margin-bottom:1.5vh">
+          <div class="feature-icon"><i data-lucide="shield-off"></i></div>
+          <div class="feature-title">缺乏结果导向排名</div>
+          <div class="feature-desc">传统排名基于输入指标（论文数量、科研经费、师生比），企业需要基于员工实际表现的结果导向排名，但没有工具支持。</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="lock"></i></div>
+          <div class="feature-title">数据安全顾虑</div>
+          <div class="feature-desc">企业需要数据驱动的招聘决策，但无法将敏感的员工绩效数据分享给外部服务。数据安全成为最大的阻碍。</div>
+        </div>
       </div>
     </div>
   </div>
@@ -529,32 +521,32 @@ body {
     <div>Users · 用户</div>
     <div>03 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>TARGET USERS</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">面向所有对高校和人才感兴趣的人</h1>
-    <div class="grid-4" data-anim style="margin-top:4vh">
+    <h1 class="h-xl" data-anim style="margin-top:1vh">面向所有对高校和人才感兴趣的人</h1>
+    <div class="grid-4" data-anim style="margin-top:3vh">
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="briefcase"></i></div>
         <div class="feature-title">HR & 校招团队</div>
-        <div class="feature-desc">目标校筛选、校招策略制定、招聘 ROI 估算、海归人才评估、毕业生流向分析</div>
+        <div class="feature-desc">目标校筛选、校招策略制定、招聘 ROI 估算、海归人才评估、毕业生流向分析、竞品校招情报</div>
         <div class="tag tag-purple">校招助手 Skill</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="book-open"></i></div>
         <div class="feature-title">老师 & 教育工作者</div>
-        <div class="feature-desc">学科实力分析、院校对比研究、学生择校指导、教育资源整合、学科发展趋势</div>
+        <div class="feature-desc">学科实力分析、院校对比研究、学生择校指导、教育资源整合、学科发展趋势、就业数据分析</div>
         <div class="tag tag-purple">高校信息检索 Skill</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon"><i data-lucide="bar-chart-2"></i></div>
-        <div class="feature-title">人才分析师</div>
-        <div class="feature-desc">人才效能排名、JD 解析与匹配、招聘决策支持、人才画像构建、多维对比分析</div>
+        <div class="feature-icon"><i data-lucide="flask"></i></div>
+        <div class="feature-title">研究人员</div>
+        <div class="feature-desc">人才效能排名、JD 解析与匹配、招聘决策支持、人才画像构建、多维对比分析、学术会议查询</div>
         <div class="tag tag-purple">人才排名 Skill</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="graduation-cap"></i></div>
         <div class="feature-title">学生 & 家长</div>
-        <div class="feature-desc">考研择校、高考志愿填报、留学选校、专业选择、录取难度评估、调剂建议</div>
+        <div class="feature-desc">考研择校、高考志愿填报、留学选校、专业选择、录取难度评估、调剂建议、分数线查询</div>
         <div class="tag tag-purple">择校分析 Skill</div>
       </div>
     </div>
@@ -571,10 +563,10 @@ body {
     <div>Solution · 方案</div>
     <div>04 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>THE SOLUTION</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">一站式 AI Agent Skill 系统</h1>
-    <p class="lead" style="max-width:60vw; margin-top:2vh" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:1vh">一站式 AI Agent Skill 系统</h1>
+    <p class="lead" style="max-width:70vw; margin-top:1.5vh" data-anim>
       统一数据层 + 自然语言查询 + 结果导向排名 + 数据安全保障
     </p>
     <div class="stat-grid" data-anim>
@@ -599,6 +591,20 @@ body {
         <div class="stat-note">全球视野覆盖</div>
       </div>
     </div>
+    <div class="grid-3" data-anim style="margin-top:2vh">
+      <div class="callout">
+        <div class="callout-title">自然语言查询</div>
+        <div class="callout-text">支持口语化提问，内置 283 个别名映射，"北大就业怎么样"、"MIT排名多少"都能理解</div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">智能补充</div>
+        <div class="callout-text">本地数据不足时自动通过 Web Search 获取最新信息，保证回答的时效性和准确性</div>
+      </div>
+      <div class="callout">
+        <div class="callout-title">多格式输出</div>
+        <div class="callout-text">支持对话回复、飞书文档、数据看板三种输出形式，满足不同场景需求</div>
+      </div>
+    </div>
   </div>
   <div class="foot">
     <div>解决方案</div>
@@ -612,32 +618,32 @@ body {
     <div>Skills · 功能</div>
     <div>05 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>4 SKILLS</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">四大功能模块</h1>
-    <div class="grid-2" data-anim style="margin-top:4vh">
+    <h1 class="h-xl" data-anim style="margin-top:1vh">四大功能模块</h1>
+    <div class="grid-2" data-anim style="margin-top:3vh">
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="building-2"></i></div>
         <div class="feature-title">高校信息检索</div>
-        <div class="feature-desc">30 种查询类型，覆盖基础信息、学科实力、就业质量、科研水平、师资力量、学术会议、竞赛赛事、实验室、留学费用等</div>
+        <div class="feature-desc">30 种查询类型，覆盖基础信息、学科实力、就业质量、科研水平、师资力量、学术会议、竞赛赛事、实验室、留学费用、国际高校对比等全维度查询</div>
         <div class="tag tag-green">开箱即用 · 无需额外数据</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="target"></i></div>
         <div class="feature-title">择校分析</div>
-        <div class="feature-desc">考研难度评估、性价比择校推荐（冲/稳/保）、分数线参考、调剂方向建议、择校分析报告生成</div>
+        <div class="feature-desc">考研难度评估（极难/较难/中等/适中四级）、性价比择校推荐（冲/稳/保三梯队）、分数线参考、调剂方向建议、择校分析报告生成，覆盖 15 个热门专业</div>
         <div class="tag tag-green">开箱即用 · 无需额外数据</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="briefcase"></i></div>
         <div class="feature-title">校招助手</div>
-        <div class="feature-desc">目标校筛选（核心/重点/储备三梯队）、校招策略报告、招聘 ROI 估算、毕业生流向分析、海外校招、海归评估</div>
+        <div class="feature-desc">目标校筛选（核心/重点/储备三梯队）、校招策略报告（6 章完整报告）、招聘 ROI 估算、毕业生流向分析、海外校招、海归评估，覆盖 15 个行业</div>
         <div class="tag tag-green">开箱即用 · 无需额外数据</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="trophy"></i></div>
         <div class="feature-title">人才排名</div>
-        <div class="feature-desc">结果导向排名、JD 解析与匹配、岗位推荐、专业推荐、多维对比分析、六维指标体系</div>
+        <div class="feature-desc">结果导向排名、JD 解析与匹配、岗位推荐、专业推荐、多维对比分析、六维指标体系（专业能力/AI能力/绩效/潜力/文化适配/业务贡献）</div>
         <div class="tag tag-purple">需导入员工数据</div>
       </div>
     </div>
@@ -654,10 +660,10 @@ body {
     <div>Data · 数据</div>
     <div>06 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>DATA COVERAGE</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">全面的数据覆盖</h1>
-    <div class="grid-2" data-anim style="margin-top:3vh">
+    <h1 class="h-xl" data-anim style="margin-top:1vh">全面的数据覆盖</h1>
+    <div class="grid-2" data-anim style="margin-top:2vh">
       <div>
         <table class="data-table">
           <thead>
@@ -679,9 +685,9 @@ body {
         </table>
       </div>
       <div>
-        <div class="feature-card" style="margin-bottom:2vh">
+        <div class="feature-card" style="margin-bottom:1.5vh">
           <div class="feature-title">国际高校分布</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1vh; margin-top:1.5vh; font-size:13px">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5vh; margin-top:1.5vh; font-size:17px">
             <div>🇺🇸 美国 <span class="highlight">50+</span></div>
             <div>🇬🇧 英国 <span class="highlight">20+</span></div>
             <div>🇨🇦 加拿大 <span class="highlight">6</span></div>
@@ -694,7 +700,7 @@ body {
         </div>
         <div class="feature-card">
           <div class="feature-title">中国高校覆盖</div>
-          <div style="margin-top:1vh; font-size:13px; color:var(--text-secondary)">
+          <div style="margin-top:1vh; font-size:17px; color:var(--text-secondary)">
             ✅ 39 所 985 高校全覆盖<br>
             ✅ 110 所 211 高校<br>
             ✅ 147 所双一流全覆盖<br>
@@ -716,30 +722,30 @@ body {
     <div>Update · 更新</div>
     <div>07 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>DATA UPDATE</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">数据如何更新？</h1>
-    <div class="grid-2" data-anim style="margin-top:4vh">
+    <h1 class="h-xl" data-anim style="margin-top:1vh">数据如何更新？</h1>
+    <div class="grid-2" data-anim style="margin-top:3vh">
       <div>
-        <h3 style="font-size:18px; font-weight:700; margin-bottom:2.5vh">更新方式</h3>
+        <h3 style="font-size:22px; font-weight:700; margin-bottom:2vh">更新方式</h3>
         <div class="feature-card" style="margin-bottom:1.5vh">
-          <div class="feature-icon" style="width:36px; height:36px"><i data-lucide="refresh-cw" style="width:18px; height:18px"></i></div>
+          <div class="feature-icon" style="width:40px; height:40px"><i data-lucide="refresh-cw" style="width:20px; height:20px"></i></div>
           <div class="feature-title">自动爬取</div>
-          <div class="feature-desc">软科排名、就业数据、师资数据通过 Playwright 自动爬取更新</div>
+          <div class="feature-desc">软科排名、就业数据、师资数据通过 Playwright 自动爬取更新，无需人工干预</div>
         </div>
         <div class="feature-card" style="margin-bottom:1.5vh">
-          <div class="feature-icon" style="width:36px; height:36px"><i data-lucide="upload" style="width:18px; height:18px"></i></div>
+          <div class="feature-icon" style="width:40px; height:40px"><i data-lucide="upload" style="width:20px; height:20px"></i></div>
           <div class="feature-title">手动导入</div>
-          <div class="feature-desc">支持 CSV、Excel、飞书表格三种格式一键导入员工数据</div>
+          <div class="feature-desc">支持 CSV、Excel、飞书表格三种格式一键导入员工数据，包含数据验证和脱敏处理</div>
         </div>
         <div class="feature-card">
-          <div class="feature-icon" style="width:36px; height:36px"><i data-lucide="globe" style="width:18px; height:18px"></i></div>
+          <div class="feature-icon" style="width:40px; height:40px"><i data-lucide="globe" style="width:20px; height:20px"></i></div>
           <div class="feature-title">Web 搜索补充</div>
-          <div class="feature-desc">本地数据不足时自动通过 Web Search 获取最新信息</div>
+          <div class="feature-desc">本地数据不足时自动通过 Web Search 获取最新信息，保证数据时效性</div>
         </div>
       </div>
       <div>
-        <h3 style="font-size:18px; font-weight:700; margin-bottom:2.5vh">更新命令</h3>
+        <h3 style="font-size:22px; font-weight:700; margin-bottom:2vh">更新命令</h3>
         <div class="code-block">
           <div><span class="code-comment"># 检查数据时效</span></div>
           <div><span class="code-command">python scripts/update/check_updates.py</span></div>
@@ -771,15 +777,15 @@ body {
     <div>Innovation · 创新</div>
     <div>08 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>OUTCOME-BASED RANKING</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">结果导向排名</h1>
-    <p class="lead" style="max-width:60vw; margin-top:2vh" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:1vh">结果导向排名</h1>
+    <p class="lead" style="max-width:70vw; margin-top:1.5vh" data-anim>
       不看学术排名，看<span style="color:var(--accent); font-weight:700">该校毕业生在企业中的实际表现</span>
     </p>
-    <div class="grid-2" data-anim style="margin-top:4vh">
+    <div class="grid-2" data-anim style="margin-top:3vh">
       <div>
-        <div class="grid-3" style="gap:1.5vw">
+        <div class="grid-3" style="gap:1vw">
           <div class="stat-card">
             <div class="stat-nb">20<span class="stat-unit">%</span></div>
             <div class="stat-label">专业能力</div>
@@ -796,13 +802,37 @@ body {
             <div class="stat-note">学习、适应性</div>
           </div>
         </div>
+        <div class="callout" style="margin-top:2vh">
+          <div class="callout-title">为什么需要结果导向排名？</div>
+          <div class="callout-text">
+            传统排名（QS、THE、软科）基于<strong>输入指标</strong>：论文数量、科研经费、师生比<br><br>
+            企业需要<strong>输出指标</strong>：哪些学校的毕业生实际表现最好？哪些学校的员工留存率最高？<br><br>
+            人才排名通过分析企业内部员工数据，生成<strong>结果导向</strong>的高校排名
+          </div>
+        </div>
       </div>
-      <div class="callout">
-        <div class="callout-title">为什么需要结果导向排名？</div>
-        <div class="callout-text">
-          传统排名（QS、THE、软科）基于<strong>输入指标</strong>：论文数量、科研经费、师生比<br><br>
-          企业需要<strong>输出指标</strong>：哪些学校的毕业生实际表现最好？哪些学校的员工留存率最高？<br><br>
-          人才排名通过分析企业内部员工数据，生成<strong>结果导向</strong>的高校排名
+      <div>
+        <div class="feature-card" style="margin-bottom:1.5vh">
+          <div class="feature-title">9 种岗位类型</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1vh; margin-top:1vh; font-size:16px; color:var(--text-secondary)">
+            <div>技术类</div>
+            <div>产品类</div>
+            <div>设计类</div>
+            <div>研发类</div>
+            <div>生产类</div>
+            <div>运营类</div>
+            <div>市场类</div>
+            <div>职能类</div>
+            <div>管理类</div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">置信度机制</div>
+          <div style="margin-top:1vh; font-size:16px; color:var(--text-secondary)">
+            <div style="margin-bottom:0.5vh">🟢 <strong>高置信度</strong>：样本量 ≥ 50</div>
+            <div style="margin-bottom:0.5vh">🟡 <strong>中置信度</strong>：样本量 20-49</div>
+            <div>🔴 <strong>低置信度</strong>：样本量 < 20</div>
+          </div>
         </div>
       </div>
     </div>
@@ -819,39 +849,39 @@ body {
     <div>Metrics · 指标</div>
     <div>09 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>6-DIMENSION MODEL</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">六维指标体系</h1>
-    <div class="grid-3" data-anim style="margin-top:4vh">
+    <h1 class="h-xl" data-anim style="margin-top:1vh">六维指标体系</h1>
+    <div class="grid-3" data-anim style="margin-top:3vh">
       <div class="feature-card">
-        <div style="font-size:40px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">01</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">01</div>
         <div class="feature-title">专业能力 (20%)</div>
-        <div class="feature-desc">岗位核心技能，按 9 种岗位类型动态调整子维度权重：技术类、产品类、设计类、研发类、生产类、运营类、市场类、职能类、管理类</div>
+        <div class="feature-desc">岗位核心技能，按 9 种岗位类型动态调整子维度权重。技术类侧重代码质量和问题解决，产品类侧重需求分析和项目管理</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:40px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">02</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">02</div>
         <div class="feature-title">AI 能力 (20%)</div>
         <div class="feature-desc">AI 工具熟练度、AI 协作能力、AI 学习速度、AI 创新应用。覆盖 ChatGPT、Copilot、Midjourney 等主流 AI 工具</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:40px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">03</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">03</div>
         <div class="feature-title">绩效表现 (15%)</div>
-        <div class="feature-desc">任务产出质量、工作效率、项目贡献度、关键决策影响力</div>
+        <div class="feature-desc">任务产出质量、工作效率、项目贡献度、关键决策影响力。基于实际工作数据而非主观评价</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:40px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">04</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">04</div>
         <div class="feature-title">潜力与成长 (25%)</div>
-        <div class="feature-desc">学习能力、适应性、成长速度。权重最高，因为校招主要看潜力而非当前能力</div>
+        <div class="feature-desc">学习能力、适应性、成长速度。权重最高，因为校招主要看潜力而非当前能力。包含晋升速度和技能提升曲线</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:40px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">05</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">05</div>
         <div class="feature-title">文化适配 (10%)</div>
-        <div class="feature-desc">价值观匹配、团队融入度、内部活动参与度、同事评价</div>
+        <div class="feature-desc">价值观匹配、团队融入度、内部活动参与度、同事评价。确保人才与企业文化契合</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:40px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">06</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.25; margin-bottom:1vh">06</div>
         <div class="feature-title">业务贡献 (10%)</div>
-        <div class="feature-desc">收入贡献、成本控制、客户满意度、创新价值</div>
+        <div class="feature-desc">收入贡献、成本控制、客户满意度、创新价值。量化员工对业务的实际贡献</div>
       </div>
     </div>
   </div>
@@ -867,10 +897,10 @@ body {
     <div>Security · 安全</div>
     <div>10 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>DATA SECURITY</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">数据安全保障</h1>
-    <p class="lead" style="max-width:60vw; margin-top:2vh" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:1vh">数据安全保障</h1>
+    <p class="lead" style="max-width:70vw; margin-top:1.5vh" data-anim>
       原始数据不存储，只保留脱敏后的聚合指标，排名结果不关联具体员工
     </p>
     <div class="pipeline" data-anim>
@@ -895,18 +925,18 @@ body {
         <div class="step-desc">高校级聚合，不暴露个人</div>
       </div>
     </div>
-    <div class="grid-3" data-anim style="margin-top:3vh">
+    <div class="grid-3" data-anim style="margin-top:2vh">
       <div class="callout">
         <div class="callout-title">原始数据不存储</div>
-        <div class="callout-text">员工原始数据用完即弃，只保留脱敏后的聚合指标</div>
+        <div class="callout-text">员工原始数据用完即弃，只保留脱敏后的聚合指标。确保数据不会泄露</div>
       </div>
       <div class="callout">
         <div class="callout-title">标识符哈希化</div>
-        <div class="callout-text">员工 ID 和部门名称通过 SHA-256 哈希化，不可逆</div>
+        <div class="callout-text">员工 ID 和部门名称通过 SHA-256 哈希化，不可逆。即使数据泄露也无法还原</div>
       </div>
       <div class="callout">
         <div class="callout-title">置信度标注</div>
-        <div class="callout-text">样本量不足时自动降低置信度，避免误导性结论</div>
+        <div class="callout-text">样本量不足时自动降低置信度，避免误导性结论。确保排名结果可靠</div>
       </div>
     </div>
   </div>
@@ -922,16 +952,17 @@ body {
     <div>Demo · 演示</div>
     <div>11 / 14</div>
   </div>
-  <div style="display:grid; gap:3vh; align-content:center; min-height:80vh">
+  <div style="display:grid; gap:2vh; align-content:center; min-height:85vh">
     <div class="kicker" data-anim>LIVE DEMO</div>
     <h1 class="h-hero" data-anim>现场演示</h1>
-    <div class="grid-2" data-anim style="margin-top:3vh">
+    <div class="grid-2" data-anim style="margin-top:2vh">
       <div class="callout">
         <div class="callout-title">高校信息检索</div>
         <div class="callout-text">
           "清华有哪些 A+ 学科？"<br>
           "CMU 和斯坦福 CS 哪个好？"<br>
-          "NeurIPS 是什么级别的会议？"
+          "NeurIPS 是什么级别的会议？"<br>
+          "计算机学科哪些学校最强？"
         </div>
       </div>
       <div class="callout">
@@ -939,7 +970,8 @@ body {
         <div class="callout-text">
           "哪些学校毕业的工程师表现最好？"<br>
           "帮我分析这个岗位应该去哪招人"<br>
-          "清华和北大毕业的员工哪个表现好？"
+          "清华和北大毕业的员工哪个表现好？"<br>
+          "算法工程师推荐哪些学校？"
         </div>
       </div>
       <div class="callout">
@@ -947,7 +979,8 @@ body {
         <div class="callout-text">
           "清华计算机考研难吗？"<br>
           "计算机考研推荐哪些学校？"<br>
-          "如果考不上 985，可以调剂到哪里？"
+          "如果考不上 985，可以调剂到哪里？"<br>
+          "复旦在河南多少分能上？"
         </div>
       </div>
       <div class="callout">
@@ -955,7 +988,8 @@ body {
         <div class="callout-text">
           "我们公司做芯片的，应该去哪些学校招人？"<br>
           "帮我生成校招策略报告"<br>
-          "去美国哪些学校招人？"
+          "去美国哪些学校招人？"<br>
+          "校招 ROI 是多少？"
         </div>
       </div>
     </div>
@@ -972,9 +1006,9 @@ body {
     <div>Install · 安装</div>
     <div>12 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>QUICK START</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">四步安装，即刻使用</h1>
+    <h1 class="h-xl" data-anim style="margin-top:1vh">四步安装，即刻使用</h1>
     <div class="code-block" data-anim>
       <div><span class="code-comment"># 1. 创建 skills 目录</span></div>
       <div>mkdir -p ~/.opencode/skills</div>
@@ -988,7 +1022,7 @@ body {
       <div><span class="code-comment"># 4. 运行安装脚本（自动注册 4 个 Skill）</span></div>
       <div><span class="code-command">bash ~/.opencode/skills/university-insight/install.sh</span></div>
     </div>
-    <div class="grid-4" data-anim style="margin-top:4vh">
+    <div class="grid-4" data-anim style="margin-top:3vh">
       <div class="feature-card" style="text-align:center">
         <div class="feature-icon" style="margin:0 auto 1vh"><i data-lucide="search"></i></div>
         <div class="feature-title">高校信息检索</div>
@@ -1023,36 +1057,36 @@ body {
     <div>Cases · 案例</div>
     <div>13 / 14</div>
   </div>
-  <div style="padding-top:5vh">
+  <div style="padding-top:4vh">
     <div class="kicker" data-anim>USE CASES</div>
-    <h1 class="h-xl" data-anim style="margin-top:1.5vh">真实使用场景</h1>
-    <div class="grid-2" data-anim style="margin-top:4vh">
+    <h1 class="h-xl" data-anim style="margin-top:1vh">真实使用场景</h1>
+    <div class="grid-2" data-anim style="margin-top:3vh">
       <div class="callout">
         <div class="callout-title">HR 场景</div>
         <div class="callout-text">
-          <strong>输入：</strong>"我们公司做芯片的，应该去哪些学校招人？"<br>
-          <strong>输出：</strong>自动推荐核心校（清华、北大、浙大）/ 重点校 / 储备校三梯队
+          <strong>输入：</strong>"我们公司做芯片的，应该去哪些学校招人？"<br><br>
+          <strong>输出：</strong>自动推荐核心校（清华、北大、浙大）/ 重点校（华科、西交、成电）/ 储备校三梯队，附带学科评级和招聘 ROI 估算
         </div>
       </div>
       <div class="callout">
         <div class="callout-title">学生场景</div>
         <div class="callout-text">
-          <strong>输入：</strong>"清华计算机考研难吗？"<br>
-          <strong>输出：</strong>极难，A+ 学科，TOP1 排名，高竞争比，建议考虑替代方案
+          <strong>输入：</strong>"清华计算机考研难吗？"<br><br>
+          <strong>输出：</strong>极难，A+ 学科，TOP1 排名，高竞争比。建议考虑替代方案：浙大（A+）、上交（A+）、华科（A）
         </div>
       </div>
       <div class="callout">
         <div class="callout-title">留学场景</div>
         <div class="callout-text">
-          <strong>输入：</strong>"CS 硕士去美国哪些学校？"<br>
-          <strong>输出：</strong>冲（MIT、Stanford）/ 稳（CMU、UCB）/ 保（UIUC、UW）三梯队推荐
+          <strong>输入：</strong>"CS 硕士去美国哪些学校？"<br><br>
+          <strong>输出：</strong>冲（MIT、Stanford、CMU）/ 稳（UCB、UIUC、UW）/ 保（Georgia Tech、UT Austin）三梯队推荐
         </div>
       </div>
       <div class="callout">
         <div class="callout-title">人才分析场景</div>
         <div class="callout-text">
-          <strong>输入：</strong>"哪些学校毕业的工程师表现最好？"<br>
-          <strong>输出：</strong>结果导向排名 + 置信度标注（样本量 ≥ 50 为高置信度）
+          <strong>输入：</strong>"哪些学校毕业的工程师表现最好？"<br><br>
+          <strong>输出：</strong>结果导向排名 + 置信度标注。浙大（95.2分，高置信度）、清华（93.8分，高置信度）、北大（92.1分，高置信度）
         </div>
       </div>
     </div>
@@ -1069,11 +1103,11 @@ body {
     <div>End · 结尾</div>
     <div>Vol.01</div>
   </div>
-  <div style="display:grid; gap:2.5vh; align-content:center; min-height:80vh; text-align:center">
+  <div style="display:grid; gap:3vh; align-content:center; min-height:85vh; text-align:center">
     <div class="kicker" data-anim>THANK YOU</div>
     <h1 class="h-hero" data-anim>全球高校洞察系统</h1>
     <h2 class="h-sub" data-anim>University Insight</h2>
-    <p class="lead" style="max-width:50vw; margin:0 auto" data-anim>
+    <p class="lead" style="max-width:60vw; margin:0 auto" data-anim>
       让 AI Agent 成为你的高校情报 + 人才分析助手
     </p>
     <div style="margin-top:3vh" data-anim>
