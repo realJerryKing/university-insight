@@ -10,67 +10,56 @@
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root {
-  /* 🌊 靛蓝瓷 (Indigo Porcelain) */
-  --ink:#0a1f3d;
-  --ink-rgb:10,31,61;
-  --paper:#f1f3f5;
-  --paper-rgb:241,243,245;
-  --paper-tint:#e4e8ec;
-  --ink-tint:#152a4a;
-
-  --font-serif: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+  --bg: #000000;
+  --bg-gradient: linear-gradient(180deg, #000000 0%, #0a0a1a 100%);
+  --text: #ffffff;
+  --text-secondary: rgba(255,255,255,0.6);
+  --text-tertiary: rgba(255,255,255,0.4);
+  --accent: #6366f1;
+  --accent-light: rgba(99,102,241,0.2);
+  --card-bg: rgba(255,255,255,0.05);
+  --card-border: rgba(255,255,255,0.1);
+  --font-serif: 'Noto Serif SC', Georgia, serif;
   --font-sans: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', 'SF Mono', monospace;
-
-  --slide-w: 100vw;
-  --slide-h: 100vh;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: var(--font-sans);
-  background: rgb(var(--paper-rgb));
-  color: rgb(var(--ink-rgb));
+  background: var(--bg);
+  color: var(--text);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 #deck {
   display: flex;
-  width: calc(var(--slide-w) * 12);
-  height: var(--slide-h);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  width: calc(100vw * 14);
+  height: 100vh;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .slide {
-  width: var(--slide-w);
-  height: var(--slide-h);
-  padding: 6vh 8vw;
+  width: 100vw;
+  height: 100vh;
+  padding: 8vh 10vw;
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
+  background: var(--bg);
 }
 
-/* Themes */
-.slide.light {
-  background: rgb(var(--paper-rgb));
-  color: rgb(var(--ink-rgb));
-}
-
-.slide.dark {
-  background: rgb(var(--ink-rgb));
-  color: rgb(var(--paper-rgb));
-}
-
-.slide.hero.dark {
-  background: linear-gradient(135deg, rgb(var(--ink-rgb)) 0%, rgb(var(--ink-tint)) 100%);
-  color: rgb(var(--paper-rgb));
-}
-
-.slide.hero.light {
-  background: linear-gradient(135deg, rgb(var(--paper-rgb)) 0%, rgb(var(--paper-tint)) 100%);
-  color: rgb(var(--ink-rgb));
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.08) 0%, transparent 60%);
+  pointer-events: none;
 }
 
 /* Chrome & Foot */
@@ -79,13 +68,13 @@ body {
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  opacity: 0.5;
+  color: var(--text-tertiary);
   position: absolute;
-  top: 3vh;
-  left: 8vw;
-  right: 8vw;
+  top: 4vh;
+  left: 10vw;
+  right: 10vw;
 }
 
 .foot {
@@ -94,25 +83,28 @@ body {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.1em;
-  opacity: 0.4;
+  color: var(--text-tertiary);
   position: absolute;
-  bottom: 3vh;
-  left: 8vw;
-  right: 8vw;
+  bottom: 4vh;
+  left: 10vw;
+  right: 10vw;
 }
 
 /* Typography */
 .h-hero {
   font-family: var(--font-serif);
-  font-size: clamp(48px, 8vw, 120px);
+  font-size: clamp(56px, 9vw, 140px);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #ffffff 0%, #a0a0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .h-xl {
   font-family: var(--font-serif);
-  font-size: clamp(36px, 5vw, 72px);
+  font-size: clamp(40px, 6vw, 80px);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -123,7 +115,7 @@ body {
   font-size: clamp(24px, 3vw, 48px);
   font-weight: 500;
   line-height: 1.3;
-  opacity: 0.8;
+  color: var(--text-secondary);
 }
 
 .h-md {
@@ -137,70 +129,78 @@ body {
   font-family: var(--font-sans);
   font-size: clamp(16px, 2vw, 24px);
   font-weight: 400;
-  line-height: 1.6;
-  opacity: 0.8;
+  line-height: 1.7;
+  color: var(--text-secondary);
 }
 
 .kicker {
   font-family: var(--font-mono);
   font-size: clamp(12px, 1.2vw, 16px);
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  opacity: 0.6;
+  color: var(--accent);
 }
 
 .meta-row {
   display: flex;
-  gap: 1em;
+  gap: 1.5em;
   font-family: var(--font-mono);
   font-size: 13px;
-  opacity: 0.5;
+  color: var(--text-tertiary);
 }
 
 /* Stat Cards */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 3vw;
+  gap: 2vw;
   margin-top: 6vh;
 }
 
 .stat-card {
   text-align: center;
-  padding: 3vh 2vw;
-  border: 1px solid rgba(var(--ink-rgb), 0.1);
-  border-radius: 12px;
+  padding: 4vh 2vw;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
 }
 
-.dark .stat-card {
-  border-color: rgba(var(--paper-rgb), 0.15);
+.stat-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(99,102,241,0.3);
+  transform: translateY(-4px);
 }
 
 .stat-nb {
   font-family: var(--font-serif);
-  font-size: clamp(36px, 5vw, 64px);
+  font-size: clamp(40px, 6vw, 72px);
   font-weight: 900;
   line-height: 1;
+  background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .stat-unit {
   font-size: 0.4em;
   font-weight: 600;
-  opacity: 0.7;
 }
 
 .stat-label {
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  margin-top: 1vh;
+  margin-top: 1.5vh;
+  color: var(--text);
 }
 
 .stat-note {
   font-family: var(--font-mono);
-  font-size: 11px;
-  opacity: 0.5;
+  font-size: 12px;
+  color: var(--text-tertiary);
   margin-top: 0.5vh;
 }
 
@@ -208,44 +208,55 @@ body {
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4vw;
+  gap: 3vw;
   align-items: start;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3vw;
-  margin-top: 4vh;
+  gap: 2vw;
+  margin-top: 5vh;
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2vw;
-  margin-top: 4vh;
+  margin-top: 5vh;
 }
 
 /* Feature Cards */
 .feature-card {
-  padding: 3vh 2vw;
-  border: 1px solid rgba(var(--ink-rgb), 0.1);
-  border-radius: 12px;
+  padding: 3vh 2.5vw;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
   transition: all 0.3s ease;
 }
 
-.dark .feature-card {
-  border-color: rgba(var(--paper-rgb), 0.15);
-}
-
 .feature-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(99,102,241,0.3);
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
 }
 
 .feature-icon {
-  font-size: 32px;
+  width: 48px;
+  height: 48px;
+  background: var(--accent-light);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 2vh;
+}
+
+.feature-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
 }
 
 .feature-title {
@@ -257,35 +268,35 @@ body {
 
 .feature-desc {
   font-size: 14px;
-  opacity: 0.7;
+  color: var(--text-secondary);
   line-height: 1.6;
 }
 
 /* Pipeline */
 .pipeline {
   display: flex;
-  gap: 2vw;
-  margin-top: 4vh;
+  gap: 1.5vw;
+  margin-top: 5vh;
 }
 
 .step {
   flex: 1;
   text-align: center;
   padding: 3vh 2vw;
-  border: 1px solid rgba(var(--ink-rgb), 0.1);
-  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
   position: relative;
-}
-
-.dark .step {
-  border-color: rgba(var(--paper-rgb), 0.15);
 }
 
 .step-nb {
   font-family: var(--font-serif);
   font-size: 48px;
   font-weight: 900;
-  opacity: 0.2;
+  background: linear-gradient(135deg, var(--accent) 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.3;
 }
 
 .step-title {
@@ -297,7 +308,7 @@ body {
 
 .step-desc {
   font-size: 13px;
-  opacity: 0.6;
+  color: var(--text-secondary);
   margin-top: 0.5vh;
 }
 
@@ -306,109 +317,103 @@ body {
   width: 100%;
   border-collapse: collapse;
   margin-top: 4vh;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .data-table th {
   text-align: left;
-  padding: 1.5vh 1.5vw;
-  border-bottom: 2px solid rgba(var(--ink-rgb), 0.2);
+  padding: 2vh 2vw;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-}
-
-.dark .data-table th {
-  border-bottom-color: rgba(var(--paper-rgb), 0.2);
+  color: var(--text-secondary);
 }
 
 .data-table td {
-  padding: 1.5vh 1.5vw;
-  border-bottom: 1px solid rgba(var(--ink-rgb), 0.08);
+  padding: 2vh 2vw;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
-.dark .data-table td {
-  border-bottom-color: rgba(var(--paper-rgb), 0.08);
+.data-table tr:hover td {
+  background: rgba(255,255,255,0.03);
 }
 
 /* Callout */
 .callout {
   padding: 3vh 3vw;
-  border-left: 4px solid rgba(var(--ink-rgb), 0.3);
-  background: rgba(var(--ink-rgb), 0.05);
-  border-radius: 0 12px 12px 0;
-  margin-top: 4vh;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
 }
 
-.dark .callout {
-  border-left-color: rgba(var(--paper-rgb), 0.3);
-  background: rgba(var(--paper-rgb), 0.05);
+.callout-title {
+  font-weight: 700;
+  margin-bottom: 2vh;
+  font-size: 18px;
 }
 
-.callout-src {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  opacity: 0.5;
-  margin-top: 1vh;
+.callout-text {
+  color: var(--text-secondary);
+  line-height: 1.8;
 }
 
 /* Code Block */
 .code-block {
-  background: rgba(var(--ink-rgb), 0.05);
-  border: 1px solid rgba(var(--ink-rgb), 0.1);
-  border-radius: 12px;
-  padding: 2vh 2vw;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 3vh 3vw;
   font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.8;
-  margin-top: 3vh;
-  overflow-x: auto;
+  font-size: 15px;
+  line-height: 2;
+  margin-top: 4vh;
 }
 
-.dark .code-block {
-  background: rgba(var(--paper-rgb), 0.05);
-  border-color: rgba(var(--paper-rgb), 0.1);
+.code-comment {
+  color: var(--text-tertiary);
+}
+
+.code-command {
+  color: var(--accent);
 }
 
 /* Navigation */
 #nav {
   position: fixed;
-  bottom: 3vh;
+  bottom: 4vh;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 12px;
+  gap: 10px;
   z-index: 100;
 }
 
 #nav button {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  border: 1px solid rgba(var(--ink-rgb), 0.3);
+  border: 1px solid rgba(255,255,255,0.3);
   background: transparent;
   cursor: pointer;
   transition: all 0.3s;
-}
-
-.dark ~ #nav button {
-  border-color: rgba(var(--paper-rgb), 0.3);
+  padding: 0;
 }
 
 #nav button.active {
-  background: rgb(var(--ink-rgb));
-}
-
-.dark ~ #nav button.active {
-  background: rgb(var(--paper-rgb));
+  background: var(--accent);
+  border-color: var(--accent);
+  width: 24px;
+  border-radius: 4px;
 }
 
 /* Animations */
 [data-anim] {
   opacity: 0;
-  transform: translateY(20px);
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .slide.active [data-anim] {
@@ -421,6 +426,7 @@ body {
 .slide.active [data-anim]:nth-child(3) { transition-delay: 0.3s; }
 .slide.active [data-anim]:nth-child(4) { transition-delay: 0.4s; }
 .slide.active [data-anim]:nth-child(5) { transition-delay: 0.5s; }
+.slide.active [data-anim]:nth-child(6) { transition-delay: 0.6s; }
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -437,16 +443,16 @@ body {
 <div id="deck">
 
 <!-- Slide 1: 封面 -->
-<section class="slide hero dark active">
+<section class="slide active">
   <div class="chrome">
     <div>University Insight · 2026</div>
     <div>Vol.01</div>
   </div>
-  <div style="display:grid; gap:4vh; align-content:center; min-height:80vh">
+  <div style="display:grid; gap:3vh; align-content:center; min-height:80vh">
     <div class="kicker" data-anim>AI Agent Skill</div>
     <h1 class="h-hero" data-anim>全球高校洞察系统</h1>
     <h2 class="h-sub" data-anim>高校信息 + 人才分析 + 排名洞察</h2>
-    <p class="lead" style="max-width:60vw" data-anim>
+    <p class="lead" style="max-width:50vw" data-anim>
       覆盖 323+ 高校 · 4 大功能模块 · 结果导向排名
     </p>
     <div class="meta-row" data-anim>
@@ -454,61 +460,90 @@ body {
     </div>
   </div>
   <div class="foot">
-    <div>让 AI Agent 成为你的高校情报 + 人才分析助手</div>
+    <div>让 AI Agent 成为你的高校情报助手</div>
     <div>— 2026 —</div>
   </div>
 </section>
 
 <!-- Slide 2: 问题 -->
-<section class="slide light">
+<section class="slide">
   <div class="chrome">
-    <div>Problem · 痛点分析</div>
-    <div>Act I · 2 / 12</div>
+    <div>Problem · 痛点</div>
+    <div>02 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>THE PROBLEM</div>
-    <h1 class="h-xl" data-anim>信息碎片化</h1>
-    <p class="lead" style="max-width:70vw; margin-top:3vh" data-anim>
-      高校数据分散在数十个网站、PDF 和数据库中<br>
-      没有统一的数据源，没有结果导向的排名
-    </p>
-    <div class="grid-3" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">为什么需要这个工具？</h1>
+    <div class="grid-3" data-anim style="margin-top:6vh">
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="search"></i></div>
         <div class="feature-title">信息碎片化</div>
-        <div class="feature-desc">排名、学科、就业、师资数据分散在数十个网站</div>
+        <div class="feature-desc">高校数据分散在数十个网站、PDF 和数据库中，没有统一的数据源</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="clock"></i></div>
         <div class="feature-title">人工对比成本高</div>
-        <div class="feature-desc">跨维度对比高校需要数小时的人工调研</div>
+        <div class="feature-desc">跨多个维度对比高校需要数小时的人工调研，效率极低</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="shield-off"></i></div>
-        <div class="feature-title">数据安全顾虑</div>
-        <div class="feature-desc">无法将员工数据分享给外部排名服务</div>
+        <div class="feature-title">缺乏结果导向排名</div>
+        <div class="feature-desc">传统排名基于输入指标，企业需要基于员工实际表现的排名</div>
       </div>
     </div>
   </div>
   <div class="foot">
     <div>痛点分析</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 3: 解决方案 -->
-<section class="slide dark">
+<!-- Slide 3: 面向用户 -->
+<section class="slide">
   <div class="chrome">
-    <div>Solution · 解决方案</div>
-    <div>Act I · 3 / 12</div>
+    <div>Users · 用户</div>
+    <div>03 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
+    <div class="kicker" data-anim>TARGET USERS</div>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">面向谁？</h1>
+    <div class="grid-3" data-anim style="margin-top:6vh">
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="graduation-cap"></i></div>
+        <div class="feature-title">学生 & 家长</div>
+        <div class="feature-desc">考研择校、高考志愿、留学选校、专业选择</div>
+        <div style="margin-top:2vh; font-family:var(--font-mono); font-size:12px; color:var(--accent)">择校分析 Skill</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="briefcase"></i></div>
+        <div class="feature-title">HR & 校招团队</div>
+        <div class="feature-desc">目标校筛选、校招策略、ROI 估算、人才评估</div>
+        <div style="margin-top:2vh; font-family:var(--font-mono); font-size:12px; color:var(--accent)">校招助手 Skill</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="bar-chart-2"></i></div>
+        <div class="feature-title">人才分析师</div>
+        <div class="feature-desc">人才效能排名、JD 分析、招聘决策支持</div>
+        <div style="margin-top:2vh; font-family:var(--font-mono); font-size:12px; color:var(--accent)">人才排名 Skill</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div>面向用户</div>
+    <div>—</div>
+  </div>
+</section>
+
+<!-- Slide 4: 解决方案 -->
+<section class="slide">
+  <div class="chrome">
+    <div>Solution · 方案</div>
+    <div>04 / 14</div>
+  </div>
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>THE SOLUTION</div>
-    <h1 class="h-xl" data-anim>一站式 AI Agent Skill</h1>
-    <p class="lead" style="max-width:70vw; margin-top:3vh" data-anim>
-      统一数据层 + 30 种查询 + 结果导向排名 + 数据安全保障
-    </p>
-    <div class="grid-4" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">一站式 AI Agent Skill</h1>
+    <div class="stat-grid" data-anim>
       <div class="stat-card">
         <div class="stat-nb">323<span class="stat-unit">+</span></div>
         <div class="stat-label">高校覆盖</div>
@@ -533,61 +568,61 @@ body {
   </div>
   <div class="foot">
     <div>解决方案</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 4: 四大 Skills -->
-<section class="slide light">
+<!-- Slide 5: 四大 Skills -->
+<section class="slide">
   <div class="chrome">
-    <div>Skills · 功能模块</div>
-    <div>Act II · 4 / 12</div>
+    <div>Skills · 功能</div>
+    <div>05 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>4 SKILLS</div>
-    <h1 class="h-xl" data-anim>四大功能模块</h1>
-    <div class="grid-2" style="margin-top:5vh" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">四大功能模块</h1>
+    <div class="grid-2" data-anim style="margin-top:5vh">
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="building-2"></i></div>
         <div class="feature-title">高校信息检索</div>
         <div class="feature-desc">30 种查询类型，覆盖学科、排名、就业、师资、会议、竞赛、实验室、留学</div>
-        <div style="margin-top:1vh; font-family:var(--font-mono); font-size:12px; opacity:0.5">开箱即用</div>
+        <div style="margin-top:2vh; padding:6px 12px; background:rgba(34,197,94,0.15); border-radius:100px; display:inline-block; font-size:12px; font-weight:600; color:#22c55e">开箱即用</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="graduation-cap"></i></div>
         <div class="feature-title">择校分析</div>
         <div class="feature-desc">考研难度评估、性价比择校、分数线参考、调剂建议、择校报告</div>
-        <div style="margin-top:1vh; font-family:var(--font-mono); font-size:12px; opacity:0.5">开箱即用</div>
+        <div style="margin-top:2vh; padding:6px 12px; background:rgba(34,197,94,0.15); border-radius:100px; display:inline-block; font-size:12px; font-weight:600; color:#22c55e">开箱即用</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="briefcase"></i></div>
         <div class="feature-title">校招助手</div>
         <div class="feature-desc">目标校筛选、校招策略、ROI 估算、毕业生流向、海外校招</div>
-        <div style="margin-top:1vh; font-family:var(--font-mono); font-size:12px; opacity:0.5">开箱即用</div>
+        <div style="margin-top:2vh; padding:6px 12px; background:rgba(34,197,94,0.15); border-radius:100px; display:inline-block; font-size:12px; font-weight:600; color:#22c55e">开箱即用</div>
       </div>
       <div class="feature-card">
         <div class="feature-icon"><i data-lucide="trophy"></i></div>
         <div class="feature-title">人才排名</div>
         <div class="feature-desc">结果导向排名、JD 解析、岗位匹配、人才画像、多维对比</div>
-        <div style="margin-top:1vh; font-family:var(--font-mono); font-size:12px; opacity:0.5">需导入数据</div>
+        <div style="margin-top:2vh; padding:6px 12px; background:rgba(99,102,241,0.15); border-radius:100px; display:inline-block; font-size:12px; font-weight:600; color:var(--accent)">需导入数据</div>
       </div>
     </div>
   </div>
   <div class="foot">
     <div>功能模块</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 5: 数据覆盖 -->
-<section class="slide hero light">
+<!-- Slide 6: 数据覆盖 -->
+<section class="slide">
   <div class="chrome">
-    <div>Data · 数据覆盖</div>
-    <div>Act II · 5 / 12</div>
+    <div>Data · 数据</div>
+    <div>06 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>DATA COVERAGE</div>
-    <h1 class="h-xl" data-anim>全面覆盖</h1>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">全面覆盖</h1>
     <table class="data-table" data-anim>
       <thead>
         <tr>
@@ -597,35 +632,81 @@ body {
         </tr>
       </thead>
       <tbody>
-        <tr><td>中国高校</td><td>148 所</td><td>含全部 147 所双一流</td></tr>
-        <tr><td>国际高校</td><td>192 所</td><td>27 个国家/地区</td></tr>
-        <tr><td>学科评估</td><td>1,483 条</td><td>95 学科 A+/A/A-/B+</td></tr>
-        <tr><td>学术会议</td><td>50 个</td><td>44 国际 + 6 国内</td></tr>
-        <tr><td>竞赛赛事</td><td>48 个</td><td>28 国际 + 20 国内</td></tr>
-        <tr><td>实验室</td><td>56 个</td><td>36 国内 + 20 国际</td></tr>
-        <tr><td>学科排名</td><td>10 学科</td><td>QS 2026 TOP20</td></tr>
+        <tr><td>中国高校</td><td style="font-weight:700; color:var(--accent)">148 所</td><td>含全部 147 所双一流</td></tr>
+        <tr><td>国际高校</td><td style="font-weight:700; color:var(--accent)">192 所</td><td>27 个国家/地区</td></tr>
+        <tr><td>学科评估</td><td style="font-weight:700; color:var(--accent)">1,483 条</td><td>95 学科 A+/A/A-/B+</td></tr>
+        <tr><td>学术会议</td><td style="font-weight:700; color:var(--accent)">50 个</td><td>44 国际 + 6 国内</td></tr>
+        <tr><td>竞赛赛事</td><td style="font-weight:700; color:var(--accent)">48 个</td><td>28 国际 + 20 国内</td></tr>
+        <tr><td>实验室</td><td style="font-weight:700; color:var(--accent)">56 个</td><td>36 国内 + 20 国际</td></tr>
+        <tr><td>学科排名</td><td style="font-weight:700; color:var(--accent)">10 学科</td><td>QS 2026 TOP20</td></tr>
       </tbody>
     </table>
   </div>
   <div class="foot">
     <div>数据覆盖</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 6: 人才排名 - 核心创新 -->
-<section class="slide dark">
+<!-- Slide 7: 数据更新 -->
+<section class="slide">
   <div class="chrome">
-    <div>Innovation · 核心创新</div>
-    <div>Act III · 6 / 12</div>
+    <div>Update · 更新</div>
+    <div>07 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
+    <div class="kicker" data-anim>DATA UPDATE</div>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">数据如何更新？</h1>
+    <div class="grid-2" data-anim style="margin-top:5vh">
+      <div>
+        <h3 style="font-size:20px; font-weight:700; margin-bottom:3vh">更新方式</h3>
+        <div class="feature-card" style="margin-bottom:2vh">
+          <div class="feature-title">自动爬取</div>
+          <div class="feature-desc">软科排名、就业数据、师资数据自动更新</div>
+        </div>
+        <div class="feature-card" style="margin-bottom:2vh">
+          <div class="feature-title">手动导入</div>
+          <div class="feature-desc">CSV / Excel / 飞书表格一键导入</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Web 搜索</div>
+          <div class="feature-desc">本地数据不足时自动补充最新信息</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:20px; font-weight:700; margin-bottom:3vh">更新频率</h3>
+        <div class="code-block">
+          <div><span class="code-comment"># 检查数据时效</span></div>
+          <div><span class="code-command">python scripts/update/check_updates.py</span></div>
+          <br>
+          <div><span class="code-comment"># 更新公开数据</span></div>
+          <div><span class="code-command">python scripts/update/update_all.py</span></div>
+          <br>
+          <div><span class="code-comment"># 导入员工数据</span></div>
+          <div><span class="code-command">python scripts/import/import_from_excel.py --input data.xlsx</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div>数据更新</div>
+    <div>—</div>
+  </div>
+</section>
+
+<!-- Slide 8: 人才排名 - 核心创新 -->
+<section class="slide">
+  <div class="chrome">
+    <div>Innovation · 创新</div>
+    <div>08 / 14</div>
+  </div>
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>OUTCOME-BASED RANKING</div>
-    <h1 class="h-xl" data-anim>结果导向排名</h1>
-    <p class="lead" style="max-width:70vw; margin-top:3vh" data-anim>
-      不看学术排名，看<span style="font-weight:700">该校毕业生在企业中的实际表现</span>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">结果导向排名</h1>
+    <p class="lead" style="max-width:60vw; margin-top:3vh" data-anim>
+      不看学术排名，看<span style="color:var(--accent); font-weight:700">该校毕业生在企业中的实际表现</span>
     </p>
-    <div class="grid-3" data-anim>
+    <div class="grid-3" data-anim style="margin-top:5vh">
       <div class="stat-card">
         <div class="stat-nb">20<span class="stat-unit">%</span></div>
         <div class="stat-label">专业能力</div>
@@ -645,47 +726,47 @@ body {
   </div>
   <div class="foot">
     <div>核心创新</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 7: 指标体系 -->
-<section class="slide light">
+<!-- Slide 9: 指标体系 -->
+<section class="slide">
   <div class="chrome">
-    <div>Metrics · 指标体系</div>
-    <div>Act III · 7 / 12</div>
+    <div>Metrics · 指标</div>
+    <div>09 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>6-DIMENSION MODEL</div>
-    <h1 class="h-xl" data-anim>六维指标体系</h1>
-    <div class="grid-3" style="margin-top:5vh" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">六维指标体系</h1>
+    <div class="grid-3" data-anim style="margin-top:5vh">
       <div class="feature-card">
-        <div style="font-size:32px; font-weight:900; opacity:0.2">01</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.3">01</div>
         <div class="feature-title">专业能力</div>
         <div class="feature-desc">岗位核心技能，按 9 种岗位类型动态调整权重</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:32px; font-weight:900; opacity:0.2">02</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.3">02</div>
         <div class="feature-title">AI 能力</div>
         <div class="feature-desc">AI 工具熟练度、协作能力、学习速度、创新应用</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:32px; font-weight:900; opacity:0.2">03</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.3">03</div>
         <div class="feature-title">绩效表现</div>
         <div class="feature-desc">任务产出质量、效率、项目贡献度</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:32px; font-weight:900; opacity:0.2">04</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.3">04</div>
         <div class="feature-title">潜力与成长</div>
         <div class="feature-desc">学习能力、适应性、成长速度</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:32px; font-weight:900; opacity:0.2">05</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.3">05</div>
         <div class="feature-title">文化适配</div>
         <div class="feature-desc">价值观匹配、团队融入、参与度</div>
       </div>
       <div class="feature-card">
-        <div style="font-size:32px; font-weight:900; opacity:0.2">06</div>
+        <div style="font-size:48px; font-weight:900; background:linear-gradient(135deg, var(--accent), #a855f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; opacity:0.3">06</div>
         <div class="feature-title">业务贡献</div>
         <div class="feature-desc">收入贡献、成本控制、客户满意度</div>
       </div>
@@ -693,20 +774,20 @@ body {
   </div>
   <div class="foot">
     <div>指标体系</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 8: 数据安全 -->
-<section class="slide dark">
+<!-- Slide 10: 数据安全 -->
+<section class="slide">
   <div class="chrome">
-    <div>Security · 数据安全</div>
-    <div>Act IV · 8 / 12</div>
+    <div>Security · 安全</div>
+    <div>10 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>DATA SECURITY</div>
-    <h1 class="h-xl" data-anim>数据安全保障</h1>
-    <p class="lead" style="max-width:70vw; margin-top:3vh" data-anim>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">数据安全保障</h1>
+    <p class="lead" style="max-width:60vw; margin-top:3vh" data-anim>
       原始数据不存储，只保留脱敏后的聚合指标
     </p>
     <div class="pipeline" data-anim>
@@ -734,151 +815,139 @@ body {
   </div>
   <div class="foot">
     <div>数据安全</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 9: Demo -->
-<section class="slide hero dark">
+<!-- Slide 11: Demo -->
+<section class="slide">
   <div class="chrome">
     <div>Demo · 演示</div>
-    <div>Act V · 9 / 12</div>
+    <div>11 / 14</div>
   </div>
   <div style="display:grid; gap:4vh; align-content:center; min-height:80vh">
     <div class="kicker" data-anim>LIVE DEMO</div>
     <h1 class="h-hero" data-anim>现场演示</h1>
-    <div class="grid-2" style="margin-top:4vh" data-anim>
+    <div class="grid-2" data-anim style="margin-top:4vh">
       <div class="callout">
-        <div style="font-weight:700; margin-bottom:1vh">高校信息检索</div>
-        <div style="opacity:0.8">"清华有哪些 A+ 学科？"</div>
-        <div style="opacity:0.8">"CMU 和斯坦福 CS 哪个好？"</div>
+        <div class="callout-title">高校信息检索</div>
+        <div class="callout-text">"清华有哪些 A+ 学科？"<br>"CMU 和斯坦福 CS 哪个好？"</div>
       </div>
       <div class="callout">
-        <div style="font-weight:700; margin-bottom:1vh">人才排名</div>
-        <div style="opacity:0.8">"哪些学校毕业的工程师表现最好？"</div>
-        <div style="opacity:0.8">"帮我分析这个岗位应该去哪招人"</div>
+        <div class="callout-title">人才排名</div>
+        <div class="callout-text">"哪些学校毕业的工程师表现最好？"<br>"帮我分析这个岗位应该去哪招人"</div>
       </div>
     </div>
   </div>
   <div class="foot">
     <div>现场演示</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 10: 安装使用 -->
-<section class="slide light">
+<!-- Slide 12: 安装使用 -->
+<section class="slide">
   <div class="chrome">
-    <div>Install · 安装使用</div>
-    <div>Act V · 10 / 12</div>
+    <div>Install · 安装</div>
+    <div>12 / 14</div>
   </div>
-  <div style="padding-top:8vh">
+  <div style="padding-top:6vh">
     <div class="kicker" data-anim>QUICK START</div>
-    <h1 class="h-xl" data-anim>四步安装</h1>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">四步安装</h1>
     <div class="code-block" data-anim>
-      <div><span style="opacity:0.5"># 安装</span></div>
+      <div><span class="code-comment"># 安装</span></div>
       <div>mkdir -p ~/.opencode/skills</div>
       <div>git clone https://github.com/MRLMRML/university-insight.git /tmp/university-insight</div>
       <div>cp -r /tmp/university-insight ~/.opencode/skills/university-insight</div>
-      <div>bash ~/.opencode/skills/university-insight/install.sh</div>
+      <div><span class="code-command">bash ~/.opencode/skills/university-insight/install.sh</span></div>
     </div>
-    <div class="grid-4" style="margin-top:4vh" data-anim>
+    <div class="grid-4" data-anim style="margin-top:5vh">
       <div class="feature-card" style="text-align:center">
-        <div style="font-size:24px; margin-bottom:1vh"><i data-lucide="search"></i></div>
+        <div class="feature-icon" style="margin:0 auto 1vh"><i data-lucide="search"></i></div>
         <div class="feature-title">高校信息检索</div>
-        <div style="font-size:12px; opacity:0.5">开箱即用</div>
+        <div style="font-size:12px; color:var(--text-tertiary)">开箱即用</div>
       </div>
       <div class="feature-card" style="text-align:center">
-        <div style="font-size:24px; margin-bottom:1vh"><i data-lucide="graduation-cap"></i></div>
+        <div class="feature-icon" style="margin:0 auto 1vh"><i data-lucide="graduation-cap"></i></div>
         <div class="feature-title">择校分析</div>
-        <div style="font-size:12px; opacity:0.5">开箱即用</div>
+        <div style="font-size:12px; color:var(--text-tertiary)">开箱即用</div>
       </div>
       <div class="feature-card" style="text-align:center">
-        <div style="font-size:24px; margin-bottom:1vh"><i data-lucide="briefcase"></i></div>
+        <div class="feature-icon" style="margin:0 auto 1vh"><i data-lucide="briefcase"></i></div>
         <div class="feature-title">校招助手</div>
-        <div style="font-size:12px; opacity:0.5">开箱即用</div>
+        <div style="font-size:12px; color:var(--text-tertiary)">开箱即用</div>
       </div>
       <div class="feature-card" style="text-align:center">
-        <div style="font-size:24px; margin-bottom:1vh"><i data-lucide="trophy"></i></div>
+        <div class="feature-icon" style="margin:0 auto 1vh"><i data-lucide="trophy"></i></div>
         <div class="feature-title">人才排名</div>
-        <div style="font-size:12px; opacity:0.5">需导入数据</div>
+        <div style="font-size:12px; color:var(--accent)">需导入数据</div>
       </div>
     </div>
   </div>
   <div class="foot">
     <div>安装使用</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 11: 使用案例 -->
-<section class="slide dark">
+<!-- Slide 13: 使用案例 -->
+<section class="slide">
   <div class="chrome">
-    <div>Use Cases · 使用案例</div>
-    <div>Act V · 11 / 12</div>
+    <div>Cases · 案例</div>
+    <div>13 / 14</div>
   </div>
-  <div style="padding-top:8vh">
-    <div class="kicker" data-anim>REAL WORLD</div>
-    <h1 class="h-xl" data-anim>真实使用场景</h1>
-    <div class="grid-2" style="margin-top:5vh" data-anim>
+  <div style="padding-top:6vh">
+    <div class="kicker" data-anim>USE CASES</div>
+    <h1 class="h-xl" data-anim style="margin-top:2vh">真实使用场景</h1>
+    <div class="grid-2" data-anim style="margin-top:5vh">
       <div class="callout">
-        <div style="font-weight:700; margin-bottom:2vh">HR 场景</div>
-        <div style="opacity:0.8; line-height:1.8">
-          "我们公司做芯片的，应该去哪些学校招人？"<br>
-          → 自动推荐核心校/重点校/储备校
-        </div>
+        <div class="callout-title">HR 场景</div>
+        <div class="callout-text">"我们公司做芯片的，应该去哪些学校招人？"<br>→ 自动推荐核心校/重点校/储备校</div>
       </div>
       <div class="callout">
-        <div style="font-weight:700; margin-bottom:2vh">学生场景</div>
-        <div style="opacity:0.8; line-height:1.8">
-          "清华计算机考研难吗？"<br>
-          → 极难，A+ 学科，TOP1 排名
-        </div>
+        <div class="callout-title">学生场景</div>
+        <div class="callout-text">"清华计算机考研难吗？"<br>→ 极难，A+ 学科，TOP1 排名</div>
       </div>
       <div class="callout">
-        <div style="font-weight:700; margin-bottom:2vh">留学场景</div>
-        <div style="opacity:0.8; line-height:1.8">
-          "CS 硕士去美国哪些学校？"<br>
-          → 冲/稳/保三梯队推荐
-        </div>
+        <div class="callout-title">留学场景</div>
+        <div class="callout-text">"CS 硕士去美国哪些学校？"<br>→ 冲/稳/保三梯队推荐</div>
       </div>
       <div class="callout">
-        <div style="font-weight:700; margin-bottom:2vh">人才分析</div>
-        <div style="opacity:0.8; line-height:1.8">
-          "哪些学校毕业的工程师表现最好？"<br>
-          → 结果导向排名 + 置信度
-        </div>
+        <div class="callout-title">人才分析</div>
+        <div class="callout-text">"哪些学校毕业的工程师表现最好？"<br>→ 结果导向排名 + 置信度</div>
       </div>
     </div>
   </div>
   <div class="foot">
     <div>使用案例</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
-<!-- Slide 12: 结尾 -->
-<section class="slide hero dark">
+<!-- Slide 14: 结尾 -->
+<section class="slide">
   <div class="chrome">
     <div>End · 结尾</div>
     <div>Vol.01</div>
   </div>
-  <div style="display:grid; gap:4vh; align-content:center; min-height:80vh; text-align:center">
+  <div style="display:grid; gap:3vh; align-content:center; min-height:80vh; text-align:center">
     <div class="kicker" data-anim>THANK YOU</div>
     <h1 class="h-hero" data-anim>全球高校洞察系统</h1>
-    <p class="lead" style="max-width:60vw; margin:0 auto" data-anim>
+    <p class="lead" style="max-width:50vw; margin:0 auto" data-anim>
       让 AI Agent 成为你的高校情报 + 人才分析助手
     </p>
-    <div class="meta-row" style="justify-content:center; margin-top:4vh" data-anim>
-      <span>GitHub</span><span>·</span><span>https://github.com/MRLMRML/university-insight</span>
-    </div>
-    <div class="meta-row" style="justify-content:center" data-anim>
-      <span>realJerryKing@163.com</span>
+    <div style="margin-top:4vh" data-anim>
+      <div class="meta-row" style="justify-content:center; margin-bottom:1vh">
+        <span>GitHub</span><span>·</span><span>https://github.com/MRLMRML/university-insight</span>
+      </div>
+      <div class="meta-row" style="justify-content:center">
+        <span>realJerryKing@163.com</span>
+      </div>
     </div>
   </div>
   <div class="foot">
     <div>University Insight · 2026</div>
-    <div>— —</div>
+    <div>—</div>
   </div>
 </section>
 
@@ -898,13 +967,13 @@ body {
   <button data-slide="9"></button>
   <button data-slide="10"></button>
   <button data-slide="11"></button>
+  <button data-slide="12"></button>
+  <button data-slide="13"></button>
 </div>
 
 <script>
-// Initialize Lucide icons
 lucide.createIcons();
 
-// Navigation
 const deck = document.getElementById('deck');
 const slides = document.querySelectorAll('.slide');
 const navButtons = document.querySelectorAll('#nav button');
@@ -920,7 +989,6 @@ function goToSlide(n) {
   deck.style.transform = `translateX(-${currentSlide * 100}vw)`;
 }
 
-// Keyboard navigation
 document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight' || e.key === ' ') {
     e.preventDefault();
@@ -928,19 +996,15 @@ document.addEventListener('keydown', (e) => {
   } else if (e.key === 'ArrowLeft') {
     e.preventDefault();
     goToSlide(currentSlide - 1);
-  } else if (e.key === 'Escape') {
-    // Could add index view here
   }
 });
 
-// Nav button clicks
 navButtons.forEach(btn => {
   btn.addEventListener('click', () => {
     goToSlide(parseInt(btn.dataset.slide));
   });
 });
 
-// Touch/swipe support
 let touchStartX = 0;
 document.addEventListener('touchstart', (e) => {
   touchStartX = e.touches[0].clientX;
@@ -954,17 +1018,15 @@ document.addEventListener('touchend', (e) => {
   }
 });
 
-// Mouse wheel
 let wheelTimeout;
 document.addEventListener('wheel', (e) => {
   clearTimeout(wheelTimeout);
   wheelTimeout = setTimeout(() => {
     if (e.deltaY > 0) goToSlide(currentSlide + 1);
     else goToSlide(currentSlide - 1);
-  }, 50);
+  }, 80);
 });
 
-// Initialize first slide
 slides[0].classList.add('active');
 </script>
 
