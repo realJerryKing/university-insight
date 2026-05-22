@@ -181,14 +181,24 @@ cd ~/.opencode/skills/university-insight && git pull
 **导入方式：**
 
 ```
-# 方式一：本地文件
+# 方式一：CSV 文件
 > 我要导入员工数据，文件在 /Users/me/data/employees.csv
 
-# 方式二：飞书表格
+# 方式二：Excel 文件
+> 我要导入员工数据，文件在 /Users/me/data/employees.xlsx
+
+# 方式三：飞书表格
 > 我要导入员工数据，飞书表格导出的 JSON 文件在 /Users/me/data/employees.json
 ```
 
-**数据模板：** 参考 `data/templates/employee_basic.csv`
+**数据模板：**
+
+| 模板 | 路径 | 说明 |
+|------|------|------|
+| CSV 模板 | `data/templates/employee_basic.csv` | 空白 CSV 模板，含表头 |
+| Excel 模板 | `data/templates/employee_template.xlsx` | 空白 Excel 模板，含表头 |
+
+模板包含所有必填字段和可选字段，可直接填写后导入。
 
 ---
 
