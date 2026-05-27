@@ -275,10 +275,11 @@ tr:hover td{background:var(--surface)}
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <h2>🎓 University Insight</h2>
-    <p>高校智能分析平台</p>
+    <a href="index.html" style="text-decoration:none;color:inherit;display:block"><h2>🎓 University Insight</h2>
+    <p>高校智能分析平台</p></a>
   </div>
   <nav class="sidebar-nav">
+    <a href="index.html"><span class="icon">🏠</span>首页</a>
     <a href="university-search.html" class="active"><span class="icon">🏛️</span>高校信息检索</a>
     <a href="school-selection.html"><span class="icon">📚</span>择校分析</a>
     <a href="campus-recruitment.html"><span class="icon">💼</span>校招助手</a>
@@ -793,6 +794,14 @@ document.addEventListener('keydown', e => {
 document.querySelectorAll('.uni-card, #tableBody tr').forEach(el => {
   el.addEventListener('keydown', e => { if (e.key === 'Enter') el.click(); });
 });
-</script>
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('collapseBtn');
+  if (sb && localStorage.getItem('sidebar_collapsed') === 'true') {
+    sb.classList.add('collapsed');
+    if (btn) btn.textContent = '▶';
+  }
+});</script>
 </body>
 </html>

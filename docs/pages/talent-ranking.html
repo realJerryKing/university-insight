@@ -987,6 +987,24 @@ if(!CanvasRenderingContext2D.prototype.roundRect){
     this.lineTo(x,y+r[0]);this.quadraticCurveTo(x,y,x+r[0],y);this.closePath();
   };
 }
-</script>
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('collapseBtn');
+  if (sb) {
+    sb.classList.toggle('collapsed');
+    if (btn) btn.textContent = sb.classList.contains('collapsed') ? '▶' : '◀';
+    localStorage.setItem('sidebar_collapsed', sb.classList.contains('collapsed'));
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('collapseBtn');
+  if (sb && localStorage.getItem('sidebar_collapsed') === 'true') {
+    sb.classList.add('collapsed');
+    if (btn) btn.textContent = '▶';
+  }
+});</script>
 </body>
 </html>

@@ -211,6 +211,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
     <p>学术人才发现平台</p>
   </div>
   <nav class="sidebar-nav">
+    <a href="index.html"><span class="icon">🏠</span>首页</a>
     <a href="university-search.html">🏛️ 高校信息检索</a>
     <a href="school-selection.html">📚 择校分析</a>
     <a href="campus-recruitment.html">💼 校招助手</a>
@@ -1456,6 +1457,24 @@ function getAuthorLinks(name) {
   };
 }
 
-</script>
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('collapseBtn');
+  if (sb) {
+    sb.classList.toggle('collapsed');
+    if (btn) btn.textContent = sb.classList.contains('collapsed') ? '▶' : '◀';
+    localStorage.setItem('sidebar_collapsed', sb.classList.contains('collapsed'));
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('collapseBtn');
+  if (sb && localStorage.getItem('sidebar_collapsed') === 'true') {
+    sb.classList.add('collapsed');
+    if (btn) btn.textContent = '▶';
+  }
+});</script>
 </body>
 </html>
