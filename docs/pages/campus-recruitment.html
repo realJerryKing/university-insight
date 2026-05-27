@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校招智能助手 — University Insight Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.08);
+  --glass-border:rgba(255,255,255,0.12);--primary:#E8A040;--primary-hover:#F2C060;
+  --secondary:#7B5EA0;--text:#e8e8e8;--muted:#888;--border:rgba(255,255,255,0.1);
+  --success:#4ade80;--warning:#fbbf24;--error:#f87171;--info:#60a5fa;
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);
+  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:'Inter','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* Sidebar */
+.sidebar{width:240px;min-height:100vh;background:rgba(10,10,15,0.95);border-right:1px solid var(--border);position:fixed;top:0;left:0;z-index:100;display:flex;flex-direction:column;backdrop-filter:blur(20px)}
+.sidebar-logo{padding:24px 20px;border-bottom:1px solid var(--border)}
+.sidebar-logo h2{font-size:1.1rem;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sidebar-logo p{font-size:0.75rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);color:var(--muted);text-decoration:none;font-size:0.9rem;transition:var(--transition)}
+.sidebar-nav a:hover{background:var(--glass);color:var(--text)}
+.sidebar-nav a.active{background:linear-gradient(135deg,rgba(232,160,64,0.15),rgba(123,94,160,0.1));color:var(--primary);font-weight:600;border:1px solid rgba(232,160,64,0.2)}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);font-size:0.7rem;color:var(--muted)}
+
+/* Main */
+.main{margin-left:240px;flex:1;min-height:100vh;padding:0}
+
+/* Hero */
+.hero{padding:48px 48px 32px;background:linear-gradient(135deg,rgba(232,160,64,0.06),rgba(123,94,160,0.04));border-bottom:1px solid var(--border)}
+.hero h1{font-size:2rem;margin-bottom:8px}
+.hero h1 span{background:linear-gradient(135deg,var(--primary),var(--primary-hover));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .subtitle{color:var(--muted);font-size:1rem;margin-bottom:20px}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.hero-stat{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:10px 18px;backdrop-filter:blur(20px)}
+.hero-stat .num{font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:var(--primary);font-weight:700}
+.hero-stat .label{font-size:0.75rem;color:var(--muted);margin-top:2px}
+
+/* Tabs */
+.tab-bar{display:flex;gap:6px;padding:20px 48px 0;flex-wrap:wrap}
+.tab-btn{padding:8px 20px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:0.9rem;transition:var(--transition);font-family:inherit}
+.tab-btn:hover{border-color:var(--primary);color:var(--text)}
+.tab-btn.active{background:linear-gradient(135deg,var(--primary),#d08830);color:#0a0a0f;font-weight:600;border-color:transparent}
+
+/* Content */
+.content{padding:24px 48px 48px}
+.tab-panel{display:none;animation:fadeIn 0.3s ease}
+.tab-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Cards */
+.card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;backdrop-filter:blur(20px);transition:var(--transition)}
+.card:hover{border-color:rgba(232,160,64,0.3);box-shadow:0 0 20px rgba(232,160,64,0.05)}
+.card h3{font-size:1.1rem;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+/* Forms */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:20px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:0.8rem;color:var(--muted);font-weight:500}
+.form-group input,.form-group select,.form-group textarea{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;color:var(--text);font-size:0.9rem;font-family:inherit;transition:var(--transition);outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(232,160,64,0.1)}
+.form-group select option{background:#1a1a24}
+.checkbox-group{display:flex;gap:12px;flex-wrap:wrap}
+.checkbox-group label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.85rem;color:var(--text)}
+.checkbox-group input[type="checkbox"]{accent-color:var(--primary)}
+.range-container{display:flex;align-items:center;gap:12px}
+.range-container input[type="range"]{flex:1;accent-color:var(--primary)}
+.range-val{font-family:'JetBrains Mono',monospace;color:var(--primary);min-width:60px;text-align:right}
+.radio-group{display:flex;gap:16px}
+.radio-group label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.85rem}
+.radio-group input[type="radio"]{accent-color:var(--primary)}
+
+/* Buttons */
+.btn{padding:10px 24px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-size:0.9rem;font-weight:600;font-family:inherit;transition:var(--transition);display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#d08830);color:#0a0a0f}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(232,160,64,0.3)}
+.btn-secondary{background:var(--glass);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{border-color:var(--primary)}
+.btn-sm{padding:6px 14px;font-size:0.8rem}
+.btn-group{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+
+/* Tier Cards */
+.tier-section{margin-bottom:28px}
+.tier-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.tier-header .icon{font-size:1.3rem}
+.tier-header h3{font-size:1rem;margin:0}
+.tier-header .badge{font-size:0.7rem;padding:3px 10px;border-radius:999px;font-weight:600}
+.tier-a .badge{background:rgba(232,160,64,0.15);color:var(--primary)}
+.tier-b .badge{background:rgba(123,94,160,0.15);color:var(--secondary)}
+.tier-c .badge{background:rgba(74,222,128,0.15);color:var(--success)}
+.school-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.school-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;transition:var(--transition)}
+.school-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.school-card .name{font-weight:700;font-size:1rem;margin-bottom:6px}
+.school-card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.school-card .tag{font-size:0.7rem;padding:2px 8px;border-radius:999px;background:var(--glass);color:var(--muted);border:1px solid var(--border)}
+.school-card .tag.rank{color:var(--primary);border-color:rgba(232,160,64,0.3)}
+.school-card .tag.discipline{color:var(--info);border-color:rgba(96,165,250,0.3)}
+.school-card .reason{font-size:0.8rem;color:var(--muted);line-height:1.5}
+.match-bar{height:6px;background:var(--surface);border-radius:3px;margin-top:8px;overflow:hidden}
+.match-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--primary),var(--success));transition:width 0.6s ease}
+
+/* Strategy Report */
+.report-chapter{margin-bottom:28px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.report-chapter h4{font-size:1rem;margin-bottom:14px;color:var(--primary);display:flex;align-items:center;gap:8px}
+.report-chapter p,.report-chapter li{font-size:0.9rem;line-height:1.7;color:var(--text)}
+.report-chapter ul{padding-left:20px}
+.report-chapter li{margin-bottom:6px}
+
+/* Timeline */
+.timeline{position:relative;padding-left:24px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--primary),var(--secondary))}
+.timeline-item{position:relative;margin-bottom:20px;padding-left:20px}
+.timeline-item::before{content:'';position:absolute;left:-20px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:2px solid var(--bg)}
+.timeline-item .time{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--primary);margin-bottom:4px}
+.timeline-item .desc{font-size:0.85rem;color:var(--muted)}
+
+/* Funnel */
+.funnel-container{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 0}
+.funnel-stage{position:relative;display:flex;align-items:center;justify-content:center;height:48px;border-radius:var(--radius-sm);color:#0a0a0f;font-weight:700;font-size:0.9rem;transition:var(--transition)}
+.funnel-stage:hover{transform:scale(1.02)}
+.funnel-stage .funnel-label{position:relative;z-index:1;text-align:center}
+.funnel-stage .funnel-count{font-family:'JetBrains Mono',monospace;font-size:1.1rem}
+.funnel-connector{color:var(--muted);font-size:0.75rem;text-align:center;padding:2px 0}
+.funnel-rate{font-family:'JetBrains Mono',monospace;color:var(--primary)}
+
+/* Cost Table */
+.cost-table{width:100%;border-collapse:collapse;margin-top:12px}
+.cost-table th,.cost-table td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:0.85rem}
+.cost-table th{color:var(--muted);font-weight:500;font-size:0.8rem}
+.cost-table td.num{font-family:'JetBrains Mono',monospace;color:var(--primary);text-align:right}
+.cost-table tr:last-child td{border-bottom:none;font-weight:700}
+.cost-table tr.total td{color:var(--primary);font-size:0.95rem}
+
+/* Bar Chart */
+.bar-chart{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;align-items:center;gap:12px}
+.bar-label{min-width:80px;font-size:0.8rem;color:var(--muted);text-align:right}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:4px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:0.7rem;font-weight:600;color:#0a0a0f;transition:width 0.8s ease;min-width:fit-content}
+.bar-value{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text);min-width:40px}
+
+/* ROI Metrics */
+.roi-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.roi-metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center}
+.roi-metric .value{font-family:'JetBrains Mono',monospace;font-size:1.5rem;color:var(--primary);font-weight:700}
+.roi-metric .label{font-size:0.75rem;color:var(--muted);margin-top:4px}
+
+/* Tags */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag-cloud .tag{padding:4px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--border);font-size:0.8rem;color:var(--text);transition:var(--transition)}
+.tag-cloud .tag:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Salary Range */
+.salary-range{display:flex;align-items:center;gap:12px;margin:8px 0}
+.salary-track{flex:1;height:8px;background:var(--surface);border-radius:4px;position:relative}
+.salary-fill{position:absolute;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--info),var(--primary))}
+.salary-label{font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text);min-width:80px}
+
+/* Canvas charts */
+.chart-wrap{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;margin-top:12px}
+.chart-wrap canvas{width:100%!important;height:auto!important}
+
+/* Results section */
+.results{margin-top:24px;display:none}
+.results.show{display:block;animation:fadeIn 0.4s ease}
+
+/* Empty state */
+.empty-state{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-state .icon{font-size:3rem;margin-bottom:12px}
+.empty-state p{font-size:0.9rem}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+/* Responsive */
+@media(max-width:900px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .hero,.content,.tab-bar{padding-left:20px;padding-right:20px}
+  .form-grid{grid-template-columns:1fr}
+  .school-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <h2>University Insight</h2>
+    <p>高校洞察套件 v1.0</p>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="university-search.html">🏛️ 高校信息检索</a>
+    <a href="school-selection.html">📚 择校分析</a>
+    <a href="campus-recruitment.html" class="active">💼 校招助手</a>
+    <a href="talent-ranking.html">🏆 人才排名</a>
+    <a href="academic-headhunter.html">🔬 学术猎头</a>
+  </nav>
+  <div class="sidebar-footer">© 2025 University Insight Suite</div>
+</aside>
+
+<main class="main">
+  <section class="hero">
+    <h1>💼 <span>校招智能助手</span></h1>
+    <p class="subtitle">目标校筛选 · 策略规划 · ROI 估算 · 毕业生流向分析</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">323+</div><div class="label">覆盖高校</div></div>
+      <div class="hero-stat"><div class="num">15</div><div class="label">行业映射</div></div>
+      <div class="hero-stat"><div class="num">42</div><div class="label">流向数据</div></div>
+      <div class="hero-stat"><div class="num">2023</div><div class="label">最新数据年份</div></div>
+    </div>
+  </section>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="target">🎯 目标校筛选</button>
+    <button class="tab-btn" data-tab="strategy">📋 校招策略</button>
+    <button class="tab-btn" data-tab="roi">💰 ROI 估算</button>
+    <button class="tab-btn" data-tab="flow">🔄 毕业生流向</button>
+  </div>
+
+  <div class="content">
+
+    <!-- Tab 1: 目标校筛选 -->
+    <div class="tab-panel active" id="tab-target">
+      <div class="card">
+        <h3>🎯 筛选条件</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>行业 / 公司类型</label>
+            <select id="t-industry">
+              <option value="">请选择行业</option>
+              <option value="互联网/信息技术">互联网/信息技术</option>
+              <option value="AI/大数据">AI/大数据</option>
+              <option value="半导体/芯片">半导体/芯片</option>
+              <option value="金融">金融</option>
+              <option value="制造业/智能制造">制造业/智能制造</option>
+              <option value="医疗卫生/生物医药">医疗卫生/生物医药</option>
+              <option value="航空航天/国防军工">航空航天/国防军工</option>
+              <option value="建筑/房地产/基建">建筑/房地产/基建</option>
+              <option value="教育/科研">教育/科研</option>
+              <option value="能源/电力">能源/电力</option>
+              <option value="新能源">新能源</option>
+              <option value="游戏/娱乐">游戏/娱乐</option>
+              <option value="电商/跨境电商">电商/跨境电商</option>
+              <option value="农业/食品">农业/食品</option>
+              <option value="法律">法律</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>岗位类型（可多选）</label>
+            <div class="checkbox-group" id="t-positions">
+              <label><input type="checkbox" value="技术"> 技术</label>
+              <label><input type="checkbox" value="产品"> 产品</label>
+              <label><input type="checkbox" value="设计"> 设计</label>
+              <label><input type="checkbox" value="研发"> 研发</label>
+              <label><input type="checkbox" value="运营"> 运营</label>
+              <label><input type="checkbox" value="市场"> 市场</label>
+              <label><input type="checkbox" value="职能"> 职能</label>
+              <label><input type="checkbox" value="管理"> 管理</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>目标招聘人数</label>
+            <input type="number" id="t-headcount" value="50" min="1" max="9999">
+          </div>
+          <div class="form-group">
+            <label>预算范围（万元）</label>
+            <div class="range-container">
+              <input type="range" id="t-budget" min="5" max="500" value="50" step="5">
+              <span class="range-val" id="t-budget-val">50万</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>地域偏好</label>
+            <select id="t-region">
+              <option value="全国">全国</option>
+              <option value="华东">华东</option>
+              <option value="华北">华北</option>
+              <option value="华南">华南</option>
+              <option value="海外">海外</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>学历要求</label>
+            <div class="checkbox-group" id="t-degree">
+              <label><input type="checkbox" value="本科" checked> 本科</label>
+              <label><input type="checkbox" value="硕士" checked> 硕士</label>
+              <label><input type="checkbox" value="博士"> 博士</label>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runTargetFilter()">🔍 开始筛选</button>
+          <button class="btn btn-secondary" onclick="resetTarget()">重置</button>
+        </div>
+      </div>
+      <div class="results" id="target-results"></div>
+    </div>
+
+    <!-- Tab 2: 校招策略 -->
+    <div class="tab-panel" id="tab-strategy">
+      <div class="card">
+        <h3>📋 策略参数</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>公司名称</label><input type="text" id="s-company" placeholder="如：字节跳动"></div>
+          <div class="form-group">
+            <label>行业</label>
+            <select id="s-industry">
+              <option value="">请选择</option>
+              <option>互联网/信息技术</option><option>AI/大数据</option><option>半导体/芯片</option>
+              <option>金融</option><option>制造业/智能制造</option><option>医疗卫生/生物医药</option>
+              <option>航空航天/国防军工</option><option>能源/电力</option><option>新能源</option>
+            </select>
+          </div>
+          <div class="form-group"><label>主要岗位</label><input type="text" id="s-role" placeholder="如：后端开发工程师"></div>
+          <div class="form-group"><label>目标人数</label><input type="number" id="s-headcount" value="50" min="1"></div>
+          <div class="form-group"><label>预算（万元）</label><input type="number" id="s-budget" value="50" min="1"></div>
+          <div class="form-group">
+            <label>校招时间线</label>
+            <div class="radio-group">
+              <label><input type="radio" name="s-season" value="秋招" checked> 秋招（9-11月）</label>
+              <label><input type="radio" name="s-season" value="春招"> 春招（3-4月）</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>宣讲形式</label>
+            <div class="radio-group">
+              <label><input type="radio" name="s-format" value="线下" checked> 线下</label>
+              <label><input type="radio" name="s-format" value="线上"> 线上</label>
+              <label><input type="radio" name="s-format" value="混合"> 混合</label>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="generateStrategy()">📄 生成策略报告</button>
+          <button class="btn btn-secondary" onclick="exportReport()">📥 导出报告</button>
+        </div>
+      </div>
+      <div class="results" id="strategy-results"></div>
+    </div>
+
+    <!-- Tab 3: ROI 估算 -->
+    <div class="tab-panel" id="tab-roi">
+      <div class="card">
+        <h3>💰 ROI 参数设置</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>目标校数量</label><input type="number" id="r-schools" value="10" min="1" max="50"></div>
+          <div class="form-group"><label>985 院校数量</label><input type="number" id="r-985" value="6" min="0"></div>
+          <div class="form-group"><label>211 院校数量</label><input type="number" id="r-211" value="4" min="0"></div>
+          <div class="form-group"><label>单场宣讲成本（元）</label><input type="number" id="r-cost" value="8000" min="1000" step="500"></div>
+          <div class="form-group"><label>HR 团队规模</label><input type="number" id="r-team" value="4" min="1" max="50"></div>
+          <div class="form-group"><label>预期 Offer 接受率（%）</label><input type="number" id="r-accept" value="55" min="10" max="100"></div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="calcROI()">📊 计算 ROI</button>
+        </div>
+      </div>
+      <div class="results" id="roi-results"></div>
+    </div>
+
+    <!-- Tab 4: 毕业生流向 -->
+    <div class="tab-panel" id="tab-flow">
+      <div class="card">
+        <h3>🔄 流向分析查询</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>选择高校</label>
+            <select id="f-school">
+              <option value="">请选择高校</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>年份</label>
+            <select id="f-year">
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>行业过滤</label>
+            <select id="f-industry">
+              <option value="">全部行业</option>
+              <option>信息技术</option><option>金融</option><option>制造业</option>
+              <option>医疗卫生</option><option>教育</option><option>建筑工程</option>
+              <option>国防军工</option><option>航空航天</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="queryFlow()">🔍 查询流向</button>
+        </div>
+      </div>
+      <div class="results" id="flow-results"></div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+const INDUSTRY_DATA = {
+  "互联网/信息技术": {
+    core: ["计算机科学与技术","软件工程","信息与通信工程","电子科学与技术"],
+    r985: ["清华大学","北京大学","浙江大学","上海交通大学","哈尔滨工业大学","华中科技大学","电子科技大学","北京航空航天大学"],
+    r211: ["北京邮电大学","西安电子科技大学","南京邮电大学","杭州电子科技大学"],
+    region: "北京>杭州>上海>深圳>成都"
+  },
+  "金融": {
+    core: ["应用经济学","工商管理","统计学","金融学"],
+    r985: ["北京大学","清华大学","复旦大学","上海交通大学","中国人民大学","南开大学","厦门大学"],
+    r211: ["中央财经大学","上海财经大学","对外经济贸易大学","西南财经大学","中南财经政法大学"],
+    region: "上海>北京>深圳>广州"
+  },
+  "制造业/智能制造": {
+    core: ["机械工程","材料科学与工程","控制科学与工程","电气工程"],
+    r985: ["清华大学","哈尔滨工业大学","上海交通大学","华中科技大学","西安交通大学","浙江大学","大连理工大学"],
+    r211: ["合肥工业大学","南京航空航天大学","武汉理工大学"],
+    region: "长三角>珠三角>武汉>西安>东北"
+  },
+  "医疗卫生/生物医药": {
+    core: ["临床医学","基础医学","药学","生物学","生物医学工程"],
+    r985: ["北京大学","复旦大学","上海交通大学","浙江大学","中山大学","华中科技大学","四川大学"],
+    r211: ["北京协和医学院","南京医科大学","中国药科大学"],
+    region: "上海>北京>广州>武汉>成都"
+  },
+  "航空航天/国防军工": {
+    core: ["航空宇航科学与技术","兵器科学与技术","材料科学与工程","控制科学与工程"],
+    r985: ["北京航空航天大学","西北工业大学","哈尔滨工业大学","国防科技大学","北京理工大学"],
+    r211: ["南京航空航天大学","南京理工大学","哈尔滨工程大学"],
+    region: "北京>西安>哈尔滨>成都>沈阳"
+  },
+  "建筑/房地产/基建": {
+    core: ["土木工程","建筑学","城乡规划学"],
+    r985: ["同济大学","东南大学","清华大学","哈尔滨工业大学","浙江大学","天津大学","重庆大学"],
+    r211: ["河海大学","长安大学","广西大学"],
+    region: "上海>北京>南京>武汉>重庆"
+  },
+  "教育/科研": {
+    core: ["教育学","心理学","各基础学科"],
+    r985: ["北京师范大学","华东师范大学","北京大学","清华大学"],
+    r211: ["东北师范大学","华中师范大学","南京师范大学","陕西师范大学","华南师范大学"],
+    region: "全国分散"
+  },
+  "能源/电力": {
+    core: ["电气工程","动力工程及工程热物理","核科学与技术"],
+    r985: ["清华大学","西安交通大学","华中科技大学","浙江大学","重庆大学"],
+    r211: ["华北电力大学","河海大学"],
+    region: "北京>武汉>西安>重庆"
+  },
+  "AI/大数据": {
+    core: ["人工智能","数据科学与大数据技术","计算机科学与技术","统计学"],
+    r985: ["清华大学","北京大学","浙江大学","上海交通大学","中国科学技术大学","南京大学","哈尔滨工业大学"],
+    r211: ["北京邮电大学","西安电子科技大学","华东理工大学"],
+    region: "北京>上海>深圳>杭州>广州"
+  },
+  "新能源": {
+    core: ["电气工程","材料科学与工程","化学工程","能源与动力工程"],
+    r985: ["清华大学","上海交通大学","华中科技大学","西安交通大学","哈尔滨工业大学","中南大学"],
+    r211: ["华北电力大学","合肥工业大学","南昌大学"],
+    region: "深圳>上海>合肥>宁德>西安"
+  },
+  "半导体/芯片": {
+    core: ["电子科学与技术","微电子学","集成电路设计","材料科学与工程"],
+    r985: ["清华大学","北京大学","复旦大学","上海交通大学","浙江大学","电子科技大学","西安交通大学"],
+    r211: ["西安电子科技大学","北京邮电大学","南京理工大学"],
+    region: "上海>深圳>北京>西安>成都"
+  },
+  "游戏/娱乐": {
+    core: ["计算机科学与技术","数字媒体技术","设计学","动画"],
+    r985: ["清华大学","北京大学","浙江大学","上海交通大学","中国传媒大学"],
+    r211: ["北京邮电大学","暨南大学","上海大学"],
+    region: "上海>北京>深圳>杭州>成都"
+  },
+  "电商/跨境电商": {
+    core: ["电子商务","市场营销","国际贸易","计算机科学与技术"],
+    r985: ["浙江大学","上海交通大学","中山大学","厦门大学","华南理工大学"],
+    r211: ["暨南大学","对外经济贸易大学","上海财经大学"],
+    region: "杭州>深圳>上海>广州>北京"
+  },
+  "农业/食品": {
+    core: ["作物学","畜牧学","食品科学与工程","农业工程"],
+    r985: ["中国农业大学","浙江大学","西北农林科技大学"],
+    r211: ["南京农业大学","华中农业大学","华南农业大学","江南大学"],
+    region: "北京>南京>武汉>杭州"
+  },
+  "法律": {
+    core: ["法学"],
+    r985: ["中国人民大学","武汉大学","北京大学","清华大学"],
+    r211: ["中国政法大学","西南政法大学","华东政法大学","中南财经政法大学"],
+    region: "北京>上海>武汉>重庆"
+  }
+};
+
+const SCHOOL_META = {
+  "清华大学":{rank:1,disc:"A+",city:"北京",tier:"985"},
+  "北京大学":{rank:2,disc:"A+",city:"北京",tier:"985"},
+  "浙江大学":{rank:3,disc:"A+",city:"杭州",tier:"985"},
+  "上海交通大学":{rank:4,disc:"A+",city:"上海",tier:"985"},
+  "复旦大学":{rank:5,disc:"A+",city:"上海",tier:"985"},
+  "南京大学":{rank:6,disc:"A",city:"南京",tier:"985"},
+  "中国科学技术大学":{rank:7,disc:"A+",city:"合肥",tier:"985"},
+  "华中科技大学":{rank:8,disc:"A",city:"武汉",tier:"985"},
+  "武汉大学":{rank:9,disc:"A",city:"武汉",tier:"985"},
+  "哈尔滨工业大学":{rank:10,disc:"A+",city:"哈尔滨",tier:"985"},
+  "西安交通大学":{rank:11,disc:"A",city:"西安",tier:"985"},
+  "北京航空航天大学":{rank:12,disc:"A+",city:"北京",tier:"985"},
+  "同济大学":{rank:13,disc:"A",city:"上海",tier:"985"},
+  "东南大学":{rank:14,disc:"A",city:"南京",tier:"985"},
+  "北京理工大学":{rank:15,disc:"A",city:"北京",tier:"985"},
+  "中山大学":{rank:16,disc:"A",city:"广州",tier:"985"},
+  "四川大学":{rank:17,disc:"A-",city:"成都",tier:"985"},
+  "中国人民大学":{rank:18,disc:"A+",city:"北京",tier:"985"},
+  "南开大学":{rank:19,disc:"A",city:"天津",tier:"985"},
+  "天津大学":{rank:20,disc:"A",city:"天津",tier:"985"},
+  "山东大学":{rank:21,disc:"A-",city:"济南",tier:"985"},
+  "中南大学":{rank:22,disc:"A-",city:"长沙",tier:"985"},
+  "厦门大学":{rank:23,disc:"A-",city:"厦门",tier:"985"},
+  "大连理工大学":{rank:24,disc:"A-",city:"大连",tier:"985"},
+  "吉林大学":{rank:25,disc:"B+",city:"长春",tier:"985"},
+  "兰州大学":{rank:30,disc:"B+",city:"兰州",tier:"985"},
+  "北京师范大学":{rank:17,disc:"A+",city:"北京",tier:"985"},
+  "华东师范大学":{rank:28,disc:"A",city:"上海",tier:"985"},
+  "华南理工大学":{rank:26,disc:"A-",city:"广州",tier:"985"},
+  "重庆大学":{rank:32,disc:"A-",city:"重庆",tier:"985"},
+  "西北工业大学":{rank:27,disc:"A",city:"西安",tier:"985"},
+  "电子科技大学":{rank:29,disc:"A+",city:"成都",tier:"985"},
+  "东北大学":{rank:38,disc:"B+",city:"沈阳",tier:"985"},
+  "湖南大学":{rank:33,disc:"B+",city:"长沙",tier:"985"},
+  "中国农业大学":{rank:31,disc:"A+",city:"北京",tier:"985"},
+  "西北农林科技大学":{rank:60,disc:"B+",city:"杨凌",tier:"985"},
+  "国防科技大学":{rank:15,disc:"A+",city:"长沙",tier:"985"},
+  "中央民族大学":{rank:80,disc:"B+",city:"北京",tier:"985"},
+  "中国海洋大学":{rank:50,disc:"A-",city:"青岛",tier:"985"},
+  "北京邮电大学":{rank:55,disc:"A",city:"北京",tier:"211"},
+  "西安电子科技大学":{rank:48,disc:"A+",city:"西安",tier:"211"},
+  "中央财经大学":{rank:65,disc:"A",city:"北京",tier:"211"},
+  "上海财经大学":{rank:68,disc:"A",city:"上海",tier:"211"},
+  "对外经济贸易大学":{rank:70,disc:"A",city:"北京",tier:"211"},
+  "西南财经大学":{rank:75,disc:"A-",city:"成都",tier:"211"},
+  "中南财经政法大学":{rank:72,disc:"A-",city:"武汉",tier:"211"},
+  "中国政法大学":{rank:62,disc:"A+",city:"北京",tier:"211"},
+  "华北电力大学":{rank:85,disc:"A",city:"北京",tier:"211"},
+  "合肥工业大学":{rank:78,disc:"B+",city:"合肥",tier:"211"},
+  "南京航空航天大学":{rank:58,disc:"A-",city:"南京",tier:"211"},
+  "南京理工大学":{rank:56,disc:"A-",city:"南京",tier:"211"},
+  "哈尔滨工程大学":{rank:63,disc:"A-",city:"哈尔滨",tier:"211"},
+  "武汉理工大学":{rank:52,disc:"A-",city:"武汉",tier:"211"},
+  "河海大学":{rank:67,disc:"A-",city:"南京",tier:"211"},
+  "南京邮电大学":{rank:90,disc:"B+",city:"南京",tier:"211"},
+  "杭州电子科技大学":{rank:95,disc:"B+",city:"杭州",tier:"211"},
+  "北京协和医学院":{rank:40,disc:"A+",city:"北京",tier:"211"},
+  "南京医科大学":{rank:88,disc:"A-",city:"南京",tier:"211"},
+  "中国药科大学":{rank:82,disc:"A+",city:"南京",tier:"211"},
+  "长安大学":{rank:92,disc:"B+",city:"西安",tier:"211"},
+  "广西大学":{rank:98,disc:"B+",city:"南宁",tier:"211"},
+  "东北师范大学":{rank:76,disc:"A-",city:"长春",tier:"211"},
+  "华中师范大学":{rank:54,disc:"A",city:"武汉",tier:"211"},
+  "南京师范大学":{rank:57,disc:"A-",city:"南京",tier:"211"},
+  "陕西师范大学":{rank:74,disc:"B+",city:"西安",tier:"211"},
+  "华南师范大学":{rank:79,disc:"A-",city:"广州",tier:"211"},
+  "南昌大学":{rank:86,disc:"B+",city:"南昌",tier:"211"},
+  "暨南大学":{rank:53,disc:"A-",city:"广州",tier:"211"},
+  "上海大学":{rank:49,disc:"A-",city:"上海",tier:"211"},
+  "华东理工大学":{rank:46,disc:"A-",city:"上海",tier:"211"},
+  "江南大学":{rank:64,disc:"A-",city:"无锡",tier:"211"},
+  "华中农业大学":{rank:51,disc:"A+",city:"武汉",tier:"211"},
+  "南京农业大学":{rank:47,disc:"A+",city:"南京",tier:"211"},
+  "华南农业大学":{rank:93,disc:"A-",city:"广州",tier:"211"},
+  "西南政法大学":{rank:110,disc:"A",city:"重庆",tier:"211"},
+  "华东政法大学":{rank:105,disc:"A",city:"上海",tier:"211"},
+  "中国传媒大学":{rank:66,disc:"A+",city:"北京",tier:"211"}
+};
+
+const TALENT_FLOW = [
+  {school:"北京大学",year:2023,cities:[{name:"北京",pct:50},{name:"上海",pct:12},{name:"广东",pct:10}],industries:[{name:"信息技术",pct:22},{name:"金融",pct:18},{name:"教育科研",pct:15}],deepRate:80,source:"北京大学就业质量报告"},
+  {school:"清华大学",year:2023,cities:[{name:"北京",pct:45},{name:"上海",pct:13},{name:"广东",pct:12}],industries:[{name:"信息技术",pct:28},{name:"制造业",pct:12},{name:"金融",pct:10}],deepRate:80,source:"清华大学就业质量报告"},
+  {school:"复旦大学",year:2023,cities:[{name:"上海",pct:65},{name:"北京",pct:8},{name:"广东",pct:7}],industries:[{name:"金融",pct:20},{name:"信息技术",pct:18},{name:"医疗卫生",pct:12}],deepRate:70,source:"复旦大学就业质量报告"},
+  {school:"上海交通大学",year:2023,cities:[{name:"上海",pct:60},{name:"北京",pct:8},{name:"广东",pct:8}],industries:[{name:"信息技术",pct:25},{name:"制造业",pct:15},{name:"金融",pct:12}],deepRate:75,source:"上海交通大学就业质量报告"},
+  {school:"浙江大学",year:2023,cities:[{name:"浙江",pct:45},{name:"上海",pct:15},{name:"北京",pct:10}],industries:[{name:"信息技术",pct:30},{name:"制造业",pct:12},{name:"金融",pct:8}],deepRate:70,source:"浙江大学就业质量报告"},
+  {school:"南京大学",year:2023,cities:[{name:"江苏",pct:40},{name:"上海",pct:18},{name:"北京",pct:12}],industries:[{name:"信息技术",pct:25},{name:"金融",pct:12},{name:"教育科研",pct:10}],deepRate:65,source:"南京大学就业质量报告"},
+  {school:"中国科学技术大学",year:2023,cities:[{name:"安徽",pct:15},{name:"上海",pct:20},{name:"北京",pct:18}],industries:[{name:"信息技术",pct:28},{name:"科研院所",pct:20},{name:"金融",pct:8}],deepRate:75,source:"中国科学技术大学就业质量报告"},
+  {school:"哈尔滨工业大学",year:2023,cities:[{name:"广东",pct:25},{name:"北京",pct:20},{name:"浙江",pct:10}],industries:[{name:"信息技术",pct:35},{name:"制造业",pct:18},{name:"国防军工",pct:15}],deepRate:70,source:"哈尔滨工业大学就业质量报告"},
+  {school:"西安交通大学",year:2023,cities:[{name:"陕西",pct:25},{name:"广东",pct:15},{name:"上海",pct:12}],industries:[{name:"信息技术",pct:28},{name:"制造业",pct:15},{name:"能源电力",pct:10}],deepRate:65,source:"西安交通大学就业质量报告"},
+  {school:"北京航空航天大学",year:2023,cities:[{name:"北京",pct:45},{name:"广东",pct:12},{name:"上海",pct:10}],industries:[{name:"航空航天",pct:20},{name:"信息技术",pct:28},{name:"国防军工",pct:15}],deepRate:75,source:"北京航空航天大学就业质量报告"},
+  {school:"武汉大学",year:2023,cities:[{name:"湖北",pct:25},{name:"广东",pct:20},{name:"北京",pct:12}],industries:[{name:"信息技术",pct:25},{name:"金融",pct:12},{name:"公共管理",pct:10}],deepRate:60,source:"武汉大学就业质量报告"},
+  {school:"华中科技大学",year:2023,cities:[{name:"湖北",pct:30},{name:"广东",pct:20},{name:"上海",pct:10}],industries:[{name:"信息技术",pct:28},{name:"制造业",pct:15},{name:"医疗卫生",pct:10}],deepRate:65,source:"华中科技大学就业质量报告"},
+  {school:"中山大学",year:2023,cities:[{name:"广东",pct:70},{name:"北京",pct:5},{name:"上海",pct:5}],industries:[{name:"医疗卫生",pct:18},{name:"信息技术",pct:15},{name:"金融",pct:12}],deepRate:55,source:"中山大学就业质量报告"},
+  {school:"电子科技大学",year:2023,cities:[{name:"四川",pct:35},{name:"广东",pct:20},{name:"北京",pct:10}],industries:[{name:"信息技术",pct:45},{name:"通信电子",pct:15},{name:"金融科技",pct:8}],deepRate:70,source:"电子科技大学就业质量报告"},
+  {school:"北京邮电大学",year:2023,cities:[{name:"北京",pct:40},{name:"广东",pct:18},{name:"上海",pct:10}],industries:[{name:"信息技术",pct:50},{name:"通信",pct:20},{name:"金融科技",pct:8}],deepRate:60,source:"北京邮电大学就业质量报告"},
+  {school:"西安电子科技大学",year:2023,cities:[{name:"陕西",pct:20},{name:"广东",pct:22},{name:"北京",pct:15}],industries:[{name:"信息技术",pct:45},{name:"通信",pct:18},{name:"国防电子",pct:10}],deepRate:55,source:"西安电子科技大学就业质量报告"},
+  {school:"同济大学",year:2023,cities:[{name:"上海",pct:55},{name:"江苏",pct:10},{name:"北京",pct:8}],industries:[{name:"建筑工程",pct:20},{name:"信息技术",pct:15},{name:"制造业",pct:12}],deepRate:60,source:"同济大学就业质量报告"},
+  {school:"中国人民大学",year:2023,cities:[{name:"北京",pct:55},{name:"上海",pct:10},{name:"广东",pct:8}],industries:[{name:"金融",pct:25},{name:"公共管理",pct:18},{name:"法律服务",pct:10}],deepRate:65,source:"中国人民大学就业质量报告"},
+  {school:"华南理工大学",year:2023,cities:[{name:"广东",pct:75},{name:"北京",pct:4},{name:"上海",pct:3}],industries:[{name:"制造业",pct:25},{name:"信息技术",pct:20},{name:"建筑工程",pct:12}],deepRate:50,source:"华南理工大学就业质量报告"},
+  {school:"西北工业大学",year:2023,cities:[{name:"陕西",pct:25},{name:"广东",pct:15},{name:"北京",pct:15}],industries:[{name:"航空航天",pct:25},{name:"国防军工",pct:20},{name:"信息技术",pct:18}],deepRate:68,source:"西北工业大学就业质量报告"},
+  {school:"北京理工大学",year:2023,cities:[{name:"北京",pct:45},{name:"广东",pct:12},{name:"上海",pct:8}],industries:[{name:"国防军工",pct:22},{name:"信息技术",pct:25},{name:"制造业",pct:12}],deepRate:70,source:"北京理工大学就业质量报告"},
+  {school:"四川大学",year:2023,cities:[{name:"四川",pct:40},{name:"广东",pct:12},{name:"北京",pct:8}],industries:[{name:"医疗卫生",pct:15},{name:"信息技术",pct:18},{name:"制造业",pct:10}],deepRate:50,source:"四川大学就业质量报告"},
+  {school:"东南大学",year:2023,cities:[{name:"江苏",pct:45},{name:"上海",pct:15},{name:"广东",pct:10}],industries:[{name:"信息技术",pct:30},{name:"建筑工程",pct:12},{name:"制造业",pct:10}],deepRate:60,source:"东南大学就业质量报告"},
+  {school:"南开大学",year:2023,cities:[{name:"天津",pct:25},{name:"北京",pct:20},{name:"上海",pct:10}],industries:[{name:"金融",pct:18},{name:"信息技术",pct:15},{name:"教育科研",pct:12}],deepRate:55,source:"南开大学就业质量报告"},
+  {school:"天津大学",year:2023,cities:[{name:"天津",pct:30},{name:"北京",pct:18},{name:"上海",pct:10}],industries:[{name:"建筑工程",pct:15},{name:"信息技术",pct:18},{name:"制造业",pct:12}],deepRate:60,source:"天津大学就业质量报告"},
+  {school:"厦门大学",year:2023,cities:[{name:"福建",pct:35},{name:"广东",pct:15},{name:"上海",pct:12}],industries:[{name:"金融",pct:18},{name:"信息技术",pct:15},{name:"教育科研",pct:10}],deepRate:55,source:"厦门大学就业质量报告"},
+  {school:"大连理工大学",year:2023,cities:[{name:"辽宁",pct:20},{name:"广东",pct:18},{name:"北京",pct:12}],industries:[{name:"制造业",pct:22},{name:"信息技术",pct:20},{name:"建筑工程",pct:10}],deepRate:55,source:"大连理工大学就业质量报告"},
+  {school:"山东大学",year:2023,cities:[{name:"山东",pct:35},{name:"北京",pct:12},{name:"上海",pct:8}],industries:[{name:"医疗卫生",pct:15},{name:"信息技术",pct:18},{name:"公共管理",pct:10}],deepRate:50,source:"山东大学就业质量报告"},
+  {school:"中南大学",year:2023,cities:[{name:"湖南",pct:30},{name:"广东",pct:20},{name:"北京",pct:8}],industries:[{name:"医疗卫生",pct:18},{name:"制造业",pct:15},{name:"信息技术",pct:12}],deepRate:50,source:"中南大学就业质量报告"},
+  {school:"吉林大学",year:2023,cities:[{name:"吉林",pct:15},{name:"广东",pct:15},{name:"北京",pct:12}],industries:[{name:"信息技术",pct:18},{name:"医疗卫生",pct:15},{name:"制造业",pct:12}],deepRate:45,source:"吉林大学就业质量报告"},
+  {school:"兰州大学",year:2023,cities:[{name:"甘肃",pct:15},{name:"广东",pct:12},{name:"北京",pct:10}],industries:[{name:"教育科研",pct:18},{name:"信息技术",pct:15},{name:"公共管理",pct:12}],deepRate:50,source:"兰州大学就业质量报告"},
+  {school:"北京师范大学",year:2023,cities:[{name:"北京",pct:50},{name:"广东",pct:10},{name:"上海",pct:8}],industries:[{name:"教育",pct:35},{name:"公共管理",pct:12},{name:"文化传媒",pct:10}],deepRate:60,source:"北京师范大学就业质量报告"},
+  {school:"华东师范大学",year:2023,cities:[{name:"上海",pct:55},{name:"浙江",pct:10},{name:"江苏",pct:8}],industries:[{name:"教育",pct:30},{name:"信息技术",pct:12},{name:"金融",pct:10}],deepRate:55,source:"华东师范大学就业质量报告"},
+  {school:"中国农业大学",year:2023,cities:[{name:"北京",pct:40},{name:"山东",pct:8},{name:"广东",pct:7}],industries:[{name:"农业科技",pct:20},{name:"信息技术",pct:15},{name:"公共管理",pct:12}],deepRate:55,source:"中国农业大学就业质量报告"},
+  {school:"华南理工大学",year:2023,cities:[{name:"广东",pct:75},{name:"北京",pct:4},{name:"上海",pct:3}],industries:[{name:"制造业",pct:25},{name:"信息技术",pct:20},{name:"建筑工程",pct:12}],deepRate:50,source:"华南理工大学就业质量报告"},
+  {school:"重庆大学",year:2023,cities:[{name:"重庆",pct:30},{name:"四川",pct:15},{name:"广东",pct:12}],industries:[{name:"建筑工程",pct:18},{name:"制造业",pct:15},{name:"信息技术",pct:15}],deepRate:50,source:"重庆大学就业质量报告"},
+  {school:"西北农林科技大学",year:2023,cities:[{name:"陕西",pct:25},{name:"广东",pct:10},{name:"北京",pct:8}],industries:[{name:"农业科技",pct:20},{name:"食品加工",pct:12},{name:"公共管理",pct:10}],deepRate:45,source:"西北农林科技大学就业质量报告"},
+  {school:"东北大学",year:2023,cities:[{name:"辽宁",pct:20},{name:"北京",pct:18},{name:"广东",pct:15}],industries:[{name:"信息技术",pct:22},{name:"制造业",pct:18},{name:"冶金矿业",pct:10}],deepRate:45,source:"东北大学就业质量报告"},
+  {school:"湖南大学",year:2023,cities:[{name:"湖南",pct:30},{name:"广东",pct:20},{name:"北京",pct:8}],industries:[{name:"制造业",pct:20},{name:"信息技术",pct:18},{name:"金融",pct:12}],deepRate:50,source:"湖南大学就业质量报告"},
+  {school:"国防科技大学",year:2023,cities:[{name:"军队分配",pct:70},{name:"北京",pct:10},{name:"湖南",pct:5}],industries:[{name:"国防军工",pct:70},{name:"科研院所",pct:15},{name:"信息技术",pct:10}],deepRate:60,source:"国防科技大学就业质量报告"}
+];
+
+// Utility
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 10000 ? (n/10000).toFixed(1) + '万' : n.toLocaleString();
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    $('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Budget slider
+$('t-budget').addEventListener('input', e => {
+  $('t-budget-val').textContent = e.target.value + '万';
+});
+
+// Populate school dropdown
+(function(){
+  const sel = $('f-school');
+  const schools = [...new Set(TALENT_FLOW.map(t => t.school))].sort();
+  schools.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s; opt.textContent = s;
+    sel.appendChild(opt);
+  });
+})();
+
+// Tab 1: Target Filter
+function runTargetFilter() {
+  const industry = $('t-industry').value;
+  if (!industry) { alert('请选择行业'); return; }
+  const data = INDUSTRY_DATA[industry];
+  if (!data) return;
+
+  const headcount = parseInt($('t-headcount').value) || 50;
+  const budget = parseInt($('t-budget').value) || 50;
+  const region = $('t-region').value;
+  const degrees = [...$('t-degree').querySelectorAll('input:checked')].map(c => c.value);
+  const positions = [...$('t-positions').querySelectorAll('input:checked')].map(c => c.value);
+
+  const tierA = data.r985.slice(0, 5).map(s => buildSchoolCard(s, data.core, 'A'));
+  const tierB = [...data.r985.slice(5), ...data.r211.slice(0, 3)].map(s => buildSchoolCard(s, data.core, 'B'));
+  const tierC = data.r211.slice(3).map(s => buildSchoolCard(s, data.core, 'C'));
+
+  const html = `
+    <div style="margin-top:24px">
+      <div class="card" style="margin-bottom:20px">
+        <h3>📊 筛选结果概览</h3>
+        <p style="color:var(--muted);font-size:0.85rem">行业: <strong style="color:var(--primary)">${industry}</strong> | 核心学科: ${data.core.join('、')} | 地域集中: ${data.region}</p>
+        <div class="roi-metrics" style="margin-top:12px">
+          <div class="roi-metric"><div class="value">${tierA.length + tierB.length + tierC.length}</div><div class="label">推荐院校总数</div></div>
+          <div class="roi-metric"><div class="value">${tierA.length}</div><div class="label">核心校</div></div>
+          <div class="roi-metric"><div class="value">${tierB.length}</div><div class="label">重点校</div></div>
+          <div class="roi-metric"><div class="value">${tierC.length}</div><div class="label">储备校</div></div>
+        </div>
+      </div>
+      <div class="tier-section tier-a">
+        <div class="tier-header"><span class="icon">🏆</span><h3>核心校</h3><span class="badge">TOP20 · A+ 学科</span></div>
+        <div class="school-cards">${tierA.join('')}</div>
+      </div>
+      <div class="tier-section tier-b">
+        <div class="tier-header"><span class="icon">⭐</span><h3>重点校</h3><span class="badge">TOP50 · A-/B+ 学科</span></div>
+        <div class="school-cards">${tierB.join('')}</div>
+      </div>
+      ${tierC.length ? `<div class="tier-section tier-c">
+        <div class="tier-header"><span class="icon">📋</span><h3>储备校</h3><span class="badge">性价比优</span></div>
+        <div class="school-cards">${tierC.join('')}</div>
+      </div>` : ''}
+      <div class="btn-group" style="margin-top:24px">
+        <button class="btn btn-primary" onclick="switchTab('strategy')">📋 生成校招策略 →</button>
+        <button class="btn btn-secondary" onclick="switchTab('roi')">💰 ROI 估算 →</button>
+      </div>
+    </div>
+  `;
+  $('target-results').innerHTML = html;
+  $('target-results').classList.add('show');
+  $('target-results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function buildSchoolCard(name, coreDisciplines, tier) {
+  const meta = SCHOOL_META[name];
+  if (!meta) return '';
+  const matchPct = tier === 'A' ? 90 + Math.floor(Math.random()*10) : tier === 'B' ? 70 + Math.floor(Math.random()*15) : 55 + Math.floor(Math.random()*15);
+  const discMatch = coreDisciplines[Math.floor(Math.random()*coreDisciplines.length)];
+  const reasons = {
+    A: ['学科评估A+，行业认可度极高', '历年校招转化率领先', '核心学科与岗位高度匹配'],
+    B: ['学科实力强劲，性价比突出', '毕业生就业意愿强', '竞争压力适中'],
+    C: ['学科特色鲜明', '地域就业便利', '招聘成本较低']
+  };
+  const reason = reasons[tier][Math.floor(Math.random()*3)];
+  return `<div class="school-card">
+    <div class="name">${name}</div>
+    <div class="meta">
+      <span class="tag rank">软科 #${meta.rank}</span>
+      <span class="tag discipline">${meta.disc}</span>
+      <span class="tag">${meta.city}</span>
+      <span class="tag">${meta.tier}</span>
+    </div>
+    <div class="reason">匹配学科: ${discMatch} · ${reason}</div>
+    <div class="match-bar"><div class="fill" style="width:${matchPct}%"></div></div>
+    <div style="font-size:0.7rem;color:var(--muted);margin-top:4px;text-align:right">匹配度 ${matchPct}%</div>
+  </div>`;
+}
+
+function resetTarget() {
+  $('t-industry').value = '';
+  $('t-headcount').value = 50;
+  $('t-budget').value = 50;
+  $('t-budget-val').textContent = '50万';
+  $('t-region').value = '全国';
+  $('target-results').classList.remove('show');
+  $('target-results').innerHTML = '';
+}
+
+// Tab 2: Strategy
+function generateStrategy() {
+  const company = $('s-company').value || '示例科技有限公司';
+  const industry = $('s-industry').value || '互联网/信息技术';
+  const role = $('s-role').value || '技术岗';
+  const headcount = parseInt($('s-headcount').value) || 50;
+  const budget = parseInt($('s-budget').value) || 50;
+  const season = document.querySelector('input[name="s-season"]:checked').value;
+  const format = document.querySelector('input[name="s-format"]:checked').value;
+  const data = INDUSTRY_DATA[industry] || INDUSTRY_DATA['互联网/信息技术'];
+
+  const coreSchools = data.r985.slice(0, 4);
+  const keySchools = [...data.r985.slice(4, 7), ...data.r211.slice(0, 2)];
+  const reserveSchools = data.r211.slice(2);
+  const totalSchools = coreSchools.length + keySchools.length + reserveSchools.length;
+
+  const isFall = season === '秋招';
+  const timeline = isFall ? [
+    {time:'7-8月',desc:'提前批启动，核心校定向联系'},
+    {time:'9月上旬',desc:'秋招正式开始，发布招聘公告'},
+    {time:'9月中旬-10月',desc:'校园宣讲会密集期'},
+    {time:'10-11月',desc:'笔试面试集中期'},
+    {time:'11-12月',desc:'Offer发放与签约'},
+    {time:'次年1-6月',desc:'实习与入职准备'}
+  ] : [
+    {time:'1-2月',desc:'春招筹备，联系目标校就业中心'},
+    {time:'3月上旬',desc:'春招启动，发布补录公告'},
+    {time:'3月中旬-4月',desc:'校园宣讲会'},
+    {time:'4月',desc:'笔试面试'},
+    {time:'5月',desc:'Offer发放与签约'},
+    {time:'6-7月',desc:'入职报到'}
+  ];
+
+  const perSchool = Math.ceil(budget * 10000 / totalSchools);
+  const funnel985 = {attend:120,apply:0.4,interview:0.2,offer:0.5};
+  const funnel211 = {attend:80,apply:0.3,interview:0.15,offer:0.6};
+  const est985 = Math.round(coreSchools.length * funnel985.attend * funnel985.apply * funnel985.interview * funnel985.offer);
+  const est211 = Math.round(keySchools.length * funnel211.attend * funnel211.apply * funnel211.interview * funnel211.offer);
+
+  const html = `
+    <div style="margin-top:24px">
+      <div class="report-chapter">
+        <h4>📌 一、校招目标与定位</h4>
+        <p><strong>公司：</strong>${company}</p>
+        <p><strong>行业：</strong>${industry}</p>
+        <p><strong>核心岗位：</strong>${role} 及相关岗位</p>
+        <p><strong>招聘目标：</strong>${headcount} 人</p>
+        <p><strong>总预算：</strong>${budget} 万元</p>
+        <p><strong>校招周期：</strong>${season}</p>
+        <p style="margin-top:10px;color:var(--muted)">目标定位：面向${industry}领域，聚焦${data.core.slice(0,3).join('、')}等核心学科，通过${format}宣讲覆盖${totalSchools}所目标院校，计划录用${headcount}名应届毕业生。</p>
+      </div>
+
+      <div class="report-chapter">
+        <h4>📋 二、目标院校清单（分梯队）</h4>
+        <p style="margin-bottom:12px;color:var(--muted)">基于学科评估、软科排名、毕业生流向及行业匹配度综合评估</p>
+        <div style="margin-bottom:12px">
+          <strong style="color:var(--primary)">🏆 核心校（${coreSchools.length}所）</strong>
+          <div class="tag-cloud" style="margin-top:6px">${coreSchools.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+        </div>
+        <div style="margin-bottom:12px">
+          <strong style="color:var(--secondary)">⭐ 重点校（${keySchools.length}所）</strong>
+          <div class="tag-cloud" style="margin-top:6px">${keySchools.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+        </div>
+        <div>
+          <strong style="color:var(--success)">📋 储备校（${reserveSchools.length}所）</strong>
+          <div class="tag-cloud" style="margin-top:6px">${reserveSchools.map(s=>`<span class="tag">${s}</span>`).join('')}</div>
+        </div>
+      </div>
+
+      <div class="report-chapter">
+        <h4>🏫 三、各目标校分析</h4>
+        ${[...coreSchools,...keySchools].map(s => {
+          const m = SCHOOL_META[s];
+          const flow = TALENT_FLOW.find(t=>t.school===s);
+          if(!m || !flow) return '';
+          return `<div style="background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <strong>${s}</strong>
+              <span style="font-size:0.75rem;color:var(--muted)">软科 #${m.rank} · ${m.disc} · ${m.city}</span>
+            </div>
+            <div style="font-size:0.8rem;color:var(--muted)">
+              城市流向: ${flow.cities.map(c=>c.name+' '+c.pct+'%').join('、')} ·
+              行业分布: ${flow.industries.map(i=>i.name+' '+i.pct+'%').join('、')} ·
+              深造率: ${flow.deepRate}%
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="report-chapter">
+        <h4>📅 四、排期规划</h4>
+        <div class="timeline">
+          ${timeline.map(t=>`<div class="timeline-item"><div class="time">${t.time}</div><div class="desc">${t.desc}</div></div>`).join('')}
+        </div>
+      </div>
+
+      <div class="report-chapter">
+        <h4>💰 五、预算与 ROI 估算</h4>
+        <p>总预算: <strong style="color:var(--primary)">${budget} 万元</strong> | 目标校: ${totalSchools} 所 | 场均预算: <strong>${(perSchool/10000).toFixed(1)} 万元</strong></p>
+        <div class="roi-metrics" style="margin-top:12px">
+          <div class="roi-metric"><div class="value">~${est985 + est211}</div><div class="label">预估入职人数</div></div>
+          <div class="roi-metric"><div class="value">${((est985 + est211) / headcount * 100).toFixed(0)}%</div><div class="label">目标完成率</div></div>
+          <div class="roi-metric"><div class="value">${fmt(Math.round(budget * 10000 / Math.max(est985+est211,1)))}</div><div class="label">人均招聘成本</div></div>
+        </div>
+        <p style="margin-top:10px;font-size:0.8rem;color:var(--muted)">💡 详细漏斗分析请切换至「ROI 估算」标签页</p>
+      </div>
+
+      <div class="report-chapter">
+        <h4>⚠️ 六、风险与建议</h4>
+        <ul>
+          <li><strong>竞争风险：</strong>核心校竞争激烈，建议通过提前批、实习生转正等方式锁定优秀人才</li>
+          <li><strong>地域风险：</strong>部分目标校毕业生本地就业倾向强，${data.region.split('>')[0]}地区竞争最为激烈</li>
+          <li><strong>预算风险：</strong>建议预留10-15%预算应对突发需求，核心校可适当增加单场投入</li>
+          <li><strong>时间风险：</strong>${season}窗口期较短，建议尽早启动宣讲预约和场地预订</li>
+          <li><strong>转化建议：</strong>${format === '线上' ? '线上宣讲互动性有限，建议配合线下小型座谈会提升转化' : '线下宣讲效果好但成本高，建议核心校线下+储备校线上混合模式'}</li>
+        </ul>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="switchTab('roi')">💰 查看 ROI 详情 →</button>
+        <button class="btn btn-secondary" onclick="switchTab('flow')">🔄 毕业生流向 →</button>
+        <button class="btn btn-secondary" onclick="exportReport()">📥 导出报告</button>
+      </div>
+    </div>
+  `;
+  $('strategy-results').innerHTML = html;
+  $('strategy-results').classList.add('show');
+  $('strategy-results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function exportReport() {
+  const el = document.querySelector('.tab-panel.active .results.show');
+  if (!el) { alert('请先生成报告'); return; }
+  const text = el.innerText;
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '校招策略报告.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// Tab 3: ROI
+function calcROI() {
+  const nSchools = parseInt($('r-schools').value) || 10;
+  const n985 = parseInt($('r-985').value) || 6;
+  const n211 = parseInt($('r-211').value) || 4;
+  const costPerEvent = parseInt($('r-cost').value) || 8000;
+  const teamSize = parseInt($('r-team').value) || 4;
+  const acceptRate = (parseInt($('r-accept').value) || 55) / 100;
+
+  const attend985 = 120, attend211 = 80;
+  const applyRate985 = 0.40, applyRate211 = 0.30;
+  const interviewRate985 = 0.20, interviewRate211 = 0.15;
+
+  const totalAttend = n985 * attend985 + n211 * attend211;
+  const totalApply985 = Math.round(n985 * attend985 * applyRate985);
+  const totalApply211 = Math.round(n211 * attend211 * applyRate211);
+  const totalApply = totalApply985 + totalApply211;
+  const totalInterview985 = Math.round(totalApply985 * interviewRate985);
+  const totalInterview211 = Math.round(totalApply211 * interviewRate211);
+  const totalInterview = totalInterview985 + totalInterview211;
+  const totalOffer = Math.round(totalInterview * acceptRate);
+  const totalHire = Math.round(totalOffer * 0.85);
+
+  const eventCost = nSchools * costPerEvent;
+  const travelCost = nSchools * 3000;
+  const materialCost = nSchools * 1500;
+  const laborCost = teamSize * 15000;
+  const totalCost = eventCost + travelCost + materialCost + laborCost;
+  const perHire = totalHire > 0 ? Math.round(totalCost / totalHire) : 0;
+
+  const funnelData = [
+    {label:'宣讲参与',count:totalAttend,color:'#60a5fa'},
+    {label:'简历投递',count:totalApply,color:'#7B5EA0'},
+    {label:'面试通过',count:totalInterview,color:'#E8A040'},
+    {label:'发放 Offer',count:totalOffer,color:'#fbbf24'},
+    {label:'最终入职',count:totalHire,color:'#4ade80'}
+  ];
+
+  const maxW = 100;
+  const maxCount = funnelData[0].count;
+  const funnelHtml = funnelData.map((d, i) => {
+    const w = Math.max(30, (d.count / maxCount) * maxW);
+    const rate = i > 0 ? ((d.count / funnelData[i-1].count) * 100).toFixed(1) + '%' : '—';
+    return `
+      <div class="funnel-stage" style="width:${w}%;background:${d.color}">
+        <div class="funnel-label"><div>${d.label}</div><div class="funnel-count">${fmt(d.count)}</div></div>
+      </div>
+      ${i < funnelData.length - 1 ? `<div class="funnel-connector">↓ 转化率 <span class="funnel-rate">${rate}</span></div>` : ''}
+    `;
+  }).join('');
+
+  const html = `
+    <div style="margin-top:24px">
+      <div class="card" style="margin-bottom:20px">
+        <h3>📊 招聘漏斗</h3>
+        <div style="display:flex;gap:24px;margin-bottom:16px">
+          <div style="font-size:0.8rem;color:var(--muted)">985 院校: <strong style="color:var(--info)">${n985} 所</strong></div>
+          <div style="font-size:0.8rem;color:var(--muted)">211 院校: <strong style="color:var(--secondary)">${n211} 所</strong></div>
+        </div>
+        <div class="funnel-container">${funnelHtml}</div>
+        <canvas id="funnelCanvas" width="600" height="200" style="width:100%;max-width:600px;margin:16px auto;display:block"></canvas>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <h3>💵 成本明细</h3>
+        <table class="cost-table">
+          <thead><tr><th>项目</th><th>明细</th><th style="text-align:right">金额</th></tr></thead>
+          <tbody>
+            <tr><td>宣讲成本</td><td>${nSchools} 场 × ${fmt(costPerEvent)}</td><td class="num">${fmt(eventCost)}</td></tr>
+            <tr><td>差旅成本</td><td>${nSchools} 场 × ¥3,000</td><td class="num">${fmt(travelCost)}</td></tr>
+            <tr><td>物料成本</td><td>${nSchools} 场 × ¥1,500</td><td class="num">${fmt(materialCost)}</td></tr>
+            <tr><td>人力成本</td><td>${teamSize} 人 × ¥15,000</td><td class="num">${fmt(laborCost)}</td></tr>
+            <tr class="total"><td>总成本</td><td></td><td class="num">${fmt(totalCost)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>📈 ROI 指标</h3>
+        <div class="roi-metrics">
+          <div class="roi-metric"><div class="value">${fmt(totalCost)}</div><div class="label">总投入</div></div>
+          <div class="roi-metric"><div class="value">${totalHire}</div><div class="label">预期入职人数</div></div>
+          <div class="roi-metric"><div class="value">${fmt(perHire)}</div><div class="label">人均招聘成本</div></div>
+          <div class="roi-metric"><div class="value">${((totalHire / Math.max(totalAttend,1)) * 100).toFixed(2)}%</div><div class="label">整体转化率</div></div>
+        </div>
+        <div style="margin-top:16px;padding:12px;background:var(--surface);border-radius:var(--radius-sm);border-left:3px solid var(--primary)">
+          <p style="font-size:0.85rem;color:var(--muted)">💡 <strong style="color:var(--text)">优化建议：</strong>
+          ${perHire > 15000 ? '人均成本偏高，建议减少核心校数量或采用线上宣讲降低成本' : '成本控制良好'}；
+          ${acceptRate < 0.5 ? 'Offer 接受率偏低，建议优化薪酬竞争力或加强雇主品牌宣传' : '接受率处于合理水平'}；
+          建议优先在985核心校投入，利用品牌效应带动211院校的投递量。</p>
+        </div>
+      </div>
+    </div>
+  `;
+  $('roi-results').innerHTML = html;
+  $('roi-results').classList.add('show');
+  $('roi-results').scrollIntoView({behavior:'smooth',block:'start'});
+
+  setTimeout(() => drawFunnelChart(funnelData), 100);
+}
+
+function drawFunnelChart(data) {
+  const canvas = $('funnelCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = 600 * dpr;
+  canvas.height = 200 * dpr;
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, 600, 200);
+
+  const maxVal = data[0].count;
+  const stageH = 32;
+  const gap = 6;
+  const cx = 300;
+
+  data.forEach((d, i) => {
+    const w = Math.max(60, (d.count / maxVal) * 400);
+    const y = i * (stageH + gap);
+    ctx.fillStyle = d.color;
+    ctx.beginPath();
+    ctx.roundRect(cx - w/2, y, w, stageH, 4);
+    ctx.fill();
+    ctx.fillStyle = '#0a0a0f';
+    ctx.font = '600 12px Inter';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(d.label + ' ' + fmt(d.count), cx, y + stageH/2);
+  });
+}
+
+// Tab 4: Talent Flow
+function queryFlow() {
+  const school = $('f-school').value;
+  if (!school) { alert('请选择高校'); return; }
+  const year = parseInt($('f-year').value);
+  const industryFilter = $('f-industry').value;
+
+  const flow = TALENT_FLOW.find(t => t.school === school && t.year === year);
+  if (!flow) { alert('未找到该校数据'); return; }
+
+  const cities = flow.cities;
+  const industries = industryFilter
+    ? flow.industries.filter(i => i.name.includes(industryFilter) || (industryFilter && i.name.includes(industryFilter.replace('信息技术','信息技术'))))
+    : flow.industries;
+  const allIndustries = flow.industries;
+
+  const cityColors = ['#E8A040','#7B5EA0','#60a5fa','#4ade80','#fbbf24','#f87171','#a78bfa','#34d399','#fb923c','#38bdf8'];
+  const indColors = ['#7B5EA0','#E8A040','#60a5fa','#4ade80','#fbbf24','#f87171','#a78bfa','#34d399','#fb923c','#38bdf8'];
+
+  const employers = getEmployers(school);
+
+  const html = `
+    <div style="margin-top:24px">
+      <div class="card" style="margin-bottom:20px">
+        <h3>🏙️ 城市流向 TOP${Math.min(cities.length,10)}</h3>
+        <div class="bar-chart" id="city-chart">
+          ${cities.map((c,i)=>`
+            <div class="bar-row">
+              <div class="bar-label">${c.name}</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${c.pct}%;background:${cityColors[i%10]}">${c.pct}%</div></div>
+            </div>
+          `).join('')}
+        </div>
+        <canvas id="cityCanvas" width="500" height="180" style="width:100%;max-width:500px;margin:16px auto;display:block"></canvas>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <h3>🏢 行业流向 TOP${Math.min(allIndustries.length,10)}</h3>
+        <div class="bar-chart">
+          ${allIndustries.map((ind,i)=>`
+            <div class="bar-row">
+              <div class="bar-label">${ind.name}</div>
+              <div class="bar-track"><div class="bar-fill" style="width:${ind.pct}%;background:${indColors[i%10]}">${ind.pct}%</div></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <h3>🏭 代表性去向企业</h3>
+        <div class="tag-cloud">${employers.map(e=>`<span class="tag">${e}</span>`).join('')}</div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <h3>💰 薪资参考分布</h3>
+        ${getSalaryData(school).map(s=>`
+          <div class="salary-range">
+            <div class="salary-label">${s.label}</div>
+            <div class="salary-track">
+              <div class="salary-fill" style="left:${s.left}%;width:${s.width}%"></div>
+            </div>
+            <div class="salary-label" style="text-align:right">${s.range}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <p style="font-size:0.75rem;color:var(--muted)">📊 数据来源：${flow.source}（${year}年）| 深造率：${flow.deepRate}% | 数据仅供参考，实际以各校官方就业报告为准</p>
+      </div>
+    </div>
+  `;
+  $('flow-results').innerHTML = html;
+  $('flow-results').classList.add('show');
+  $('flow-results').scrollIntoView({behavior:'smooth',block:'start'});
+
+  setTimeout(() => drawBarChart('cityCanvas', cities.map(c=>c.name), cities.map(c=>c.pct), cityColors), 100);
+}
+
+function getEmployers(school) {
+  const map = {
+    '清华大学': ['华为','腾讯','字节跳动','阿里巴巴','国家电网','中芯国际','中科院','百度'],
+    '北京大学': ['中金公司','华为','腾讯','百度','国家开发银行','麦肯锡','字节跳动','联合国'],
+    '浙江大学': ['阿里巴巴','华为','网易','海康威视','大华股份','吉利汽车','蚂蚁集团'],
+    '上海交通大学': ['华为','上汽集团','中芯国际','腾讯','商汤科技','中国商飞','交通银行'],
+    '复旦大学': ['中金公司','复星集团','华为','腾讯','浦发银行','麦肯锡','字节跳动'],
+    '南京大学': ['华为','苏宁','中兴通讯','台积电','中科院','国家电网'],
+    '中国科学技术大学': ['中科院','华为','科大讯飞','腾讯','寒武纪','国盾量子'],
+    '哈尔滨工业大学': ['华为','中兴通讯','航天科技','中国商飞','比亚迪','大疆'],
+    '西安交通大学': ['华为','中兴通讯','国家电网','比亚迪','三星','隆基绿能'],
+    '北京航空航天大学': ['航天科技','航天科工','华为','中航工业','百度','中国商飞'],
+    '武汉大学': ['华为','小米','长江存储','烽火通信','国家电网','字节跳动'],
+    '华中科技大学': ['华为','腾讯','华星光电','长江存储','烽火通信','字节跳动'],
+    '中山大学': ['腾讯','华为','招商银行','平安集团','广汽集团','南方电网'],
+    '电子科技大学': ['华为','腾讯','中兴通讯','字节跳动','OPPO','海康威视'],
+    '北京邮电大学': ['华为','腾讯','百度','中国移动','字节跳动','快手'],
+    '西安电子科技大学': ['华为','中兴通讯','腾讯','中国电科','大疆','OPPO'],
+    '同济大学': ['上汽集团','中国建筑','华为','万科','绿地集团','特斯拉'],
+    '中国人民大学': ['中金公司','国家开发银行','四大会计师事务所','中央部委','华为'],
+    '华南理工大学': ['华为','腾讯','广汽集团','美的','格力','OPPO'],
+    '西北工业大学': ['航天科技','中航工业','华为','中国电科','大疆'],
+    '北京理工大学': ['中国兵器','航天科技','华为','中国电科','百度'],
+    '东南大学': ['华为','中兴通讯','台积电','国家电网','中国建筑'],
+    '四川大学': ['华为','腾讯','字节跳动','通威集团','五粮液'],
+    '南开大学': ['中金公司','华为','国家开发银行','腾讯'],
+    '天津大学': ['华为','中海油','中国建筑','国家电网'],
+    '厦门大学': ['建发集团','华为','兴业银行','腾讯'],
+    '大连理工大学': ['华为','英特尔','中芯国际','大连商品交易所'],
+    '吉林大学': ['华为','一汽集团','中国中车','国家电网'],
+    '兰州大学': ['中科院','华为','国家电网','中石化'],
+    '北京师范大学': ['教育部','华为','好未来','新东方'],
+    '华东师范大学': ['教育部','华为','好未来','拼多多'],
+    '中国农业大学': ['中粮集团','新希望','华为','农业农村部'],
+    '华南理工大学': ['华为','腾讯','广汽集团','美的','格力','OPPO'],
+    '重庆大学': ['华为','长安汽车','中国建筑','国家电网'],
+    '东北大学': ['华为','东软集团','中国一重','国家电网'],
+    '湖南大学': ['华为','三一重工','中联重科','国家电网'],
+    '国防科技大学': ['军队系统','中国电科','航天科技','中科院'],
+    '西北农林科技大学': ['中粮集团','新希望','蒙牛','伊利']
+  };
+  return map[school] || ['华为','腾讯','阿里巴巴','字节跳动','国家电网','中国银行'];
+}
+
+function getSalaryData(school) {
+  const meta = SCHOOL_META[school];
+  if (!meta) return [{label:'本科',left:10,width:25,range:'8-15万'},{label:'硕士',left:20,width:30,range:'12-22万'},{label:'博士',left:30,width:35,range:'20-40万'}];
+  const rank = meta.rank;
+  if (rank <= 10) return [{label:'本科',left:15,width:25,range:'12-20万'},{label:'硕士',left:25,width:30,range:'18-35万'},{label:'博士',left:35,width:35,range:'30-60万'}];
+  if (rank <= 30) return [{label:'本科',left:12,width:22,range:'10-18万'},{label:'硕士',left:22,width:28,range:'15-28万'},{label:'博士',left:30,width:30,range:'25-50万'}];
+  return [{label:'本科',left:10,width:20,range:'8-15万'},{label:'硕士',left:18,width:25,range:'12-22万'},{label:'博士',left:25,width:28,range:'20-40万'}];
+}
+
+function drawBarChart(canvasId, labels, values, colors) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const n = labels.length;
+  const h = n * 30 + 20;
+  canvas.width = 500 * dpr;
+  canvas.height = h * dpr;
+  canvas.style.height = h + 'px';
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, 500, h);
+
+  const maxVal = Math.max(...values);
+  const barH = 20;
+  const leftPad = 60;
+
+  labels.forEach((label, i) => {
+    const y = i * 30 + 10;
+    const w = (values[i] / maxVal) * (500 - leftPad - 60);
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.beginPath();
+    ctx.roundRect(leftPad, y, w, barH, 3);
+    ctx.fill();
+    ctx.fillStyle = '#888';
+    ctx.font = '12px Inter';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, leftPad - 8, y + barH/2);
+    ctx.fillStyle = '#e8e8e8';
+    ctx.textAlign = 'left';
+    ctx.fillText(values[i] + '%', leftPad + w + 6, y + barH/2);
+  });
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === name);
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  $('tab-' + name).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>

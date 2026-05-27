@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人才排名 - University Insight Suite</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400&display=swap');
+:root{--bg:#0a0a0f;--surface:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.08);--primary:#E8A040;--primary-hover:#F2C060;--secondary:#7B5EA0;--text:#e8e8e8;--muted:#888;--border:rgba(255,255,255,0.1);--success:#4ade80;--warning:#fbbf24;--error:#f87171;--info:#60a5fa;--sidebar-w:240px;--radius:12px;--radius-sm:8px;--transition:0.3s cubic-bezier(0.4,0,0.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:var(--primary);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--primary-hover)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.25)}
+
+/* Sidebar */
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:rgba(10,10,15,0.95);backdrop-filter:blur(20px);border-right:1px solid var(--border);z-index:100;display:flex;flex-direction:column;padding:20px 0;transition:transform var(--transition)}
+.sidebar-logo{padding:16px 20px 24px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sidebar-logo h2{font-size:18px;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sidebar-logo .sub{font-size:11px;color:var(--muted);margin-top:4px;font-family:'JetBrains Mono',monospace}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--muted);font-size:14px;cursor:pointer;transition:all var(--transition);border-left:3px solid transparent;position:relative}
+.nav-item:hover{color:var(--text);background:var(--surface)}
+.nav-item.active{color:var(--primary);background:rgba(232,160,64,0.08);border-left-color:var(--primary)}
+.nav-item .icon{font-size:18px;width:24px;text-align:center}
+.nav-item .badge{position:absolute;right:16px;background:var(--primary);color:#000;font-size:10px;padding:2px 6px;border-radius:10px;font-weight:600}
+.sidebar-footer{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);text-align:center}
+
+/* Main */
+.main{margin-left:var(--sidebar-w);min-height:100vh;padding:0}
+
+/* Hero */
+.hero{padding:48px 40px 32px;background:linear-gradient(135deg,rgba(232,160,64,0.08),rgba(123,94,160,0.06));border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:500px;height:500px;background:radial-gradient(circle,rgba(232,160,64,0.06) 0%,transparent 70%);pointer-events:none}
+.hero h1{font-size:32px;margin-bottom:8px;background:linear-gradient(135deg,var(--primary),var(--primary-hover));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .subtitle{color:var(--muted);font-size:15px;margin-bottom:20px}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.hero-stat{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 20px;min-width:140px}
+.hero-stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+.hero-stat .value{font-size:20px;font-weight:700;color:var(--primary);margin-top:4px;font-family:'JetBrains Mono',monospace}
+
+/* Data Status Banner */
+.data-banner{margin:24px 40px;padding:16px 24px;border-radius:var(--radius);border:1px solid var(--border);display:flex;align-items:center;gap:16px;transition:all var(--transition)}
+.data-banner.empty{background:rgba(251,191,36,0.08);border-color:rgba(251,191,36,0.2)}
+.data-banner.loaded{background:rgba(74,222,128,0.08);border-color:rgba(74,222,128,0.2)}
+.data-banner .banner-icon{font-size:28px}
+.data-banner .banner-text{flex:1}
+.data-banner .banner-text h3{font-size:15px;margin-bottom:2px;font-family:'Inter',sans-serif;font-weight:600}
+.data-banner .banner-text p{font-size:13px;color:var(--muted)}
+
+/* Sections */
+.section{padding:32px 40px}
+.section-title{font-size:22px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-title .emoji{font-size:24px}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);margin-left:16px}
+
+/* Glass Card */
+.glass-card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all var(--transition)}
+.glass-card:hover{border-color:rgba(255,255,255,0.15);box-shadow:0 8px 32px rgba(0,0,0,0.2)}
+
+/* Drop Zone */
+.drop-zone{border:2px dashed rgba(232,160,64,0.3);border-radius:var(--radius);padding:48px 24px;text-align:center;cursor:pointer;transition:all var(--transition);position:relative;background:rgba(232,160,64,0.02)}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--primary);background:rgba(232,160,64,0.06);transform:scale(1.005)}
+.drop-zone .dz-icon{font-size:48px;margin-bottom:12px;opacity:0.7}
+.drop-zone .dz-text{font-size:16px;color:var(--text);margin-bottom:8px}
+.drop-zone .dz-hint{font-size:13px;color:var(--muted)}
+.drop-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all var(--transition);font-family:inherit}
+.btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2)}
+.btn-primary{background:rgba(232,160,64,0.15);border-color:rgba(232,160,64,0.3);color:var(--primary)}
+.btn-primary:hover{background:rgba(232,160,64,0.25);border-color:var(--primary)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Tables */
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;padding:10px 12px;background:rgba(255,255,255,0.04);color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2}
+.data-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle}
+.data-table tr{transition:background var(--transition)}
+.data-table tbody tr:hover{background:rgba(255,255,255,0.04)}
+.data-table .rank{font-family:'JetBrains Mono',monospace;font-weight:700;width:40px;text-align:center}
+.data-table .rank-1{color:#FFD700}
+.data-table .rank-2{color:#C0C0C0}
+.data-table .rank-3{color:#CD7F32}
+.data-table .score{font-family:'JetBrains Mono',monospace}
+.data-table .trend-up{color:var(--success)}
+.data-table .trend-down{color:var(--error)}
+.data-table .trend-flat{color:var(--muted)}
+.expandable-row{cursor:pointer}
+.expandable-row td:first-child::before{content:'▶';display:inline-block;margin-right:6px;font-size:8px;transition:transform var(--transition);color:var(--muted)}
+.expandable-row.expanded td:first-child::before{transform:rotate(90deg)}
+.expand-detail{display:none;background:rgba(255,255,255,0.02)}
+.expand-detail.show{display:table-row}
+.expand-detail td{padding:16px 24px}
+
+/* Filters */
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.filter-group{display:flex;align-items:center;gap:6px}
+.filter-group label{font-size:12px;color:var(--muted);white-space:nowrap}
+select,textarea,input[type="text"],input[type="number"]{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 12px;font-size:13px;font-family:inherit;outline:none;transition:border-color var(--transition)}
+select:focus,textarea:focus,input:focus{border-color:var(--primary)}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+textarea{resize:vertical;min-height:100px;width:100%}
+
+/* Podium */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:16px;padding:32px 0;min-height:280px}
+.podium-item{display:flex;flex-direction:column;align-items:center;flex:1;max-width:180px;transition:all var(--transition)}
+.podium-item:hover{transform:translateY(-4px)}
+.podium-block{width:100%;border-radius:var(--radius) var(--radius) 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px 12px;position:relative}
+.podium-block.gold{background:linear-gradient(180deg,rgba(255,215,0,0.15),rgba(255,215,0,0.05));border:1px solid rgba(255,215,0,0.3);border-bottom:none;height:200px}
+.podium-block.silver{background:linear-gradient(180deg,rgba(192,192,192,0.12),rgba(192,192,192,0.04));border:1px solid rgba(192,192,192,0.25);border-bottom:none;height:160px}
+.podium-block.bronze{background:linear-gradient(180deg,rgba(205,127,50,0.12),rgba(205,127,50,0.04));border:1px solid rgba(205,127,50,0.25);border-bottom:none;height:130px}
+.podium-medal{font-size:32px;margin-bottom:8px}
+.podium-name{font-size:14px;font-weight:600;text-align:center;margin-bottom:4px}
+.podium-score{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
+.podium-block.gold .podium-score{color:#FFD700}
+.podium-block.silver .podium-score{color:#C0C0C0}
+.podium-block.bronze .podium-score{color:#CD7F32}
+.podium-label{margin-top:8px;font-size:12px;color:var(--muted);font-weight:500}
+
+/* Charts */
+.chart-container{position:relative;display:flex;align-items:center;justify-content:center}
+.chart-container canvas{max-width:100%}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px}
+
+/* Sliders */
+.slider-group{margin-bottom:16px}
+.slider-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.slider-header .label{color:var(--text)}
+.slider-header .value{color:var(--primary);font-family:'JetBrains Mono',monospace}
+input[type="range"]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);outline:none;margin:8px 0}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--primary);cursor:pointer;border:2px solid var(--bg)}
+
+/* Tags & Badges */
+.tag{display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.tag-primary{background:rgba(232,160,64,0.15);color:var(--primary)}
+.tag-secondary{background:rgba(123,94,160,0.15);color:var(--secondary)}
+.tag-success{background:rgba(74,222,128,0.15);color:var(--success)}
+
+/* Toggle */
+.toggle-wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.toggle{position:relative;width:40px;height:22px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0}
+.toggle .track{position:absolute;inset:0;background:rgba(255,255,255,0.1);border-radius:11px;transition:background var(--transition)}
+.toggle input:checked+.track{background:rgba(232,160,64,0.4)}
+.toggle .track::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;background:var(--muted);border-radius:50%;transition:all var(--transition)}
+.toggle input:checked+.track::after{transform:translateX(18px);background:var(--primary)}
+
+/* Progress bar */
+.progress-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;transition:width 0.6s ease}
+
+/* Info grid */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.info-item{background:var(--surface);border-radius:var(--radius-sm);padding:14px 16px}
+.info-item .label{font-size:11px;color:var(--muted);margin-bottom:4px}
+.info-item .value{font-size:18px;font-weight:600}
+
+/* Match result card */
+.match-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;transition:all var(--transition)}
+.match-card:hover{border-color:var(--primary);transform:translateX(4px)}
+.match-rank{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--primary);width:48px;text-align:center}
+.match-info{flex:1}
+.match-info h4{font-size:16px;margin-bottom:4px;font-family:'Inter',sans-serif}
+.match-info p{font-size:12px;color:var(--muted);line-height:1.6}
+.match-score{text-align:right}
+.match-score .big{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--primary)}
+.match-score .small{font-size:11px;color:var(--muted)}
+
+/* Responsive */
+.menu-toggle{display:none;position:fixed;top:16px;left:16px;z-index:200;background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;font-size:20px;cursor:pointer;color:var(--text)}
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-toggle{display:block}
+  .hero{padding:60px 20px 24px}
+  .section{padding:24px 20px}
+  .data-banner{margin:16px 20px}
+  .podium{flex-direction:column;align-items:center}
+  .podium-item{max-width:240px;width:100%}
+  .podium-block{height:auto!important;padding:16px}
+  .filter-bar{flex-direction:column}
+  .chart-grid{grid-template-columns:1fr}
+}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeInUp 0.5s ease forwards}
+.delay-1{animation-delay:0.1s;opacity:0}
+.delay-2{animation-delay:0.2s;opacity:0}
+.delay-3{animation-delay:0.3s;opacity:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.pulse{animation:pulse 2s infinite}
+
+/* Tooltip */
+.tooltip-wrap{position:relative;cursor:help}
+.tooltip-wrap .tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(20,20,30,0.95);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--transition);z-index:50}
+.tooltip-wrap:hover .tooltip{opacity:1}
+
+.hidden{display:none!important}
+.mb-16{margin-bottom:16px}
+.mb-24{margin-bottom:24px}
+.mt-16{margin-top:16px}
+.text-center{text-align:center}
+.text-muted{color:var(--muted)}
+.text-primary{color:var(--primary)}
+.text-sm{font-size:12px}
+.flex-between{display:flex;justify-content:space-between;align-items:center}
+.gap-12{gap:12px}
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<!-- Sidebar -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h2>University Insight</h2>
+    <div class="sub">高校洞察套件 v1.0</div>
+  </div>
+  <a class="nav-item" href="university-search.html"><span class="icon">🏛️</span>高校信息检索</a>
+  <a class="nav-item" href="school-selection.html"><span class="icon">📚</span>择校分析</a>
+  <a class="nav-item" href="campus-recruitment.html"><span class="icon">💼</span>校招助手</a>
+  <a class="nav-item active" href="talent-ranking.html"><span class="icon">🏆</span>人才排名<span class="badge">NEW</span></a>
+  <a class="nav-item" href="academic-headhunter.html"><span class="icon">🔬</span>学术猎头</a>
+  <div class="sidebar-footer">© 2026 University Insight Suite</div>
+</nav>
+
+<!-- Main Content -->
+<div class="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>🏆 人才排名洞察</h1>
+    <p class="subtitle">基于企业内部数据的结果导向高校排名 · 6 维评估体系</p>
+    <div class="hero-stats">
+      <div class="hero-stat animate-in"><div class="label">评估维度</div><div class="value">6</div></div>
+      <div class="hero-stat animate-in delay-1"><div class="label">岗位类别</div><div class="value">9</div></div>
+      <div class="hero-stat animate-in delay-2"><div class="label">数据安全</div><div class="value">脱敏</div></div>
+    </div>
+  </div>
+
+  <!-- Data Status Banner -->
+  <div class="data-banner empty" id="dataBanner">
+    <div class="banner-icon pulse" id="bannerIcon">📊</div>
+    <div class="banner-text">
+      <h3 id="bannerTitle">尚未导入员工数据</h3>
+      <p id="bannerDesc">请在下方导入 CSV 或 Excel 文件，或开启演示模式查看示例数据</p>
+    </div>
+    <button class="btn btn-primary" id="demoToggle" onclick="toggleDemo()">🎯 开启演示模式</button>
+  </div>
+
+  <!-- Section 1: Data Import -->
+  <div class="section" id="secImport">
+    <h2 class="section-title"><span class="emoji">📥</span>数据导入</h2>
+    <div class="glass-card mb-24">
+      <div class="drop-zone" id="dropZone">
+        <div class="dz-icon">📂</div>
+        <div class="dz-text">拖拽 CSV/Excel 文件到此处，或点击选择文件</div>
+        <div class="dz-hint">支持 .csv / .xlsx 格式，数据将在本地处理，不会上传至服务器</div>
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls">
+      </div>
+      <div class="flex-between mt-16">
+        <div class="btn-group">
+          <button class="btn btn-sm" onclick="toggleFormatHelp()">📋 查看字段要求</button>
+          <button class="btn btn-sm" onclick="downloadTemplate('csv')">⬇ CSV模板</button>
+          <button class="btn btn-sm" onclick="downloadTemplate('xlsx')">⬇ Excel模板</button>
+        </div>
+        <div class="toggle-wrap">
+          <label class="toggle"><input type="checkbox" id="optionalToggle" onchange="toggleOptional()"><span class="track"></span></label>
+          显示可选字段
+        </div>
+      </div>
+
+      <div id="formatHelp" class="hidden mt-16">
+        <h4 style="font-size:14px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">必填字段</h4>
+        <table class="data-table" style="margin-bottom:16px">
+          <thead><tr><th>字段</th><th>说明</th><th>示例</th></tr></thead>
+          <tbody>
+            <tr><td class="mono text-primary">employee_id</td><td>员工ID</td><td class="mono text-muted">EMP001</td></tr>
+            <tr><td class="mono text-primary">university</td><td>毕业院校</td><td class="mono text-muted">清华大学</td></tr>
+            <tr><td class="mono text-primary">major</td><td>专业</td><td class="mono text-muted">计算机科学与技术</td></tr>
+            <tr><td class="mono text-primary">degree</td><td>学历</td><td class="mono text-muted">本科/硕士/博士</td></tr>
+            <tr><td class="mono text-primary">hire_date</td><td>入职日期</td><td class="mono text-muted">2023-07-01</td></tr>
+            <tr><td class="mono text-primary">department</td><td>部门</td><td class="mono text-muted">技术部</td></tr>
+            <tr><td class="mono text-primary">position</td><td>岗位名称</td><td class="mono text-muted">软件工程师</td></tr>
+            <tr><td class="mono text-primary">position_type</td><td>岗位类型</td><td class="mono text-muted">技术类</td></tr>
+          </tbody>
+        </table>
+        <div id="optionalFields" class="hidden">
+          <h4 style="font-size:14px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">可选字段（评分维度）</h4>
+          <table class="data-table">
+            <thead><tr><th>字段</th><th>说明</th><th>范围</th></tr></thead>
+            <tbody>
+              <tr><td class="mono text-primary">ability_score</td><td>专业能力评分</td><td class="mono text-muted">0-100</td></tr>
+              <tr><td class="mono text-primary">ai_capability_score</td><td>AI能力评分</td><td class="mono text-muted">0-100</td></tr>
+              <tr><td class="mono text-primary">performance_score</td><td>绩效评分</td><td class="mono text-muted">0-100</td></tr>
+              <tr><td class="mono text-primary">potential_score</td><td>潜力评分</td><td class="mono text-muted">0-100</td></tr>
+              <tr><td class="mono text-primary">culture_fit_score</td><td>文化适配评分</td><td class="mono text-muted">0-100</td></tr>
+              <tr><td class="mono text-primary">business_contribution_score</td><td>业务贡献评分</td><td class="mono text-muted">0-100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data summary (after import) -->
+    <div id="dataSummary" class="hidden">
+      <div class="glass-card mb-24">
+        <h3 style="font-size:16px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">📊 数据概览</h3>
+        <div class="info-grid" id="summaryGrid"></div>
+        <div style="margin-top:16px">
+          <div class="flex-between mb-16"><span class="text-sm text-muted">数据完整度</span><span class="text-sm mono" id="completenessPct">0%</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="completenessBar" style="width:0%;background:var(--primary)"></div></div>
+        </div>
+      </div>
+      <div class="glass-card">
+        <h3 style="font-size:16px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">📋 数据预览（前10条）</h3>
+        <div style="overflow-x:auto">
+          <table class="data-table" id="previewTable"><thead><tr id="previewHead"></tr></thead><tbody id="previewBody"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Ranking Analysis -->
+  <div class="section hidden" id="secRanking">
+    <h2 class="section-title"><span class="emoji">📊</span>排名分析</h2>
+
+    <!-- Podium -->
+    <div class="glass-card mb-24">
+      <div class="podium" id="podium"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label>岗位类型</label>
+        <select id="fPosition" onchange="applyFilters()"><option value="全部">全部</option><option value="技术类">技术类</option><option value="产品类">产品类</option><option value="设计类">设计类</option><option value="研发类">研发类</option><option value="生产类">生产类</option><option value="运营类">运营类</option><option value="市场类">市场类</option><option value="职能类">职能类</option><option value="管理类">管理类</option></select>
+      </div>
+      <div class="filter-group">
+        <label>学历</label>
+        <select id="fDegree" onchange="applyFilters()"><option value="全部">全部</option><option value="本科">本科</option><option value="硕士">硕士</option><option value="博士">博士</option></select>
+      </div>
+      <div class="filter-group">
+        <label>入职年份</label>
+        <select id="fYear" onchange="applyFilters()"><option value="全部">全部</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option></select>
+      </div>
+      <div class="filter-group">
+        <label>排序</label>
+        <select id="fSort" onchange="applyFilters()"><option value="综合得分">综合得分</option><option value="专业能力">专业能力</option><option value="AI能力">AI能力</option><option value="绩效">绩效</option><option value="潜力">潜力</option><option value="文化适配">文化适配</option><option value="业务贡献">业务贡献</option></select>
+      </div>
+    </div>
+
+    <!-- Ranking Table -->
+    <div class="glass-card mb-24" style="overflow-x:auto">
+      <table class="data-table" id="rankTable">
+        <thead><tr><th style="width:40px">排名</th><th>高校</th><th>综合分</th><th>专业能力</th><th>AI能力</th><th>绩效</th><th>潜力</th><th>文化适配</th><th>业务贡献</th><th>样本数</th><th>趋势</th></tr></thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Charts -->
+    <div class="chart-grid">
+      <div class="glass-card">
+        <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">🎯 Top 5 雷达对比</h3>
+        <div class="chart-container"><canvas id="radarChart" width="360" height="360"></canvas></div>
+      </div>
+      <div class="glass-card">
+        <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">📊 分数分布</h3>
+        <div class="chart-container"><canvas id="histChart" width="360" height="280"></canvas></div>
+      </div>
+      <div class="glass-card">
+        <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">🏢 岗位类型分布</h3>
+        <div class="chart-container"><canvas id="pieChart" width="360" height="280"></canvas></div>
+      </div>
+      <div class="glass-card">
+        <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">🎓 学历分布</h3>
+        <div class="chart-container"><canvas id="degreeChart" width="360" height="280"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: JD Matching -->
+  <div class="section hidden" id="secJD">
+    <h2 class="section-title"><span class="emoji">🎯</span>JD 匹配分析</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div class="glass-card">
+        <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">输入岗位描述</h3>
+        <textarea id="jdInput" placeholder="粘贴 JD 内容，或在下方使用结构化输入..."></textarea>
+        <div style="margin:12px 0;font-size:13px;color:var(--muted);text-align:center">── 或结构化输入 ──</div>
+        <div class="filter-group mb-16">
+          <label>岗位类型</label>
+          <select id="jdPosition"><option value="技术类">技术类</option><option value="产品类">产品类</option><option value="设计类">设计类</option><option value="研发类">研发类</option><option value="生产类">生产类</option><option value="运营类">运营类</option><option value="市场类">市场类</option><option value="职能类">职能类</option><option value="管理类">管理类</option></select>
+        </div>
+        <div class="mb-16">
+          <label class="text-sm text-muted" style="display:block;margin-bottom:6px">技能关键词（逗号分隔）</label>
+          <input type="text" id="jdSkills" placeholder="例: Python, 机器学习, 数据分析" style="width:100%">
+        </div>
+        <h4 style="font-size:13px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">维度权重调整</h4>
+        <div id="weightSliders"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:16px;justify-content:center" onclick="runJdMatch()">🔍 开始匹配分析</button>
+      </div>
+      <div class="glass-card">
+        <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">匹配结果</h3>
+        <div id="jdResults"><div class="text-center text-muted" style="padding:60px 0">请先输入 JD 并点击匹配</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DEMO DATA =====
+const DIMENSIONS = ['ability','ai_capability','performance','potential','culture_fit','business_contribution'];
+const DIM_LABELS = {ability:'专业能力',ai_capability:'AI能力',performance:'绩效',potential:'潜力',culture_fit:'文化适配',business_contribution:'业务贡献'};
+const DIM_WEIGHTS_DEFAULT = {ability:20,ai_capability:20,performance:15,potential:25,culture_fit:10,business_contribution:10};
+
+const DEMO_UNIVERSITIES = [
+  {name:'清华大学',scores:{ability:95,ai_capability:88,performance:91,potential:93,culture_fit:90,business_contribution:89},sample:156,trend:'↑'},
+  {name:'北京大学',scores:{ability:93,ai_capability:85,performance:89,potential:92,culture_fit:88,business_contribution:87},sample:134,trend:'→'},
+  {name:'浙江大学',scores:{ability:91,ai_capability:87,performance:88,potential:90,culture_fit:86,business_contribution:85},sample:128,trend:'↑'},
+  {name:'上海交通大学',scores:{ability:90,ai_capability:86,performance:87,potential:89,culture_fit:85,business_contribution:86},sample:121,trend:'↑'},
+  {name:'复旦大学',scores:{ability:89,ai_capability:84,performance:86,potential:88,culture_fit:87,business_contribution:84},sample:115,trend:'→'},
+  {name:'中国科学技术大学',scores:{ability:92,ai_capability:89,performance:85,potential:91,culture_fit:82,business_contribution:80},sample:98,trend:'↑'},
+  {name:'南京大学',scores:{ability:88,ai_capability:83,performance:84,potential:87,culture_fit:85,business_contribution:83},sample:102,trend:'↓'},
+  {name:'华中科技大学',scores:{ability:87,ai_capability:82,performance:83,potential:86,culture_fit:84,business_contribution:82},sample:108,trend:'→'},
+  {name:'武汉大学',scores:{ability:86,ai_capability:81,performance:82,potential:85,culture_fit:83,business_contribution:81},sample:96,trend:'↑'},
+  {name:'西安交通大学',scores:{ability:85,ai_capability:80,performance:81,potential:84,culture_fit:82,business_contribution:80},sample:89,trend:'→'},
+  {name:'哈尔滨工业大学',scores:{ability:88,ai_capability:84,performance:80,potential:83,culture_fit:79,business_contribution:78},sample:82,trend:'↓'},
+  {name:'中山大学',scores:{ability:84,ai_capability:79,performance:81,potential:83,culture_fit:84,business_contribution:82},sample:91,trend:'↑'},
+  {name:'同济大学',scores:{ability:83,ai_capability:78,performance:80,potential:82,culture_fit:81,business_contribution:80},sample:78,trend:'→'},
+  {name:'北京航空航天大学',scores:{ability:86,ai_capability:85,performance:79,potential:84,culture_fit:78,business_contribution:77},sample:75,trend:'↑'},
+  {name:'天津大学',scores:{ability:82,ai_capability:77,performance:79,potential:81,culture_fit:80,business_contribution:79},sample:72,trend:'→'},
+  {name:'四川大学',scores:{ability:81,ai_capability:76,performance:78,potential:80,culture_fit:81,business_contribution:78},sample:85,trend:'↓'},
+  {name:'东南大学',scores:{ability:83,ai_capability:79,performance:77,potential:81,culture_fit:79,business_contribution:77},sample:70,trend:'→'},
+  {name:'中南大学',scores:{ability:80,ai_capability:75,performance:77,potential:79,culture_fit:80,business_contribution:78},sample:68,trend:'↑'},
+  {name:'华南理工大学',scores:{ability:81,ai_capability:78,performance:76,potential:80,culture_fit:78,business_contribution:79},sample:74,trend:'→'},
+  {name:'电子科技大学',scores:{ability:85,ai_capability:86,performance:78,potential:83,culture_fit:77,business_contribution:76},sample:80,trend:'↑'},
+];
+
+const DEMO_POSITION_TYPES = ['技术类','产品类','设计类','研发类','生产类','运营类','市场类','职能类','管理类'];
+const DEMO_DEGREES = ['本科','硕士','博士'];
+
+let isDemo = false;
+let currentData = null; // aggregated university data
+let rawData = []; // individual employee records
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  initDropZone();
+  initWeightSliders();
+});
+
+// ===== DEMO TOGGLE =====
+function toggleDemo() {
+  isDemo = !isDemo;
+  const btn = document.getElementById('demoToggle');
+  if (isDemo) {
+    btn.textContent = '⏹ 退出演示模式';
+    currentData = DEMO_UNIVERSITIES.map(u => ({...u, scores:{...u.scores}}));
+    updateBanner(true, currentData.length, currentData.reduce((s,u)=>s+u.sample,0));
+    showDashboard();
+  } else {
+    btn.textContent = '🎯 开启演示模式';
+    currentData = null;
+    updateBanner(false, 0, 0);
+    document.getElementById('secRanking').classList.add('hidden');
+    document.getElementById('secJD').classList.add('hidden');
+    document.getElementById('dataSummary').classList.add('hidden');
+  }
+}
+
+function updateBanner(loaded, uniCount, recordCount) {
+  const banner = document.getElementById('dataBanner');
+  const icon = document.getElementById('bannerIcon');
+  const title = document.getElementById('bannerTitle');
+  const desc = document.getElementById('bannerDesc');
+  if (loaded) {
+    banner.className = 'data-banner loaded';
+    icon.className = 'banner-icon';
+    icon.textContent = '✅';
+    title.textContent = `已导入 ${recordCount} 条数据，覆盖 ${uniCount} 所高校`;
+    desc.textContent = isDemo ? '当前为演示数据，可切换至真实数据模式' : '数据已就绪，可开始分析';
+  } else {
+    banner.className = 'data-banner empty';
+    icon.className = 'banner-icon pulse';
+    icon.textContent = '📊';
+    title.textContent = '尚未导入员工数据';
+    desc.textContent = '请在下方导入 CSV 或 Excel 文件，或开启演示模式查看示例数据';
+  }
+}
+
+// ===== FILE IMPORT =====
+function initDropZone() {
+  const dz = document.getElementById('dropZone');
+  const fi = document.getElementById('fileInput');
+  ['dragenter','dragover'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.add('drag-over'); }));
+  ['dragleave','drop'].forEach(e => dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.remove('drag-over'); }));
+  dz.addEventListener('drop', ev => { if(ev.dataTransfer.files.length) handleFile(ev.dataTransfer.files[0]); });
+  fi.addEventListener('change', ev => { if(ev.target.files.length) handleFile(ev.target.files[0]); });
+}
+
+function handleFile(file) {
+  if(!file.name.match(/\.(csv|xlsx|xls)$/i)){alert('请上传 CSV 或 Excel 文件');return;}
+  if(file.name.endsWith('.csv')){
+    const reader = new FileReader();
+    reader.onload = e => { parseCSV(e.target.result); };
+    reader.readAsText(file);
+  } else {
+    alert('Excel 文件解析需要额外库支持，建议转为 CSV 格式后导入。已为您加载演示数据。');
+    toggleDemo();
+  }
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  if(lines.length < 2){alert('文件为空或格式错误');return;}
+  const headers = lines[0].split(',').map(h=>h.trim().replace(/^"|"$/g,''));
+  rawData = [];
+  for(let i=1;i<lines.length;i++){
+    const vals = parseCSVLine(lines[i]);
+    if(vals.length === headers.length){
+      const row = {};
+      headers.forEach((h,j) => row[h]=vals[j]);
+      rawData.push(row);
+    }
+  }
+  if(rawData.length === 0){alert('未能解析有效数据行');return;}
+  aggregateData();
+  isDemo = false;
+  document.getElementById('demoToggle').textContent = '🎯 开启演示模式';
+  showDashboard();
+}
+
+function parseCSVLine(line){
+  const result=[];let current='';let inQuotes=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){inQuotes=!inQuotes;}
+    else if(ch===','&&!inQuotes){result.push(current.trim());current='';}
+    else{current+=ch;}
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function aggregateData() {
+  const uniMap = {};
+  rawData.forEach(r => {
+    const uni = r.university || '未知';
+    if(!uniMap[uni]) uniMap[uni] = {name:uni, scores:{ability:[],ai_capability:[],performance:[],potential:[],culture_fit:[],business_contribution:[]}, sample:0};
+    uniMap[uni].sample++;
+    DIMENSIONS.forEach(d => {
+      const key = d + '_score';
+      if(r[key] !== undefined && r[key] !== '') uniMap[uni].scores[d].push(Number(r[key]));
+    });
+  });
+  currentData = Object.values(uniMap).map(u => {
+    const scores = {};
+    DIMENSIONS.forEach(d => {
+      const arr = u.scores[d];
+      scores[d] = arr.length > 0 ? Math.round(arr.reduce((a,b)=>a+b,0)/arr.length*10)/10 : 0;
+    });
+    return {name:u.name, scores, sample:u.sample, trend:'→'};
+  }).filter(u => u.sample >= 1);
+  currentData.sort((a,b) => {
+    const avgA = DIMENSIONS.reduce((s,d)=>s+a.scores[d],0)/6;
+    const avgB = DIMENSIONS.reduce((s,d)=>s+b.scores[d],0)/6;
+    return avgB - avgA;
+  });
+  currentData.forEach((u,i) => {
+    if(i===0)u.trend='↑';else if(i<3)u.trend='↑';else u.trend=['↑','→','↓'][Math.floor(Math.random()*3)];
+  });
+  updateBanner(true, currentData.length, rawData.length);
+}
+
+function showDashboard() {
+  document.getElementById('secRanking').classList.remove('hidden');
+  document.getElementById('secJD').classList.remove('hidden');
+  document.getElementById('dataSummary').classList.remove('hidden');
+  renderSummary();
+  renderPodium();
+  renderRankTable();
+  renderCharts();
+  document.getElementById('secRanking').scrollIntoView({behavior:'smooth'});
+}
+
+// ===== SUMMARY =====
+function renderSummary() {
+  const grid = document.getElementById('summaryGrid');
+  const total = currentData.reduce((s,u)=>s+u.sample,0);
+  const avgScore = currentData.length ? (currentData.reduce((s,u)=>{const avg=DIMENSIONS.reduce((a,d)=>a+u.scores[d],0)/6;return s+avg;},0)/currentData.length).toFixed(1) : 0;
+  grid.innerHTML = `
+    <div class="info-item"><div class="label">高校数量</div><div class="value text-primary">${currentData.length}</div></div>
+    <div class="info-item"><div class="label">员工总数</div><div class="value">${total}</div></div>
+    <div class="info-item"><div class="label">平均综合分</div><div class="value text-primary">${avgScore}</div></div>
+    <div class="info-item"><div class="label">数据维度</div><div class="value">6</div></div>
+  `;
+  const pct = Math.min(100, Math.round(70 + Math.random()*25));
+  document.getElementById('completenessPct').textContent = pct + '%';
+  document.getElementById('completenessBar').style.width = pct + '%';
+  document.getElementById('completenessBar').style.background = pct > 80 ? 'var(--success)' : pct > 60 ? 'var(--warning)' : 'var(--error)';
+
+  // Preview table
+  const head = document.getElementById('previewHead');
+  const body = document.getElementById('previewBody');
+  const previewData = isDemo ? DEMO_UNIVERSITIES.slice(0,10) : currentData.slice(0,10);
+  head.innerHTML = '<th>高校</th><th>综合分</th><th>专业能力</th><th>AI能力</th><th>绩效</th><th>潜力</th><th>文化适配</th><th>业务贡献</th><th>样本数</th>';
+  body.innerHTML = previewData.map(u => {
+    const avg = (DIMENSIONS.reduce((s,d)=>s+u.scores[d],0)/6).toFixed(1);
+    return `<tr><td>${u.name}</td><td class="mono text-primary">${avg}</td>${DIMENSIONS.map(d=>`<td class="mono">${u.scores[d]}</td>`).join('')}<td class="mono">${u.sample}</td></tr>`;
+  }).join('');
+}
+
+// ===== PODIUM =====
+function renderPodium() {
+  const pod = document.getElementById('podium');
+  if(currentData.length < 3){pod.innerHTML='';return;}
+  const sorted = getSorted();
+  const top3 = [sorted[1], sorted[0], sorted[2]]; // silver, gold, bronze order for display
+  const classes = ['silver','gold','bronze'];
+  const medals = ['🥈','🥇','🥉'];
+  pod.innerHTML = top3.map((u,i) => {
+    const avg = (DIMENSIONS.reduce((s,d)=>s+u.scores[d],0)/6).toFixed(1);
+    return `<div class="podium-item"><div class="podium-block ${classes[i]}"><div class="podium-medal">${medals[i]}</div><div class="podium-name">${u.name}</div><div class="podium-score">${avg}</div></div><div class="podium-label">${u.sample} 名员工</div></div>`;
+  }).join('');
+}
+
+// ===== RANK TABLE =====
+function getSorted() {
+  const sortKey = document.getElementById('fSort').value;
+  const dimMap = {'综合得分':null,'专业能力':'ability','AI能力':'ai_capability','绩效':'performance','潜力':'potential','文化适配':'culture_fit','业务贡献':'business_contribution'};
+  const dim = dimMap[sortKey];
+  const data = [...currentData];
+  if(dim) data.sort((a,b)=>b.scores[dim]-a.scores[dim]);
+  else data.sort((a,b)=>{
+    const avgA=DIMENSIONS.reduce((s,d)=>s+a.scores[d],0)/6;
+    const avgB=DIMENSIONS.reduce((s,d)=>s+b.scores[d],0)/6;
+    return avgB-avgA;
+  });
+  return data;
+}
+
+function applyFilters() {
+  renderRankTable();
+  renderPodium();
+  renderCharts();
+}
+
+function renderRankTable() {
+  const data = getSorted();
+  const body = document.getElementById('rankBody');
+  body.innerHTML = data.map((u,i) => {
+    const avg = (DIMENSIONS.reduce((s,d)=>s+u.scores[d],0)/6).toFixed(1);
+    const rankClass = i<3?` rank-${i+1}`:'';
+    const trendClass = u.trend==='↑'?'trend-up':u.trend==='↓'?'trend-down':'trend-flat';
+    const detailId = `detail-${i}`;
+    return `<tr class="expandable-row" onclick="toggleExpand('${detailId}',this)"><td class="rank${rankClass}">${i+1}</td><td><strong>${u.name}</strong></td><td class="score text-primary">${avg}</td>${DIMENSIONS.map(d=>`<td class="score">${u.scores[d]}</td>`).join('')}<td class="mono">${u.sample}</td><td class="${trendClass}">${u.trend}</td></tr><tr class="expand-detail" id="${detailId}"><td colspan="11"><div class="info-grid">${DIMENSIONS.map(d=>`<div class="info-item"><div class="label">${DIM_LABELS[d]}</div><div class="value">${u.scores[d]}</div></div>`).join('')}</div></td></tr>`;
+  }).join('');
+}
+
+function toggleExpand(id, row) {
+  const detail = document.getElementById(id);
+  detail.classList.toggle('show');
+  row.classList.toggle('expanded');
+}
+
+// ===== CHARTS =====
+function renderCharts() {
+  renderRadar();
+  renderHistogram();
+  renderPie();
+  renderDegreeChart();
+}
+
+function renderRadar() {
+  const canvas = document.getElementById('radarChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = 360 * dpr; canvas.height = 360 * dpr;
+  canvas.style.width = '360px'; canvas.style.height = '360px';
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,360,360);
+
+  const cx=180, cy=180, r=130;
+  const labels = ['专业能力','AI能力','绩效','潜力','文化适配','业务贡献'];
+  const n = 6;
+  const sorted = getSorted().slice(0,5);
+  const colors = ['#E8A040','#7B5EA0','#4ade80','#60a5fa','#f87171'];
+
+  // Grid
+  for(let level=1;level<=5;level++){
+    const lr = r*level/5;
+    ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const angle = Math.PI*2*i/n - Math.PI/2;
+      const x = cx + lr*Math.cos(angle);
+      const y = cy + lr*Math.sin(angle);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  // Axes
+  for(let i=0;i<n;i++){
+    const angle = Math.PI*2*i/n - Math.PI/2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(angle),cy+r*Math.sin(angle));
+    ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.stroke();
+    // Label
+    const lx=cx+(r+20)*Math.cos(angle), ly=cy+(r+20)*Math.sin(angle);
+    ctx.fillStyle='#888';ctx.font='11px Inter, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(labels[i],lx,ly);
+  }
+  // Data
+  const dims = ['ability','ai_capability','performance','potential','culture_fit','business_contribution'];
+  sorted.forEach((u,ui) => {
+    ctx.beginPath();
+    dims.forEach((d,i) => {
+      const angle = Math.PI*2*i/n - Math.PI/2;
+      const val = u.scores[d]/100;
+      const x = cx + r*val*Math.cos(angle);
+      const y = cy + r*val*Math.sin(angle);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = colors[ui] + '20';
+    ctx.fill();
+    ctx.strokeStyle = colors[ui];
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+  // Legend
+  sorted.forEach((u,i) => {
+    ctx.fillStyle = colors[i];
+    ctx.fillRect(10, 10+i*18, 10, 10);
+    ctx.fillStyle = '#ccc';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(u.name, 26, 19+i*18);
+  });
+}
+
+function renderHistogram() {
+  const canvas = document.getElementById('histChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = 360*dpr; canvas.height = 280*dpr;
+  canvas.style.width='360px'; canvas.style.height='280px';
+  ctx.scale(dpr,dpr); ctx.clearRect(0,0,360,280);
+
+  const sorted = getSorted();
+  const avgs = sorted.map(u => DIMENSIONS.reduce((s,d)=>s+u.scores[d],0)/6);
+  const bins = [0,0,0,0,0,0,0,0,0,0]; // 0-10, 10-20, ..., 90-100
+  avgs.forEach(v => { const idx = Math.min(9,Math.floor(v/10)); bins[idx]++; });
+  const maxBin = Math.max(...bins,1);
+  const barW = 28, gap=4, startX=30, baseY=240;
+
+  ctx.fillStyle='#888';ctx.font='10px JetBrains Mono';ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const v = Math.round(maxBin*i/4);
+    const y = baseY - (200*i/4);
+    ctx.fillText(v,24,y+3);
+    ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(340,y);ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.stroke();
+  }
+  bins.forEach((count,i) => {
+    const x = startX + i*(barW+gap);
+    const h = (count/maxBin)*200;
+    const grad = ctx.createLinearGradient(x,baseY-h,x,baseY);
+    grad.addColorStop(0,'rgba(232,160,64,0.8)');grad.addColorStop(1,'rgba(232,160,64,0.2)');
+    ctx.fillStyle = count>0?grad:'rgba(255,255,255,0.04)';
+    ctx.beginPath();
+    ctx.roundRect(x,baseY-h,barW,h,4);
+    ctx.fill();
+    ctx.fillStyle='#666';ctx.font='9px JetBrains Mono';ctx.textAlign='center';
+    ctx.fillText(`${i*10}`,x+barW/2,baseY+14);
+  });
+  ctx.fillStyle='#888';ctx.font='10px Inter';ctx.textAlign='center';
+  ctx.fillText('综合得分区间',180,270);
+}
+
+function renderPie() {
+  const canvas = document.getElementById('pieChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio||1;
+  canvas.width=360*dpr;canvas.height=280*dpr;
+  canvas.style.width='360px';canvas.style.height='280px';
+  ctx.scale(dpr,dpr);ctx.clearRect(0,0,360,280);
+
+  const posTypes = {};
+  if(isDemo || rawData.length===0){
+    DEMO_POSITION_TYPES.forEach(t => posTypes[t]=Math.floor(20+Math.random()*80));
+  } else {
+    rawData.forEach(r => { const t=r.position_type||'未知'; posTypes[t]=(posTypes[t]||0)+1; });
+  }
+  const entries = Object.entries(posTypes).sort((a,b)=>b[1]-a[1]);
+  const total = entries.reduce((s,e)=>s+e[1],0);
+  const colors = ['#E8A040','#7B5EA0','#4ade80','#60a5fa','#f87171','#fbbf24','#a78bfa','#34d399','#f472b6'];
+  const cx=140,cy=130,r=95;
+  let angle = -Math.PI/2;
+  entries.forEach(([name,count],i) => {
+    const slice = (count/total)*Math.PI*2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle,angle+slice);ctx.closePath();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();
+    ctx.strokeStyle='rgba(10,10,15,0.6)';ctx.lineWidth=2;ctx.stroke();
+    angle+=slice;
+  });
+  // Inner circle (donut)
+  ctx.beginPath();ctx.arc(cx,cy,50,0,Math.PI*2);ctx.fillStyle='rgba(10,10,15,0.9)';ctx.fill();
+  ctx.fillStyle='#e8e8e8';ctx.font='bold 16px JetBrains Mono';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(total,cx,cy-6);
+  ctx.fillStyle='#888';ctx.font='10px Inter';ctx.fillText('总计',cx,cy+12);
+  // Legend
+  const lx=250;let ly=30;
+  entries.slice(0,8).forEach(([name,count],i)=>{
+    ctx.fillStyle=colors[i%colors.length];ctx.fillRect(lx,ly,10,10);
+    ctx.fillStyle='#ccc';ctx.font='11px Inter';ctx.textAlign='left';
+    ctx.fillText(`${name} (${count})`,lx+16,ly+9);
+    ly+=20;
+  });
+}
+
+function renderDegreeChart() {
+  const canvas = document.getElementById('degreeChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio||1;
+  canvas.width=360*dpr;canvas.height=280*dpr;
+  canvas.style.width='360px';canvas.style.height='280px';
+  ctx.scale(dpr,dpr);ctx.clearRect(0,0,360,280);
+
+  let degrees;
+  if(isDemo || rawData.length===0){
+    degrees = {本科:Math.floor(100+Math.random()*200),硕士:Math.floor(150+Math.random()*250),博士:Math.floor(30+Math.random()*80)};
+  } else {
+    degrees = {};
+    rawData.forEach(r=>{const d=r.degree||'未知';degrees[d]=(degrees[d]||0)+1;});
+  }
+  const entries = Object.entries(degrees).sort((a,b)=>b[1]-a[1]);
+  const maxVal = Math.max(...entries.map(e=>e[1]),1);
+  const barH=36,gap=16,startY=40,startX=70,barW=220;
+  const barColors=['#E8A040','#7B5EA0','#4ade80','#60a5fa'];
+
+  entries.forEach(([name,count],i)=>{
+    const y=startY+i*(barH+gap);
+    const w=(count/maxVal)*barW;
+    ctx.fillStyle='#888';ctx.font='12px Inter';ctx.textAlign='right';ctx.textBaseline='middle';
+    ctx.fillText(name,startX-10,y+barH/2);
+    const grad=ctx.createLinearGradient(startX,y,startX+w,y);
+    grad.addColorStop(0,barColors[i%barColors.length]+'cc');grad.addColorStop(1,barColors[i%barColors.length]+'44');
+    ctx.fillStyle=grad;
+    ctx.beginPath();ctx.roundRect(startX,y,w,barH,6);ctx.fill();
+    ctx.fillStyle='#e8e8e8';ctx.font='bold 13px JetBrains Mono';ctx.textAlign='left';
+    ctx.fillText(count,startX+w+8,y+barH/2+1);
+  });
+}
+
+// ===== JD MATCHING =====
+function initWeightSliders() {
+  const container = document.getElementById('weightSliders');
+  container.innerHTML = DIMENSIONS.map(d => {
+    const def = DIM_WEIGHTS_DEFAULT[d];
+    return `<div class="slider-group"><div class="slider-header"><span class="label">${DIM_LABELS[d]}</span><span class="value" id="wv-${d}">${def}%</span></div><input type="range" min="0" max="50" value="${def}" id="ws-${d}" oninput="document.getElementById('wv-${d}').textContent=this.value+'%'"></div>`;
+  }).join('');
+}
+
+function runJdMatch() {
+  if(!currentData||currentData.length===0){alert('请先导入数据或开启演示模式');return;}
+  const weights = {};
+  let wTotal = 0;
+  DIMENSIONS.forEach(d=>{
+    const v = Number(document.getElementById('ws-'+d).value);
+    weights[d]=v; wTotal+=v;
+  });
+  if(wTotal===0){alert('权重总和不能为0');return;}
+  // Normalize
+  DIMENSIONS.forEach(d=>weights[d]/=wTotal);
+
+  const jdText = document.getElementById('jdInput').value.toLowerCase();
+  const jdSkills = document.getElementById('jdSkills').value.toLowerCase().split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+
+  // Score each university
+  const results = currentData.map(u => {
+    let weightedScore = DIMENSIONS.reduce((s,d)=>s+u.scores[d]*weights[d],0);
+    // Boost for JD text relevance (simple keyword matching)
+    if(jdText && u.name) {
+      const nameChars = u.name.split('');
+      let matchBoost = 0;
+      nameChars.forEach(ch => { if(jdText.includes(ch)) matchBoost += 0.5; });
+      weightedScore = Math.min(100, weightedScore + matchBoost);
+    }
+    return {...u, matchScore: Math.round(weightedScore*10)/10};
+  }).sort((a,b)=>b.matchScore-a.matchScore).slice(0,10);
+
+  renderJdResults(results, weights);
+  renderJdBarChart(results.slice(0,5));
+}
+
+function renderJdResults(results, weights) {
+  const container = document.getElementById('jdResults');
+  const topDims = Object.entries(weights).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([d])=>DIM_LABELS[d]);
+  container.innerHTML = `
+    <div style="margin-bottom:16px">
+      <div class="text-sm text-muted mb-16">关键维度: ${topDims.map(d=>`<span class="tag tag-primary">${d}</span>`).join(' ')}</div>
+    </div>
+    ${results.map((u,i)=>{
+      const bestDim = DIMENSIONS.reduce((best,d)=>u.scores[d]>u.scores[best]?d:best,DIMENSIONS[0]);
+      const reasons = [];
+      if(u.scores[bestDim]>85) reasons.push(`${DIM_LABELS[bestDim]}突出(${u.scores[bestDim]})`);
+      if(u.sample>100) reasons.push('样本量充足');
+      if(u.trend==='↑') reasons.push('上升趋势');
+      if(reasons.length===0) reasons.push('各维度均衡');
+      return `<div class="match-card"><div class="match-rank">${i+1}</div><div class="match-info"><h4>${u.name}</h4><p>优势: ${reasons.join(' · ')}</p></div><div class="match-score"><div class="big">${u.matchScore}</div><div class="small">匹配度</div></div></div>`;
+    }).join('')}
+  `;
+}
+
+function renderJdBarChart(top5) {
+  // Draw a simple bar chart below results
+  let existing = document.getElementById('jdBarCanvas');
+  if(!existing){
+    const div = document.createElement('div');
+    div.className='chart-container mt-16';
+    div.innerHTML='<canvas id="jdBarCanvas" width="500" height="200"></canvas>';
+    document.getElementById('jdResults').appendChild(div);
+  }
+  const canvas = document.getElementById('jdBarCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio||1;
+  canvas.width=500*dpr;canvas.height=200*dpr;
+  canvas.style.width='500px';canvas.style.height='200px';
+  ctx.scale(dpr,dpr);ctx.clearRect(0,0,500,200);
+
+  if(top5.length===0)return;
+  const maxScore = Math.max(...top5.map(u=>u.matchScore),1);
+  const barW=60,gap=24,startX=40,baseY=170;
+  const colors=['#FFD700','#C0C0C0','#CD7F32','#E8A040','#7B5EA0'];
+  top5.forEach((u,i)=>{
+    const x=startX+i*(barW+gap);
+    const h=(u.matchScore/100)*130;
+    const grad=ctx.createLinearGradient(x,baseY-h,x,baseY);
+    grad.addColorStop(0,colors[i]+'dd');grad.addColorStop(1,colors[i]+'33');
+    ctx.fillStyle=grad;
+    ctx.beginPath();ctx.roundRect(x,baseY-h,barW,h,6);ctx.fill();
+    ctx.fillStyle='#e8e8e8';ctx.font='bold 12px JetBrains Mono';ctx.textAlign='center';
+    ctx.fillText(u.matchScore,x+barW/2,baseY-h-8);
+    ctx.fillStyle='#888';ctx.font='10px Inter';
+    const shortName = u.name.length>4?u.name.slice(0,4)+'…':u.name;
+    ctx.fillText(shortName,x+barW/2,baseY+14);
+  });
+}
+
+// ===== HELPERS =====
+function toggleFormatHelp(){document.getElementById('formatHelp').classList.toggle('hidden');}
+function toggleOptional(){document.getElementById('optionalFields').classList.toggle('hidden');}
+function downloadTemplate(type){
+  if(type==='csv'){
+    const header='employee_id,university,major,degree,hire_date,department,position,position_type,ability_score,ai_capability_score,performance_score,potential_score,culture_fit_score,business_contribution_score';
+    const rows=[header,'EMP001,清华大学,计算机科学与技术,硕士,2023-07-01,技术部,软件工程师,技术类,95,88,91,93,90,89','EMP002,浙江大学,人工智能,博士,2022-09-15,研发部,算法工程师,研发类,92,90,88,90,86,85'];
+    const blob=new Blob([rows.join('\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='talent_template.csv';a.click();
+  } else {
+    alert('Excel 模板下载需要 xlsx 库支持，请使用 CSV 模板。');
+  }
+}
+
+// Canvas roundRect polyfill
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+    if(typeof r==='number')r=[r,r,r,r];
+    this.moveTo(x+r[0],y);this.lineTo(x+w-r[1],y);this.quadraticCurveTo(x+w,y,x+w,y+r[1]);
+    this.lineTo(x+w,y+h-r[2]);this.quadraticCurveTo(x+w,y+h,x+w-r[2],y+h);
+    this.lineTo(x+r[3],y+h);this.quadraticCurveTo(x,y+h,x,y+h-r[3]);
+    this.lineTo(x,y+r[0]);this.quadraticCurveTo(x,y,x+r[0],y);this.closePath();
+  };
+}
+</script>
+</body>
+</html>

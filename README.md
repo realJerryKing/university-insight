@@ -2,7 +2,7 @@
 
 # 🎓 全球高校洞察系统
 
-**覆盖 323+ 高校 · 4 大功能模块 · 结果导向排名的 AI Agent 高校情报 + 人才分析系统**
+**覆盖 323+ 高校 · 5 大功能模块 · 结果导向排名 + 学术猎头的 AI Agent 高校情报 + 人才分析系统**
 
 [![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/MRLMRML/JerryKing-s-Trove)
 
@@ -22,19 +22,34 @@
 
 ## 📢 关联项目
 
-> 💡 本项目是 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的**升级版**，在原有 3 个 Skill 的基础上新增了**人才排名**功能，支持基于企业内部数据的结果导向高校排名。
+> 💡 本项目是 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的**升级版**，在原有 3 个 Skill 的基础上新增了**人才排名**和**学术猎头**功能，并为全部 5 个 Skill 配套了统一风格的 HTML 数据看板。
 
 ---
 
 ## ✨ 特性
 
 - **100% 兼容** — 完整包含 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的所有数据和能力
+- **🔬 学术猎头（NEW）** — 13 个 AI/CS 顶会论文扫描 + 作者学术画像 + 15 渠道一键找人 + 候选人跟进管理
+- **🖥️ HTML 数据看板（NEW）** — 5 个独立 HTML 页面，深色主题 + 毛玻璃卡片 + 金色主色调，双击即用
 - **人才排名** — 基于企业内部数据的结果导向高校排名
 - **JD 解析** — 自然语言输入，自动解析岗位需求
 - **多维指标** — 6 个一级指标，覆盖专业能力、AI 能力、潜力等
 - **数据安全** — 原始数据不存储，只保留脱敏指标
 - **全球覆盖** — 323+ 高校，27 个国家/地区
 - **智能补充** — 本地数据不足时自动通过 Web Search 获取最新信息
+
+---
+
+## 🆕 What's New
+
+### v2.0 — 学术猎头 + HTML 数据看板
+
+| 新增 | 说明 |
+|------|------|
+| 🔬 **学术猎头 Skill** | 全新第 5 个 Skill，从飞书工作台工具转化而来。覆盖 13 个 AI/CS 顶会（ICLR/ICML/NeurIPS/CVPR/ICCV/ECCV/AAAI/ACL/EMNLP/CoRL/ICRA/IROS/RSS）2022-2026 年论文数据。支持顶会论文扫描、作者学术画像（DBLP + Semantic Scholar 并行查询）、标题反查作者、15 渠道一键广播找人、候选人跟进管理（CSV 导出） |
+| 🖥️ **5 个 HTML 数据看板** | 每个 Skill 配套独立 HTML 页面，统一设计语言：深色主题 `#0a0a0f` + 毛玻璃卡片 + 金色主色调 `#E8A040` + 响应式布局。含 31 所高校数据、45 所择校数据、Canvas 雷达图/漏斗图/柱状图、拖拽导入 CSV、可排序筛选表格 |
+| 📊 **学术猎头详情** | 5 大能力：顶会扫描（13 会议 × 40+ 学校 × 12 方向）、作者找人（姓名变体生成 + 学术质量信号卡 6 维评估）、标题找人、广播找人（15 渠道 + 25 机构邮箱推断）、候选人管理（状态追踪 + CSV 导出） |
+| 🎨 **统一体现** | 五页共享侧边栏导航、统一字体（Inter + Noto Serif SC）、一致的筛选组件和卡片样式 |
 
 ---
 
@@ -51,7 +66,7 @@ bash ~/.opencode/skills/university-insight/install.sh
 cd ~/.opencode/skills/university-insight && git pull
 ```
 
-**安装后会自动注册四个 Skill：**
+**安装后会自动注册五个 Skill + HTML 数据看板：**
 
 | Skill | 用途 | 数据要求 |
 |-------|------|----------|
@@ -59,6 +74,7 @@ cd ~/.opencode/skills/university-insight && git pull
 | 📚 **择校分析** | 学生场景（考研难度/性价比择校/调剂建议） | 开箱即用 |
 | 💼 **校招助手** | HR 专用（目标校筛选/校招策略/ROI估算） | 开箱即用 |
 | 🏆 **人才排名** | 人才分析（人才画像/匹配度/结果导向排名） | 需导入数据 |
+| 🔬 **学术猎头** | 学术人才（顶会扫描/作者画像/15渠道找人/候选人管理） | API 驱动 |
 
 ---
 
@@ -94,6 +110,12 @@ cd ~/.opencode/skills/university-insight && git pull
 # 校招助手
 > 我们公司做芯片的，应该去哪些学校招人？
 > 帮我生成校招策略报告
+
+# 学术猎头
+> ICLR 2025 港校发了哪些论文？
+> 查一下某导师的学术背景
+> VLA 方向有哪些活跃研究者？
+> 怎么联系某位学者？
 ```
 
 ### 人才排名（需要导入数据）
@@ -122,6 +144,30 @@ cd ~/.opencode/skills/university-insight && git pull
 | 竞赛赛事 | 48 个（28 国际 + 20 国内） |
 | 实验室 | 56 个（36 国内 + 20 国际） |
 | 学科排名 | 10 学科 QS 2026 TOP20 |
+
+---
+
+## 🖥️ HTML 数据看板
+
+每个 Skill 都配有独立的 HTML 数据看板，下载后双击即可在浏览器中打开：
+
+| 看板 | 文件 | 功能亮点 |
+|------|------|----------|
+| 🏛️ 高校信息检索 | `docs/pages/university-search.html` | 高校搜索/多维筛选/卡片表格对比三视图/详情模态框 |
+| 📚 择校分析 | `docs/pages/school-selection.html` | 考研择校向导/院校对比雷达图/性价比推荐 |
+| 💼 校招助手 | `docs/pages/campus-recruitment.html` | 三梯队目标校/6章策略报告/招聘漏斗/毕业生流向 |
+| 🏆 人才排名 | `docs/pages/talent-ranking.html` | 拖拽导入数据/排名仪表盘/JD匹配分析 |
+| 🔬 学术猎头 | `docs/pages/academic-headhunter.html` | 13顶会扫描/作者信号卡/15渠道广播/候选人管理 |
+| 📊 总入口 | `docs/pages/index.html` | 五页导航入口 |
+
+**设计特点**：深色主题 + 毛玻璃卡片 + 金色主色调(#E8A040) + 响应式布局 + 键盘可访问
+
+```bash
+# 快速打开
+open docs/pages/index.html          # macOS
+xdg-open docs/pages/index.html      # Linux
+start docs/pages/index.html         # Windows
+```
 
 ---
 
@@ -202,6 +248,39 @@ cd ~/.opencode/skills/university-insight && git pull
 
 ---
 
+## 🔬 学术猎头功能
+
+### 五大能力
+
+| 能力 | 说明 | 数据源 |
+|------|------|--------|
+| 📄 顶会论文扫描 | 按会议×学校×方向批量筛选，13 个顶会 2022-2026 | DBLP API |
+| 👤 作者找人 | DBLP + S2 并行查询，学术质量信号卡（6 维评估） | DBLP + S2 API |
+| 🔎 标题找人 | 输入标题关键词，返回论文和作者列表 | DBLP API |
+| 📡 广播找人 | 15 渠道一键跳转 + 25 机构邮箱推断 | URL 生成 |
+| 📋 候选人管理 | 状态追踪(🟡/🔵/⚫) + 备注 + CSV 导出 | 本地 CSV |
+
+### 学术质量信号卡（6 维评估）
+
+| 维度 | 标签示例 |
+|------|----------|
+| 产出活跃度 | 🔵 近3年高产 / 近期无新产出 |
+| 顶会表现 | 🟡 顶会近3年×5 / 顶会累计×23 |
+| 一作能力 | 🟢 一作强势（8篇） |
+| 引用影响力 | 🟠 引用量极高 106,966 |
+| 职业阶段 | 🟣 资深学者（11年×70篇） |
+| 最近活跃 | 最近发表：2025 |
+
+### 支持的会议（13 个）
+
+| 类别 | 会议 |
+|------|------|
+| 大模型 | ICLR, ICML, NeurIPS, AAAI, ACL, EMNLP |
+| CV/视觉 | CVPR, ICCV, ECCV |
+| 机器人 | CoRL, ICRA, IROS, RSS |
+
+---
+
 ## 📈 数据管理
 
 ```bash
@@ -231,7 +310,7 @@ python scripts/backup/restore_data.py --backup <backup_dir>
 ```
 university-insight/
 │
-├── SKILL.md                          # 入口指引
+├── SKILL.md                          # 入口指引（5 Skills）
 ├── README.md                         # 项目说明
 ├── install.sh                        # 一键安装
 │
@@ -239,7 +318,10 @@ university-insight/
 │   ├── 高校信息检索/                  # 通用查询
 │   ├── 择校分析/                      # 学生场景
 │   ├── 校招助手/                      # HR 专用
-│   └── 人才排名/                      # 人才分析
+│   ├── 人才排名/                      # 人才分析
+│   └── 学术猎头/                      # 学术人才发现
+│       ├── SKILL.md                  # 5 大能力指令
+│       └── references/               # 会议/API/学校映射
 │
 ├── data/
 │   ├── universities.db               # 高校数据
@@ -254,8 +336,13 @@ university-insight/
 │   └── generate_report.py            # 报告生成
 │
 └── docs/
-    ├── index.html                    # 数据看板
-    └── 功能和使用方法.md              # 详细文档
+    └── pages/                        # HTML 数据看板
+        ├── index.html                # 五页导航入口
+        ├── university-search.html    # 🏛️ 高校信息检索
+        ├── school-selection.html     # 📚 择校分析
+        ├── campus-recruitment.html   # 💼 校招助手
+        ├── talent-ranking.html       # 🏆 人才排名
+        └── academic-headhunter.html  # 🔬 学术猎头
 ```
 
 ---
@@ -264,6 +351,7 @@ university-insight/
 
 - 本 Skill 专注信息检索和人才分析，不提供志愿填报建议或录取分数预测
 - 人才排名基于企业内部数据，仅供参考，不作为唯一决策依据
+- 学术数据来自公开 API（DBLP/Semantic Scholar），引用数可能有几个月延迟
 - 就业/科研数据为概括性参考，具体以各校官方发布为准
 - 原始数据不存储，只保留脱敏指标
 

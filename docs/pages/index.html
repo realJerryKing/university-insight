@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Insight Suite</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap');
+body{font-family:'Inter','Noto Sans SC',sans-serif;background:#0a0a0f;color:#e8e8e8;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{text-align:center;max-width:900px;padding:40px}
+h1{font-family:'Noto Serif SC',serif;font-size:2.5rem;background:linear-gradient(135deg,#E8A040,#F2C060);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.subtitle{color:#888;font-size:1.1rem;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-bottom:40px}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px 24px;backdrop-filter:blur(20px);cursor:pointer;transition:all .3s ease;text-decoration:none;color:inherit;display:block}
+.card:hover{background:rgba(255,255,255,0.08);border-color:#E8A040;transform:translateY(-4px);box-shadow:0 12px 40px rgba(232,160,64,0.15)}
+.card .icon{font-size:2.5rem;margin-bottom:16px}
+.card h2{font-family:'Noto Serif SC',serif;font-size:1.2rem;margin-bottom:8px}
+.card p{color:#888;font-size:0.85rem;line-height:1.5}
+.stats{display:flex;justify-content:center;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat .num{font-size:2rem;font-weight:700;color:#E8A040;font-family:'JetBrains Mono',monospace}
+.stat .label{color:#888;font-size:0.8rem;margin-top:4px}
+.footer{color:#555;font-size:0.75rem;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎓 University Insight Suite</h1>
+<p class="subtitle">高校信息 + 人才分析 + 排名洞察 + 学术猎头的一站式解决方案</p>
+
+<div class="stats">
+<div class="stat"><div class="num">323+</div><div class="label">全球高校</div></div>
+<div class="stat"><div class="num">1483</div><div class="label">学科评估</div></div>
+<div class="stat"><div class="num">50</div><div class="label">学术会议</div></div>
+<div class="stat"><div class="num">5</div><div class="label">功能模块</div></div>
+</div>
+
+<div class="grid">
+<a class="card" href="university-search.html">
+<div class="icon">🏛️</div>
+<h2>高校信息检索</h2>
+<p>覆盖 148 所中国高校 + 192 所国际高校，学科/排名/就业/师资多维查询</p>
+</a>
+<a class="card" href="school-selection.html">
+<div class="icon">📚</div>
+<h2>择校分析</h2>
+<p>考研择校·院校对比·性价比推荐，基于学科实力和录取数据的科学择校</p>
+</a>
+<a class="card" href="campus-recruitment.html">
+<div class="icon">💼</div>
+<h2>校招助手</h2>
+<p>目标校筛选·策略规划·ROI估算·毕业生流向，HR 校招全流程支持</p>
+</a>
+<a class="card" href="talent-ranking.html">
+<div class="icon">🏆</div>
+<h2>人才排名</h2>
+<p>6 维评估体系，基于企业内部数据的结果导向高校人才排名</p>
+</a>
+<a class="card" href="academic-headhunter.html">
+<div class="icon">🔬</div>
+<h2>学术猎头</h2>
+<p>13 个顶会论文扫描·作者学术画像·15 渠道找人·候选人管理</p>
+</a>
+</div>
+
+<p class="footer">University Insight Suite · MIT License · <a href="https://github.com/MRLMRML/university-insight" style="color:#E8A040;text-decoration:none">GitHub</a></p>
+</div>
+</body>
+</html>

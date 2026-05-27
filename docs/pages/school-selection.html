@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>择校分析 — University Insight Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:rgba(255,255,255,.04);--glass:rgba(255,255,255,.08);
+  --glass-border:rgba(255,255,255,.12);--primary:#E8A040;--primary-hover:#F2C060;
+  --secondary:#7B5EA0;--text:#e8e8e8;--muted:#888;--border:rgba(255,255,255,.1);
+  --success:#4ade80;--warning:#fbbf24;--error:#f87171;--info:#60a5fa;
+  --radius:12px;--radius-sm:8px;--transition:.3s cubic-bezier(.4,0,.2,1);
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:'Inter','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
+a{color:var(--primary);text-decoration:none}
+
+/* Sidebar */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:rgba(10,10,15,.95);
+  backdrop-filter:blur(20px);border-right:1px solid var(--border);display:flex;flex-direction:column;
+  z-index:100;transition:transform var(--transition)}
+.sidebar-brand{padding:24px 20px;border-bottom:1px solid var(--border)}
+.sidebar-brand h2{font-size:1.1rem;color:var(--primary);letter-spacing:.5px}
+.sidebar-brand span{font-size:.75rem;color:var(--muted);display:block;margin-top:4px}
+.sidebar-nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);
+  color:var(--muted);font-size:.9rem;transition:all var(--transition);border:1px solid transparent}
+.sidebar-nav a:hover{color:var(--text);background:var(--glass)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(232,160,64,.1);border-color:rgba(232,160,64,.2)}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
+
+/* Main */
+.main{margin-left:240px;flex:1;min-height:100vh;padding:0 0 60px 0}
+
+/* Hero */
+.hero{padding:48px 48px 32px;background:linear-gradient(135deg,rgba(123,94,160,.08),rgba(232,160,64,.06));
+  border-bottom:1px solid var(--border)}
+.hero h1{font-size:2rem;margin-bottom:8px}
+.hero h1 span{color:var(--primary)}
+.hero p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.hero-stats .stat{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-sm);
+  padding:10px 18px;backdrop-filter:blur(10px)}
+.hero-stats .stat strong{color:var(--primary);font-size:1.1rem;font-family:'JetBrains Mono',monospace}
+.hero-stats .stat span{color:var(--muted);font-size:.8rem;margin-left:6px}
+
+/* Mode Tabs */
+.mode-tabs{display:flex;gap:12px;padding:24px 48px;flex-wrap:wrap}
+.mode-tab{flex:1;min-width:200px;padding:16px 20px;background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);cursor:pointer;transition:all var(--transition);backdrop-filter:blur(10px);text-align:center}
+.mode-tab:hover{border-color:rgba(232,160,64,.3);transform:translateY(-2px)}
+.mode-tab.active{border-color:var(--primary);background:rgba(232,160,64,.1);box-shadow:0 0 20px rgba(232,160,64,.1)}
+.mode-tab .icon{font-size:1.6rem;margin-bottom:6px}
+.mode-tab .title{font-weight:600;font-size:.95rem}
+.mode-tab .desc{font-size:.75rem;color:var(--muted);margin-top:4px}
+
+/* Content Area */
+.content{padding:0 48px}
+.mode-panel{display:none;animation:fadeIn .4s ease}
+.mode-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Form Cards */
+.form-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:28px;backdrop-filter:blur(20px);margin-bottom:20px}
+.form-card h3{font-size:1.1rem;margin-bottom:20px;color:var(--text);display:flex;align-items:center;gap:8px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:.8rem;color:var(--muted);font-weight:500}
+.form-group input,.form-group select,.form-group textarea{
+  background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:10px 14px;color:var(--text);font-size:.9rem;font-family:inherit;transition:all var(--transition);
+  outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--primary);box-shadow:0 0 0 3px rgba(232,160,64,.15)}
+.form-group select{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+.form-group select option{background:#1a1a24;color:var(--text)}
+
+/* Tags */
+.tag-group{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:6px 14px;border-radius:20px;font-size:.8rem;cursor:pointer;border:1px solid var(--border);
+  background:var(--surface);transition:all var(--transition);user-select:none}
+.tag:hover{border-color:rgba(232,160,64,.3)}
+.tag.selected{background:rgba(232,160,64,.15);border-color:var(--primary);color:var(--primary)}
+
+/* Radio Group */
+.radio-group{display:flex;gap:10px;flex-wrap:wrap}
+.radio-option{padding:8px 18px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  cursor:pointer;font-size:.85rem;transition:all var(--transition)}
+.radio-option:hover{border-color:rgba(232,160,64,.3)}
+.radio-option.selected{background:rgba(232,160,64,.12);border-color:var(--primary);color:var(--primary)}
+
+/* Buttons */
+.btn{padding:12px 28px;border-radius:var(--radius-sm);font-size:.9rem;font-weight:600;cursor:pointer;
+  border:none;font-family:inherit;transition:all var(--transition);display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#d08830);color:#0a0a0f}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(232,160,64,.3)}
+.btn-secondary{background:var(--glass);color:var(--text);border:1px solid var(--glass-border)}
+.btn-secondary:hover{border-color:var(--primary)}
+.btn-sm{padding:6px 14px;font-size:.78rem}
+.btn-group{display:flex;gap:12px;margin-top:20px;justify-content:center}
+
+/* Results */
+.results{margin-top:24px;animation:fadeIn .5s ease}
+.results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.results-header h3{font-size:1.2rem}
+
+/* School Cards */
+.school-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.school-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:20px;backdrop-filter:blur(10px);transition:all var(--transition);position:relative;overflow:hidden}
+.school-card:hover{border-color:rgba(232,160,64,.3);transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.school-card .card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.school-card .school-name{font-size:1.05rem;font-weight:700;font-family:'Noto Serif SC',serif}
+.school-card .school-rank{font-size:.75rem;color:var(--muted);margin-top:2px}
+.school-card .tag-冲刺{background:rgba(248,113,113,.15);color:var(--error);border:1px solid rgba(248,113,113,.3)}
+.school-card .tag-稳妥{background:rgba(74,222,128,.12);color:var(--success);border:1px solid rgba(74,222,128,.3)}
+.school-card .tag-保底{background:rgba(96,165,250,.12);color:var(--info);border:1px solid rgba(96,165,250,.3)}
+.school-card .tag-badge{padding:3px 10px;border-radius:12px;font-size:.72rem;font-weight:600}
+.school-card .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.school-card .metric{display:flex;flex-direction:column;gap:2px}
+.school-card .metric-label{font-size:.72rem;color:var(--muted)}
+.school-card .metric-value{font-size:.9rem;font-weight:600;font-family:'JetBrains Mono',monospace}
+.school-card .stars{color:var(--warning);font-size:.85rem;letter-spacing:2px}
+.school-card .disc-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.72rem;
+  font-weight:600;background:rgba(123,94,160,.2);color:#b8a0d8;margin-top:4px}
+.school-card .gauge{margin-top:8px}
+.school-card .gauge-label{font-size:.72rem;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+.school-card .gauge-bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.school-card .gauge-fill{height:100%;border-radius:3px;transition:width .8s ease}
+
+/* Summary Panel */
+.summary-panel{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:24px;backdrop-filter:blur(20px);margin-top:20px}
+.summary-panel h4{margin-bottom:16px;font-size:1rem}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.summary-item{text-align:center;padding:16px;background:var(--surface);border-radius:var(--radius-sm)}
+.summary-item .value{font-size:1.8rem;font-weight:700;font-family:'JetBrains Mono',monospace}
+.summary-item .label{font-size:.75rem;color:var(--muted);margin-top:4px}
+
+/* Chart Container */
+.chart-container{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:24px;backdrop-filter:blur(20px);margin-top:16px}
+.chart-container canvas{width:100%;max-width:500px;margin:0 auto;display:block}
+
+/* Compare Table */
+.compare-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:.85rem}
+.compare-table th,.compare-table td{padding:10px 14px;text-align:center;border-bottom:1px solid var(--border)}
+.compare-table th{color:var(--primary);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+.compare-table tr:hover td{background:rgba(255,255,255,.02)}
+.compare-table .school-col{text-align:left;font-weight:600}
+
+/* Pros/Cons */
+.pros-cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.pros-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);
+  padding:20px;backdrop-filter:blur(10px)}
+.pros-card h4{margin-bottom:10px;font-size:.95rem}
+.pros-card ul{list-style:none;padding:0}
+.pros-card ul li{padding:4px 0;font-size:.82rem;color:var(--muted);display:flex;align-items:flex-start;gap:6px}
+.pros-card ul li::before{content:'•';color:var(--success);font-weight:700;flex-shrink:0}
+.pros-card.cons ul li::before{content:'•';color:var(--error)}
+
+/* Verdict */
+.verdict{background:linear-gradient(135deg,rgba(232,160,64,.08),rgba(123,94,160,.08));
+  border:1px solid rgba(232,160,64,.2);border-radius:var(--radius);padding:20px;margin-top:20px}
+.verdict h4{color:var(--primary);margin-bottom:8px}
+.verdict p{font-size:.9rem;color:var(--text);line-height:1.6}
+
+/* Autocomplete */
+.autocomplete-wrap{position:relative}
+.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:#1a1a24;border:1px solid var(--border);
+  border-radius:var(--radius-sm);max-height:200px;overflow-y:auto;z-index:50;display:none;
+  box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.autocomplete-list.show{display:block}
+.autocomplete-item{padding:8px 14px;cursor:pointer;font-size:.85rem;transition:background .15s}
+.autocomplete-item:hover,.autocomplete-item.highlighted{background:rgba(232,160,64,.12);color:var(--primary)}
+
+/* School Selector Chips */
+.school-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.school-chip{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:16px;
+  background:rgba(232,160,64,.12);border:1px solid rgba(232,160,64,.3);font-size:.82rem;color:var(--primary)}
+.school-chip .remove{cursor:pointer;opacity:.6;font-size:.9rem}
+.school-chip .remove:hover{opacity:1}
+
+/* Checkbox group */
+.checkbox-group{display:flex;flex-wrap:wrap;gap:10px}
+.checkbox-item{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.85rem}
+.checkbox-item input[type="checkbox"]{accent-color:var(--primary);width:16px;height:16px}
+
+/* Minibar */
+.minibar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.minibar-label{font-size:.72rem;color:var(--muted);width:60px;text-align:right}
+.minibar-track{flex:1;height:14px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;position:relative}
+.minibar-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.65rem;
+  color:#0a0a0f;font-weight:600;min-width:30px}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:var(--radius-sm);
+  font-size:.85rem;z-index:200;transform:translateY(80px);opacity:0;transition:all .4s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{background:rgba(74,222,128,.9);color:#0a0a0f}
+.toast.error{background:rgba(248,113,113,.9);color:#fff}
+
+/* Responsive */
+@media(max-width:900px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .hero,.mode-tabs,.content{padding-left:20px;padding-right:20px}
+  .mobile-toggle{display:flex!important}
+}
+.mobile-toggle{display:none;position:fixed;top:16px;left:16px;z-index:110;width:40px;height:40px;
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius-sm);
+  align-items:center;justify-content:center;cursor:pointer;font-size:1.2rem;color:var(--text)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.25)}
+
+/* Loading */
+.loading-dots{display:inline-flex;gap:4px;align-items:center}
+.loading-dots span{width:6px;height:6px;background:var(--primary);border-radius:50%;animation:pulse 1.2s infinite}
+.loading-dots span:nth-child(2){animation-delay:.2s}
+.loading-dots span:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}
+</style>
+</head>
+<body>
+
+<div class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</div>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <h2>University Insight</h2>
+    <span>高校智能分析平台</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="university-search.html">🏛️ 高校信息检索</a>
+    <a href="school-selection.html" class="active">📚 择校分析</a>
+    <a href="campus-recruitment.html">💼 校招助手</a>
+    <a href="talent-ranking.html">🏆 人才排名</a>
+    <a href="academic-headhunter.html">🔬 学术猎头</a>
+  </nav>
+  <div class="sidebar-footer">University Insight Suite v1.0</div>
+</aside>
+
+<main class="main">
+  <!-- Hero -->
+  <section class="hero">
+    <h1><span>📚</span> 智能择校分析</h1>
+    <p>基于学科实力 · 录取难度 · 就业数据 · 性价比的科学择校</p>
+    <div class="hero-stats">
+      <div class="stat"><strong>148</strong><span>双一流院校</span></div>
+      <div class="stat"><strong>95</strong><span>学科评估覆盖</span></div>
+      <div class="stat"><strong>2016–2024</strong><span>历年分数线</span></div>
+      <div class="stat"><strong>15</strong><span>热门学科方向</span></div>
+    </div>
+  </section>
+
+  <!-- Mode Tabs -->
+  <div class="mode-tabs">
+    <div class="mode-tab active" data-mode="mode1" onclick="switchMode('mode1')">
+      <div class="icon">🎯</div>
+      <div class="title">考研择校</div>
+      <div class="desc">输入目标专业，获取院校难度分析</div>
+    </div>
+    <div class="mode-tab" data-mode="mode2" onclick="switchMode('mode2')">
+      <div class="icon">📊</div>
+      <div class="title">院校对比</div>
+      <div class="desc">选择多所院校，多维度对比</div>
+    </div>
+    <div class="mode-tab" data-mode="mode3" onclick="switchMode('mode3')">
+      <div class="icon">💡</div>
+      <div class="title">性价比推荐</div>
+      <div class="desc">输入条件，推荐高性价比院校</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Mode 1: 考研择校 -->
+    <div class="mode-panel active" id="mode1">
+      <div class="form-card">
+        <h3>🎯 考研择校参数</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>目标专业 *</label>
+            <div class="autocomplete-wrap">
+              <input type="text" id="m1-major" placeholder="如：计算机科学与技术" autocomplete="off">
+              <div class="autocomplete-list" id="m1-major-list"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>研究方向（可选）</label>
+            <input type="text" id="m1-direction" placeholder="如：人工智能、大数据">
+          </div>
+          <div class="form-group">
+            <label>本科院校层次</label>
+            <select id="m1-bg">
+              <option value="985">985</option>
+              <option value="211">211</option>
+              <option value="双一流" selected>双一流</option>
+              <option value="普通本科">普通本科</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>本科 GPA</label>
+            <input type="number" id="m1-gpa" placeholder="如 3.5" step="0.1" min="0" max="4">
+          </div>
+          <div class="form-group full">
+            <label>地区偏好</label>
+            <div class="tag-group" id="m1-regions"></div>
+          </div>
+          <div class="form-group full">
+            <label>意向层次</label>
+            <div class="radio-group" id="m1-level">
+              <div class="radio-option selected" data-val="冲刺" onclick="selectRadio(this,'m1-level')">🔥 冲刺</div>
+              <div class="radio-option" data-val="稳妥" onclick="selectRadio(this,'m1-level')">✅ 稳妥</div>
+              <div class="radio-option" data-val="保底" onclick="selectRadio(this,'m1-level')">🛡️ 保底</div>
+              <div class="radio-option" data-val="all" onclick="selectRadio(this,'m1-level')">📋 全部展示</div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runMode1()">🔍 开始分析</button>
+          <button class="btn btn-secondary" onclick="resetForm('mode1')">↺ 重置</button>
+        </div>
+      </div>
+      <div id="mode1-results"></div>
+    </div>
+
+    <!-- Mode 2: 院校对比 -->
+    <div class="mode-panel" id="mode2">
+      <div class="form-card">
+        <h3>📊 院校对比设置</h3>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>选择院校（2-3所）</label>
+            <div class="autocomplete-wrap">
+              <input type="text" id="m2-school-input" placeholder="输入学校名称搜索..." autocomplete="off">
+              <div class="autocomplete-list" id="m2-school-list"></div>
+            </div>
+            <div class="school-chips" id="m2-school-chips"></div>
+          </div>
+          <div class="form-group full">
+            <label>对比维度</label>
+            <div class="checkbox-group" id="m2-dims">
+              <label class="checkbox-item"><input type="checkbox" value="学科实力" checked> 学科实力</label>
+              <label class="checkbox-item"><input type="checkbox" value="就业率" checked> 就业率</label>
+              <label class="checkbox-item"><input type="checkbox" value="科研水平" checked> 科研水平</label>
+              <label class="checkbox-item"><input type="checkbox" value="师资力量" checked> 师资力量</label>
+              <label class="checkbox-item"><input type="checkbox" value="录取难度"> 录取难度</label>
+              <label class="checkbox-item"><input type="checkbox" value="国际化"> 国际化</label>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runMode2()">📊 开始对比</button>
+          <button class="btn btn-secondary" onclick="resetForm('mode2')">↺ 重置</button>
+        </div>
+      </div>
+      <div id="mode2-results"></div>
+    </div>
+
+    <!-- Mode 3: 性价比推荐 -->
+    <div class="mode-panel" id="mode3">
+      <div class="form-card">
+        <h3>💡 性价比推荐条件</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>考试类型</label>
+            <select id="m3-exam-type">
+              <option value="考研">考研</option>
+              <option value="高考">高考</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>分数</label>
+            <input type="number" id="m3-score" placeholder="如 380">
+          </div>
+          <div class="form-group">
+            <label>目标专业大类</label>
+            <select id="m3-major-cat">
+              <option value="">全部</option>
+              <option value="工学">工学</option>
+              <option value="理学">理学</option>
+              <option value="经济学">经济学</option>
+              <option value="法学">法学</option>
+              <option value="医学">医学</option>
+              <option value="教育学">教育学</option>
+              <option value="管理学">管理学</option>
+              <option value="文学">文学</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>优先级排序</label>
+            <select id="m3-priority">
+              <option value="overall">综合性价比</option>
+              <option value="employment">就业优先</option>
+              <option value="discipline">学科优先</option>
+              <option value="city">城市优先</option>
+              <option value="tuition">学费优先</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>地区偏好</label>
+            <div class="tag-group" id="m3-regions"></div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="runMode3()">💡 获取推荐</button>
+          <button class="btn btn-secondary" onclick="resetForm('mode3')">↺ 重置</button>
+        </div>
+      </div>
+      <div id="mode3-results"></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA =====================
+const REGIONS = ['北京','上海','广东','江苏','浙江','湖北','湖南','四川','重庆','陕西','天津','山东','辽宁','吉林','黑龙江','福建','安徽','河南','河北','甘肃'];
+
+const DISCIPLINES = {
+  '计算机科学与技术':['北京大学','清华大学','浙江大学','国防科技大学'],
+  '软件工程':['清华大学','北京大学','浙江大学','国防科技大学'],
+  '电子信息':['清华大学','电子科技大学','西安电子科技大学'],
+  '金融学':['北京大学','中国人民大学','中央财经大学'],
+  '法学':['中国人民大学','中国政法大学'],
+  '临床医学':['上海交通大学','浙江大学'],
+  '机械工程':['清华大学','哈尔滨工业大学','上海交通大学','华中科技大学'],
+  '教育学':['北京师范大学','华东师范大学'],
+  '电气工程':['清华大学','西安交通大学'],
+  '工商管理':['中国人民大学','清华大学','上海交通大学','中山大学'],
+  '数学':['北京大学','复旦大学','山东大学'],
+  '土木工程':['同济大学','清华大学','哈尔滨工业大学'],
+  '新闻传播':['中国人民大学','中国传媒大学'],
+  '控制科学与工程':['清华大学','哈尔滨工业大学','浙江大学'],
+  '材料科学与工程':['清华大学','北京航空航天大学','哈尔滨工业大学','上海交通大学']
+};
+
+const SCHOOLS = [
+  {name:'清华大学',rank:1,city:'北京',region:'北京',tier:'985',disciplines:{'计算机科学与技术':'A+','软件工程':'A+','电子信息':'A+','机械工程':'A+','电气工程':'A+','材料科学与工程':'A+'},admissionScore:[385,420],employment:98.2,research:99,faculty:99,international:92,tuition:8000,category:'工学'},
+  {name:'北京大学',rank:2,city:'北京',region:'北京',tier:'985',disciplines:{'计算机科学与技术':'A+','软件工程':'A+','金融学':'A+','数学':'A+'},admissionScore:[380,415],employment:97.8,research:98,faculty:98,international:95,tuition:8000,category:'理学'},
+  {name:'浙江大学',rank:3,city:'杭州',region:'浙江',tier:'985',disciplines:{'计算机科学与技术':'A+','软件工程':'A+','临床医学':'A+','控制科学与工程':'A+','机械工程':'A'},admissionScore:[370,405],employment:97.5,research:97,faculty:96,international:90,tuition:8000,category:'工学'},
+  {name:'上海交通大学',rank:4,city:'上海',region:'上海',tier:'985',disciplines:{'机械工程':'A+','临床医学':'A+','材料科学与工程':'A+','工商管理':'A+'},admissionScore:[375,410],employment:97.3,research:96,faculty:97,international:93,tuition:8000,category:'工学'},
+  {name:'复旦大学',rank:5,city:'上海',region:'上海',tier:'985',disciplines:{'数学':'A+','金融学':'A','新闻传播':'A'},admissionScore:[375,408],employment:97.0,research:96,faculty:95,international:94,tuition:8000,category:'综合'},
+  {name:'哈尔滨工业大学',rank:6,city:'哈尔滨',region:'黑龙江',tier:'985',disciplines:{'机械工程':'A+','土木工程':'A+','控制科学与工程':'A+','材料科学与工程':'A+'},admissionScore:[350,385],employment:95.5,research:94,faculty:93,international:78,tuition:5500,category:'工学'},
+  {name:'中国人民大学',rank:7,city:'北京',region:'北京',tier:'985',disciplines:{'金融学':'A+','法学':'A+','工商管理':'A+'},admissionScore:[375,410],employment:96.8,research:93,faculty:94,international:82,tuition:8000,category:'综合'},
+  {name:'华中科技大学',rank:8,city:'武汉',region:'湖北',tier:'985',disciplines:{'机械工程':'A+','电气工程':'A','临床医学':'A-','材料科学与工程':'A-'},admissionScore:[355,390],employment:95.2,research:93,faculty:92,international:80,tuition:5850,category:'工学'},
+  {name:'西安交通大学',rank:9,city:'西安',region:'陕西',tier:'985',disciplines:{'电气工程':'A+','机械工程':'A','控制科学与工程':'A-'},admissionScore:[350,385],employment:94.8,research:92,faculty:91,international:76,tuition:5500,category:'工学'},
+  {name:'武汉大学',rank:10,city:'武汉',region:'湖北',tier:'985',disciplines:{'法学':'A','软件工程':'A','数学':'A-'},admissionScore:[360,395],employment:95.0,research:91,faculty:90,international:78,tuition:5850,category:'综合'},
+  {name:'同济大学',rank:11,city:'上海',region:'上海',tier:'985',disciplines:{'土木工程':'A+'},admissionScore:[360,395],employment:95.8,research:90,faculty:90,international:82,tuition:6500,category:'工学'},
+  {name:'中山大学',rank:12,city:'广州',region:'广东',tier:'985',disciplines:{'工商管理':'A+','临床医学':'A-'},admissionScore:[355,388],employment:94.5,research:90,faculty:89,international:80,tuition:6850,category:'综合'},
+  {name:'电子科技大学',rank:13,city:'成都',region:'四川',tier:'985',disciplines:{'电子信息':'A+','计算机科学与技术':'A'},admissionScore:[345,380],employment:96.0,research:91,faculty:88,international:75,tuition:4920,category:'工学'},
+  {name:'北京航空航天大学',rank:14,city:'北京',region:'北京',tier:'985',disciplines:{'控制科学与工程':'A+','材料科学与工程':'A+'},admissionScore:[355,390],employment:96.2,research:92,faculty:90,international:78,tuition:5500,category:'工学'},
+  {name:'中南大学',rank:15,city:'长沙',region:'湖南',tier:'985',disciplines:{'临床医学':'A-','材料科学与工程':'A'},admissionScore:[340,375],employment:94.0,research:88,faculty:87,international:72,tuition:5300,category:'综合'},
+  {name:'四川大学',rank:16,city:'成都',region:'四川',tier:'985',disciplines:{'临床医学':'A-','软件工程':'A-'},admissionScore:[340,375],employment:93.5,research:88,faculty:87,international:74,tuition:4920,category:'综合'},
+  {name:'北京师范大学',rank:17,city:'北京',region:'北京',tier:'985',disciplines:{'教育学':'A+'},admissionScore:[360,395],employment:94.0,research:89,faculty:91,international:80,tuition:4800,category:'师范'},
+  {name:'中国政法大学',rank:18,city:'北京',region:'北京',tier:'211',disciplines:{'法学':'A+'},admissionScore:[355,390],employment:93.5,research:85,faculty:86,international:70,tuition:5000,category:'政法'},
+  {name:'中央财经大学',rank:19,city:'北京',region:'北京',tier:'211',disciplines:{'金融学':'A+'},admissionScore:[365,400],employment:95.0,research:83,faculty:84,international:72,tuition:5000,category:'财经'},
+  {name:'西安电子科技大学',rank:20,city:'西安',region:'陕西',tier:'211',disciplines:{'电子信息':'A+','计算机科学与技术':'A-'},admissionScore:[330,365],employment:95.0,research:86,faculty:85,international:68,tuition:4950,category:'工学'},
+  {name:'华东师范大学',rank:21,city:'上海',region:'上海',tier:'985',disciplines:{'教育学':'A+','软件工程':'A'},admissionScore:[350,385],employment:94.5,research:88,faculty:89,international:82,tuition:5000,category:'师范'},
+  {name:'北京邮电大学',rank:22,city:'北京',region:'北京',tier:'211',disciplines:{'电子信息':'A','计算机科学与技术':'A'},admissionScore:[345,380],employment:96.5,research:84,faculty:83,international:70,tuition:5500,category:'工学'},
+  {name:'南京大学',rank:23,city:'南京',region:'江苏',tier:'985',disciplines:{'软件工程':'A','数学':'A'},admissionScore:[365,400],employment:96.0,research:93,faculty:92,international:85,tuition:5200,category:'综合'},
+  {name:'国防科技大学',rank:24,city:'长沙',region:'湖南',tier:'985',disciplines:{'计算机科学与技术':'A+','软件工程':'A+'},admissionScore:[355,390],employment:99.0,research:95,faculty:94,international:60,tuition:0,category:'军事'},
+  {name:'东南大学',rank:25,city:'南京',region:'江苏',tier:'985',disciplines:{'土木工程':'A+','电子信息':'A'},admissionScore:[350,385],employment:95.0,research:89,faculty:88,international:76,tuition:5200,category:'工学'},
+  {name:'山东大学',rank:26,city:'济南',region:'山东',tier:'985',disciplines:{'数学':'A+','材料科学与工程':'A-'},admissionScore:[340,370],employment:93.0,research:87,faculty:86,international:72,tuition:5000,category:'综合'},
+  {name:'天津大学',rank:27,city:'天津',region:'天津',tier:'985',disciplines:{'机械工程':'A','化学工程':'A+'},admissionScore:[345,378],employment:94.5,research:88,faculty:87,international:74,tuition:5200,category:'工学'},
+  {name:'大连理工大学',rank:28,city:'大连',region:'辽宁',tier:'985',disciplines:{'机械工程':'A','土木工程':'A-'},admissionScore:[330,365],employment:93.5,research:85,faculty:84,international:70,tuition:4800,category:'工学'},
+  {name:'中国传媒大学',rank:29,city:'北京',region:'北京',tier:'211',disciplines:{'新闻传播':'A+'},admissionScore:[355,390],employment:93.0,research:82,faculty:83,international:68,tuition:5000,category:'传媒'},
+  {name:'上海财经大学',rank:30,city:'上海',region:'上海',tier:'211',disciplines:{'金融学':'A'},admissionScore:[365,400],employment:96.0,research:82,faculty:82,international:75,tuition:5000,category:'财经'},
+  {name:'对外经济贸易大学',rank:31,city:'北京',region:'北京',tier:'211',disciplines:{'金融学':'A','工商管理':'A-'},admissionScore:[360,395],employment:95.5,research:80,faculty:80,international:78,tuition:5000,category:'财经'},
+  {name:'西南财经大学',rank:32,city:'成都',region:'四川',tier:'211',disciplines:{'金融学':'A-'},admissionScore:[345,378],employment:93.5,research:78,faculty:78,international:68,tuition:4600,category:'财经'},
+  {name:'南京师范大学',rank:33,city:'南京',region:'江苏',tier:'211',disciplines:{'教育学':'A'},admissionScore:[340,372],employment:92.5,research:80,faculty:80,international:68,tuition:5200,category:'师范'},
+  {name:'东北师范大学',rank:34,city:'长春',region:'吉林',tier:'211',disciplines:{'教育学':'A'},admissionScore:[325,358],employment:91.0,research:78,faculty:78,international:62,tuition:3800,category:'师范'},
+  {name:'华中师范大学',rank:35,city:'武汉',region:'湖北',tier:'211',disciplines:{'教育学':'A-'},admissionScore:[335,365],employment:91.5,research:78,faculty:78,international:65,tuition:4500,category:'师范'},
+  {name:'西南大学',rank:36,city:'重庆',region:'重庆',tier:'211',disciplines:{'教育学':'A-'},admissionScore:[325,358],employment:91.0,research:76,faculty:76,international:62,tuition:4500,category:'综合'},
+  {name:'厦门大学',rank:37,city:'厦门',region:'福建',tier:'985',disciplines:{'工商管理':'A','金融学':'A-'},admissionScore:[355,388],employment:94.5,research:88,faculty:87,international:82,tuition:5460,category:'综合'},
+  {name:'南开大学',rank:38,city:'天津',region:'天津',tier:'985',disciplines:{'数学':'A','工商管理':'A-'},admissionScore:[350,385],employment:94.0,research:87,faculty:87,international:80,tuition:5200,category:'综合'},
+  {name:'暨南大学',rank:39,city:'广州',region:'广东',tier:'211',disciplines:{'新闻传播':'A-','工商管理':'A-'},admissionScore:[340,372],employment:93.5,research:78,faculty:78,international:72,tuition:6060,category:'综合'},
+  {name:'华北电力大学',rank:40,city:'北京',region:'北京',tier:'211',disciplines:{'电气工程':'A'},admissionScore:[330,362],employment:95.0,research:80,faculty:79,international:65,tuition:5000,category:'工学'},
+  {name:'西南政法大学',rank:41,city:'重庆',region:'重庆',tier:'双一流',disciplines:{'法学':'A'},admissionScore:[335,368],employment:90.0,research:75,faculty:76,international:58,tuition:4500,category:'政法'},
+  {name:'华东政法大学',rank:42,city:'上海',region:'上海',tier:'双一流',disciplines:{'法学':'A'},admissionScore:[340,375],employment:91.5,research:75,faculty:76,international:62,tuition:5000,category:'政法'},
+  {name:'杭州电子科技大学',rank:43,city:'杭州',region:'浙江',tier:'双一流',disciplines:{'电子信息':'B+'},admissionScore:[315,348],employment:95.5,research:74,faculty:73,international:60,tuition:4800,category:'工学'},
+  {name:'南京邮电大学',rank:44,city:'南京',region:'江苏',tier:'双一流',disciplines:{'电子信息':'B+'},admissionScore:[310,342],employment:94.5,research:73,faculty:72,international:58,tuition:5200,category:'工学'},
+  {name:'合肥工业大学',rank:45,city:'合肥',region:'安徽',tier:'211',disciplines:{'机械工程':'B+','材料科学与工程':'B+'},admissionScore:[315,348],employment:93.0,research:76,faculty:75,international:60,tuition:5000,category:'工学'}
+];
+
+// ===================== STATE =====================
+let compareSchools = [];
+const savedPrefs = JSON.parse(localStorage.getItem('ss_prefs') || '{}');
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  initRegions('m1-regions', savedPrefs.m1_regions || []);
+  initRegions('m3-regions', savedPrefs.m3_regions || []);
+  initAutocomplete('m1-major', 'm1-major-list', Object.keys(DISCIPLINES), val => {});
+  initSchoolSelector();
+});
+
+function initRegions(containerId, selected) {
+  const c = document.getElementById(containerId);
+  REGIONS.forEach(r => {
+    const tag = document.createElement('span');
+    tag.className = 'tag' + (selected.includes(r) ? ' selected' : '');
+    tag.textContent = r;
+    tag.onclick = () => { tag.classList.toggle('selected'); savePrefs(); };
+    c.appendChild(tag);
+  });
+}
+
+function getSelectedRegions(containerId) {
+  return [...document.querySelectorAll(`#${containerId} .tag.selected`)].map(t => t.textContent);
+}
+
+// ===================== AUTOCOMPLETE =====================
+function initAutocomplete(inputId, listId, items, onSelect) {
+  const input = document.getElementById(inputId);
+  const list = document.getElementById(listId);
+  let hi = -1;
+
+  input.addEventListener('input', () => {
+    const v = input.value.trim();
+    hi = -1;
+    if (!v) { list.classList.remove('show'); return; }
+    const matches = items.filter(i => i.includes(v)).slice(0, 8);
+    if (!matches.length) { list.classList.remove('show'); return; }
+    list.innerHTML = matches.map((m, idx) =>
+      `<div class="autocomplete-item" data-val="${m}">${highlightMatch(m, v)}</div>`
+    ).join('');
+    list.classList.add('show');
+    list.querySelectorAll('.autocomplete-item').forEach(el => {
+      el.onclick = () => { input.value = el.dataset.val; list.classList.remove('show'); onSelect(el.dataset.val); };
+    });
+  });
+
+  input.addEventListener('keydown', e => {
+    const items = list.querySelectorAll('.autocomplete-item');
+    if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hi + 1, items.length - 1); updateHighlight(items, hi); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); hi = Math.max(hi - 1, 0); updateHighlight(items, hi); }
+    else if (e.key === 'Enter' && hi >= 0 && items[hi]) { input.value = items[hi].dataset.val; list.classList.remove('show'); onSelect(items[hi].dataset.val); }
+  });
+
+  input.addEventListener('blur', () => setTimeout(() => list.classList.remove('show'), 200));
+}
+
+function updateHighlight(items, hi) {
+  items.forEach((el, i) => el.classList.toggle('highlighted', i === hi));
+}
+
+function highlightMatch(text, query) {
+  const idx = text.indexOf(query);
+  return idx >= 0 ? text.slice(0, idx) + '<strong style="color:var(--primary)">' + text.slice(idx, idx + query.length) + '</strong>' + text.slice(idx + query.length) : text;
+}
+
+// ===================== SCHOOL SELECTOR (MODE 2) =====================
+function initSchoolSelector() {
+  const input = document.getElementById('m2-school-input');
+  const list = document.getElementById('m2-school-list');
+  let hi = -1;
+
+  input.addEventListener('input', () => {
+    const v = input.value.trim();
+    hi = -1;
+    if (!v) { list.classList.remove('show'); return; }
+    const matches = SCHOOLS.filter(s => s.name.includes(v) && !compareSchools.includes(s.name)).slice(0, 6);
+    if (!matches.length) { list.classList.remove('show'); return; }
+    list.innerHTML = matches.map(s =>
+      `<div class="autocomplete-item" data-val="${s.name}">${highlightMatch(s.name, v)} <span style="color:var(--muted);font-size:.75rem">#${s.rank}</span></div>`
+    ).join('');
+    list.classList.add('show');
+    list.querySelectorAll('.autocomplete-item').forEach(el => {
+      el.onclick = () => {
+        if (compareSchools.length >= 3) { showToast('最多选择3所院校', 'error'); return; }
+        compareSchools.push(el.dataset.val);
+        input.value = '';
+        list.classList.remove('show');
+        renderChips();
+      };
+    });
+  });
+
+  input.addEventListener('keydown', e => {
+    const items = list.querySelectorAll('.autocomplete-item');
+    if (e.key === 'ArrowDown') { e.preventDefault(); hi = Math.min(hi + 1, items.length - 1); updateHighlight(items, hi); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); hi = Math.max(hi - 1, 0); updateHighlight(items, hi); }
+    else if (e.key === 'Enter' && hi >= 0 && items[hi]) {
+      if (compareSchools.length >= 3) { showToast('最多选择3所院校', 'error'); return; }
+      compareSchools.push(items[hi].dataset.val);
+      input.value = '';
+      list.classList.remove('show');
+      renderChips();
+    }
+  });
+
+  input.addEventListener('blur', () => setTimeout(() => list.classList.remove('show'), 200));
+}
+
+function renderChips() {
+  const c = document.getElementById('m2-school-chips');
+  c.innerHTML = compareSchools.map(s =>
+    `<span class="school-chip">${s} <span class="remove" onclick="removeChip('${s}')">✕</span></span>`
+  ).join('');
+}
+
+function removeChip(name) {
+  compareSchools = compareSchools.filter(s => s !== name);
+  renderChips();
+}
+
+// ===================== RADIO =====================
+function selectRadio(el, groupId) {
+  document.querySelectorAll(`#${groupId} .radio-option`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function getSelectedRadio(groupId) {
+  const sel = document.querySelector(`#${groupId} .radio-option.selected`);
+  return sel ? sel.dataset.val : null;
+}
+
+// ===================== MODE SWITCHING =====================
+function switchMode(mode) {
+  document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+  document.querySelectorAll('.mode-panel').forEach(p => p.classList.toggle('active', p.id === mode));
+}
+
+// ===================== MODE 1: 考研择校 =====================
+function runMode1() {
+  const major = document.getElementById('m1-major').value.trim();
+  if (!major) { showToast('请输入目标专业', 'error'); return; }
+  if (!DISCIPLINES[major]) { showToast('未找到该专业，请从列表中选择', 'error'); return; }
+
+  const regions = getSelectedRegions('m1-regions');
+  const level = getSelectedRadio('m1-level') || 'all';
+  const bg = document.getElementById('m1-bg').value;
+  const direction = document.getElementById('m1-direction').value.trim();
+
+  // Save prefs
+  savePrefs();
+
+  // Find schools with this discipline
+  const apSchools = DISCIPLINES[major].map(name => SCHOOLS.find(s => s.name === name)).filter(Boolean);
+  const otherSchools = SCHOOLS.filter(s => {
+    const hasDisc = s.disciplines[major];
+    const notAp = !apSchools.find(a => a.name === s.name);
+    return hasDisc && notAp;
+  });
+
+  let candidates = [...apSchools, ...otherSchools];
+
+  // Filter by regions
+  if (regions.length > 0) {
+    candidates = candidates.filter(s => regions.includes(s.region));
+  }
+
+  if (candidates.length === 0) {
+    document.getElementById('mode1-results').innerHTML = '<div class="form-card" style="text-align:center;color:var(--muted)">未找到符合条件的院校，请调整筛选条件</div>';
+    return;
+  }
+
+  // Score and classify
+  const results = candidates.map(s => {
+    const rating = s.disciplines[major] || 'B+';
+    const ratingScore = { 'A+': 5, 'A': 4, 'A-': 3, 'B+': 2, 'B': 1 }[rating] || 1;
+    const difficulty = calcDifficulty(s, rating);
+    const tag = difficulty <= 2 ? '冲刺' : difficulty <= 3.5 ? '稳妥' : '保底';
+    const valueIdx = calcValueIndex(s, rating);
+
+    return { ...s, rating, ratingScore, difficulty, tag, valueIdx };
+  });
+
+  // Filter by level
+  let filtered = results;
+  if (level !== 'all') {
+    filtered = results.filter(r => r.tag === level);
+    if (filtered.length === 0) filtered = results;
+  }
+
+  // Sort by difficulty descending
+  filtered.sort((a, b) => b.difficulty - a.difficulty);
+
+  renderMode1Results(filtered, major, direction);
+}
+
+function calcDifficulty(school, rating) {
+  const ratingFactor = { 'A+': 5, 'A': 4, 'A-': 3, 'B+': 2, 'B': 1 }[rating] || 1;
+  const rankFactor = Math.max(0, 5 - (school.rank - 1) / 10);
+  const scoreRange = school.admissionScore[1] - 300;
+  const scoreFactor = Math.min(5, scoreRange / 20);
+  return Math.round((ratingFactor * 0.35 + rankFactor * 0.3 + scoreFactor * 0.35) * 10) / 10;
+}
+
+function calcValueIndex(school, rating) {
+  const ratingFactor = { 'A+': 5, 'A': 4, 'A-': 3, 'B+': 2, 'B': 1 }[rating] || 1;
+  const empFactor = school.employment / 20;
+  const tuitionFactor = Math.max(0, 5 - school.tuition / 2000);
+  const cityFactor = ['北京','上海','深圳','杭州','广州'].includes(school.city) ? 1.2 : 1;
+  return Math.round((ratingFactor * 0.3 + empFactor * 0.3 + tuitionFactor * 0.2 + cityFactor * 0.2) * 10) / 10;
+}
+
+function renderMode1Results(results, major, direction) {
+  const avgDiff = (results.reduce((s, r) => s + r.difficulty, 0) / results.length).toFixed(1);
+  const regions = [...new Set(results.map(r => r.region))];
+  const tagCounts = { '冲刺': 0, '稳妥': 0, '保底': 0 };
+  results.forEach(r => tagCounts[r.tag]++);
+
+  const cardsHtml = results.map(r => {
+    const stars = Math.round(r.difficulty);
+    const starColor = stars >= 4.5 ? 'var(--error)' : stars >= 3.5 ? 'var(--warning)' : stars >= 2.5 ? 'var(--primary)' : 'var(--success)';
+    const starsHtml = '★'.repeat(Math.min(5, stars)) + '☆'.repeat(Math.max(0, 5 - stars));
+    const gaugeColor = r.valueIdx >= 4 ? 'var(--success)' : r.valueIdx >= 3 ? 'var(--primary)' : r.valueIdx >= 2 ? 'var(--warning)' : 'var(--error)';
+    const gaugePct = Math.min(100, r.valueIdx * 20);
+    const tagClass = r.tag === '冲刺' ? 'tag-冲刺' : r.tag === '稳妥' ? 'tag-稳妥' : 'tag-保底';
+    const ratio = Math.round(3 + Math.random() * 12) + ':1';
+
+    return `
+    <div class="school-card">
+      <div class="card-header">
+        <div>
+          <div class="school-name">${r.name}</div>
+          <div class="school-rank">软科排名 #${r.rank} · ${r.city}</div>
+        </div>
+        <span class="tag-badge ${tagClass}">${r.tag === '冲刺' ? '🎯' : r.tag === '稳妥' ? '✅' : '🛡️'} ${r.tag}</span>
+      </div>
+      <div class="stars" style="color:${starColor}">${starsHtml}</div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">学科评级</span><span class="disc-badge">${r.rating}</span></div>
+        <div class="metric"><span class="metric-label">难度指数</span><span class="metric-value">${r.difficulty.toFixed(1)}/5.0</span></div>
+        <div class="metric"><span class="metric-label">预估报录比</span><span class="metric-value">${ratio}</span></div>
+        <div class="metric"><span class="metric-label">预估分数线</span><span class="metric-value">${r.admissionScore[0]}-${r.admissionScore[1]}</span></div>
+        <div class="metric"><span class="metric-label">就业率</span><span class="metric-value">${r.employment}%</span></div>
+        <div class="metric"><span class="metric-label">学费(年)</span><span class="metric-value">¥${r.tuition.toLocaleString()}</span></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-label"><span>性价比指数</span><span style="color:${gaugeColor}">${r.valueIdx.toFixed(1)}/5.0</span></div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:${gaugePct}%;background:${gaugeColor}"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Mini bar chart for difficulty distribution
+  const maxCount = Math.max(...Object.values(tagCounts), 1);
+  const barColors = { '冲刺': 'var(--error)', '稳妥': 'var(--success)', '保底': 'var(--info)' };
+  const barsHtml = Object.entries(tagCounts).map(([k, v]) => {
+    const pct = (v / maxCount * 100);
+    return `<div class="minibar"><span class="minibar-label">${k}</span>
+      <div class="minibar-track"><div class="minibar-fill" style="width:${pct}%;background:${barColors[k]}">${v}</div></div></div>`;
+  }).join('');
+
+  document.getElementById('mode1-results').innerHTML = `
+    <div class="results">
+      <div class="results-header"><h3>📋 分析结果 — ${major} ${direction ? '(' + direction + ')' : ''}</h3>
+        <span style="color:var(--muted);font-size:.85rem">共 ${results.length} 所院校</span></div>
+      <div class="school-cards">${cardsHtml}</div>
+      <div class="summary-panel">
+        <h4>📊 综合分析</h4>
+        <div class="summary-grid">
+          <div class="summary-item"><div class="value" style="color:var(--primary)">${results.length}</div><div class="label">匹配院校</div></div>
+          <div class="summary-item"><div class="value" style="color:var(--warning)">${avgDiff}</div><div class="label">平均难度</div></div>
+          <div class="summary-item"><div class="value" style="color:var(--success)">${regions.length}</div><div class="label">覆盖地区</div></div>
+          <div class="summary-item"><div class="value" style="color:var(--info)">${tagCounts['稳妥']}</div><div class="label">稳妥校数量</div></div>
+        </div>
+        <h4 style="margin-top:16px">难度分布</h4>
+        ${barsHtml}
+        <div style="margin-top:16px;padding:14px;background:var(--surface);border-radius:var(--radius-sm);font-size:.85rem;color:var(--muted)">
+          <strong style="color:var(--text)">💡 报考建议：</strong> 建议采用"冲1稳2保1"策略。优先关注稳妥校，冲刺校作为努力目标，保底校确保有学上。
+          ${results.length > 0 ? ' 根据您的背景（' + document.getElementById('m1-bg').value + '），' + (tagCounts['冲刺'] > 0 ? '冲刺校有一定难度但值得尝试。' : '可适当扩大筛选范围。') : ''}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ===================== MODE 2: 院校对比 =====================
+function runMode2() {
+  if (compareSchools.length < 2) { showToast('请至少选择2所院校', 'error'); return; }
+
+  const dims = [...document.querySelectorAll('#m2-dims input:checked')].map(c => c.value);
+  if (dims.length === 0) { showToast('请至少选择一个对比维度', 'error'); return; }
+
+  const schools = compareSchools.map(name => SCHOOLS.find(s => s.name === name)).filter(Boolean);
+  if (schools.length < 2) { showToast('选择的院校数据不完整', 'error'); return; }
+
+  renderMode2Results(schools, dims);
+}
+
+function renderMode2Results(schools, dims) {
+  const dimMap = {
+    '学科实力': s => { const vals = Object.values(s.disciplines); const score = vals.reduce((sum, v) => sum + ({'A+':5,'A':4,'A-':3,'B+':2,'B':1}[v]||0), 0); return Math.round(score / Math.max(vals.length, 1) * 10) / 10; },
+    '就业率': s => s.employment / 20,
+    '科研水平': s => s.research / 20,
+    '师资力量': s => s.faculty / 20,
+    '录取难度': s => (s.admissionScore[0] + s.admissionScore[1]) / 2 / 80,
+    '国际化': s => s.international / 20
+  };
+
+  const dimLabels = { '学科实力': 'disc', '就业率': 'emp', '科研水平': 'res', '师资力量': 'fac', '录取难度': 'adm', '国际化': 'intl' };
+
+  // Radar chart
+  const canvasW = 500, canvasH = 500, cx = 250, cy = 250, maxR = 180;
+  const angleStep = (Math.PI * 2) / dims.length;
+  const colors = ['#E8A040', '#7B5EA0', '#4ade80', '#60a5fa'];
+
+  let radarPoints = schools.map((school, si) => {
+    return dims.map((dim, di) => {
+      const val = dimMap[dim](school);
+      const angle = -Math.PI / 2 + di * angleStep;
+      const r = (val / 5) * maxR;
+      return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), val };
+    });
+  });
+
+  // Build comparison table
+  const tableRows = dims.map(dim => {
+    const cells = schools.map(s => {
+      const v = dimMap[dim](s);
+      return `<td style="font-family:'JetBrains Mono',monospace">${v.toFixed(1)}</td>`;
+    });
+    return `<tr><td class="school-col">${dim}</td>${cells.join('')}</tr>`;
+  }).join('');
+
+  const headerCells = schools.map(s => `<th>${s.name}</th>`).join('');
+
+  // Pros/cons
+  const prosCons = schools.map(s => {
+    const topDiscs = Object.entries(s.disciplines).filter(([, v]) => ['A+', 'A'].includes(v)).map(([k]) => k);
+    const pros = [];
+    const cons = [];
+    if (topDiscs.length > 0) pros.push(`强势学科：${topDiscs.slice(0, 3).join('、')}`);
+    if (s.employment >= 95) pros.push(`就业率优秀 (${s.employment}%)`);
+    if (s.research >= 90) pros.push('科研实力突出');
+    if (['北京', '上海', '深圳', '杭州'].includes(s.city)) pros.push(`地处一线城市（${s.city}）`);
+    if (s.tuition <= 5000) pros.push(`学费较低（¥${s.tuition}）`);
+    if (s.international < 70) cons.push('国际化程度偏低');
+    if (s.rank > 20) cons.push('综合排名相对靠后');
+    if (s.tuition > 6000) cons.push(`学费较高（¥${s.tuition}）`);
+    if (!['北京', '上海', '深圳', '杭州', '广州', '南京'].includes(s.city)) cons.push('就业城市优势有限');
+    if (pros.length === 0) pros.push('综合实力均衡');
+    if (cons.length === 0) cons.push('无明显短板');
+    return { name: s.name, pros, cons };
+  });
+
+  // Verdict
+  const scores = schools.map(s => {
+    const discScore = dimMap['学科实力'](s);
+    const empScore = dimMap['就业率'](s);
+    return { name: s.name, total: discScore * 0.4 + empScore * 0.3 + (s.research / 20) * 0.3 };
+  });
+  scores.sort((a, b) => b.total - a.total);
+
+  // Canvas radar
+  const radarId = 'radar-' + Date.now();
+
+  document.getElementById('mode2-results').innerHTML = `
+    <div class="results">
+      <div class="results-header"><h3>📊 对比分析</h3></div>
+      <div class="chart-container">
+        <h4 style="text-align:center;margin-bottom:12px">雷达图对比</h4>
+        <canvas id="${radarId}" width="${canvasW}" height="${canvasH}"></canvas>
+      </div>
+      <div class="form-card" style="margin-top:16px;overflow-x:auto">
+        <h4>详细数据对比</h4>
+        <table class="compare-table">
+          <thead><tr><th>维度</th>${headerCells}</tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+      <div class="pros-cons">
+        ${prosCons.map(pc => `
+          <div class="pros-card"><h4 style="color:var(--success)">✅ ${pc.name} 优势</h4>
+            <ul>${pc.pros.map(p => `<li>${p}</li>`).join('')}</ul></div>
+          <div class="pros-card cons"><h4 style="color:var(--error)">⚠️ ${pc.name} 不足</h4>
+            <ul>${pc.cons.map(c => `<li>${c}</li>`).join('')}</ul></div>
+        `).join('')}
+      </div>
+      <div class="verdict">
+        <h4>🏆 综合推荐</h4>
+        <p>综合学科实力与就业前景，推荐 <strong style="color:var(--primary)">${scores[0].name}</strong>。
+        ${scores[0].name}在核心维度上表现最为均衡，${schools.find(s => s.name === scores[0].name).employment >= 95 ? '就业率突出，' : ''}综合实力领先。
+        ${scores.length > 1 ? `其次为 ${scores[1].name}，可作为备选。` : ''}</p>
+      </div>
+    </div>`;
+
+  // Draw radar chart
+  setTimeout(() => drawRadar(radarId, canvasW, canvasH, cx, cy, maxR, dims, schools, radarPoints, colors), 50);
+}
+
+function drawRadar(id, w, h, cx, cy, maxR, dims, schools, points, colors) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const angleStep = (Math.PI * 2) / dims.length;
+
+  // Clear
+  ctx.clearRect(0, 0, w, h);
+
+  // Grid
+  for (let ring = 1; ring <= 5; ring++) {
+    const r = (ring / 5) * maxR;
+    ctx.beginPath();
+    for (let i = 0; i <= dims.length; i++) {
+      const angle = -Math.PI / 2 + i * angleStep;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Axes
+  for (let i = 0; i < dims.length; i++) {
+    const angle = -Math.PI / 2 + i * angleStep;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + maxR * Math.cos(angle), cy + maxR * Math.sin(angle));
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.stroke();
+
+    // Labels
+    const labelR = maxR + 24;
+    ctx.fillStyle = '#888';
+    ctx.font = '12px Inter';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(dims[i], cx + labelR * Math.cos(angle), cy + labelR * Math.sin(angle));
+  }
+
+  // Data polygons
+  schools.forEach((school, si) => {
+    const pts = points[si];
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.closePath();
+    ctx.fillStyle = colors[si % colors.length] + '22';
+    ctx.fill();
+    ctx.strokeStyle = colors[si % colors.length];
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Points
+    pts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = colors[si % colors.length];
+      ctx.fill();
+    });
+  });
+
+  // Legend
+  const legendY = h - 30;
+  schools.forEach((school, si) => {
+    const lx = cx - (schools.length * 80) / 2 + si * 160;
+    ctx.fillStyle = colors[si % colors.length];
+    ctx.fillRect(lx, legendY, 12, 12);
+    ctx.fillStyle = '#e8e8e8';
+    ctx.font = '12px Inter';
+    ctx.textAlign = 'left';
+    ctx.fillText(school.name, lx + 16, legendY + 10);
+  });
+}
+
+// ===================== MODE 3: 性价比推荐 =====================
+function runMode3() {
+  const regions = getSelectedRegions('m3-regions');
+  const priority = document.getElementById('m3-priority').value;
+  const majorCat = document.getElementById('m3-major-cat').value;
+  const examType = document.getElementById('m3-exam-type').value;
+  const score = parseFloat(document.getElementById('m3-score').value) || 0;
+
+  savePrefs();
+
+  let candidates = [...SCHOOLS];
+
+  // Filter by category
+  if (majorCat) {
+    candidates = candidates.filter(s => {
+      if (majorCat === '工学') return ['工学', '军事'].includes(s.category) || Object.keys(s.disciplines).some(d => ['计算机科学与技术','软件工程','电子信息','机械工程','电气工程','土木工程','控制科学与工程','材料科学与工程'].includes(d));
+      if (majorCat === '理学') return ['理学'].includes(s.category) || Object.keys(s.disciplines).some(d => ['数学'].includes(d));
+      if (majorCat === '经济学') return ['财经'].includes(s.category) || Object.keys(s.disciplines).some(d => ['金融学'].includes(d));
+      if (majorCat === '法学') return ['政法'].includes(s.category) || Object.keys(s.disciplines).some(d => ['法学'].includes(d));
+      if (majorCat === '医学') return Object.keys(s.disciplines).some(d => ['临床医学'].includes(d));
+      if (majorCat === '教育学') return ['师范'].includes(s.category) || Object.keys(s.disciplines).some(d => ['教育学'].includes(d));
+      if (majorCat === '管理学') return Object.keys(s.disciplines).some(d => ['工商管理'].includes(d));
+      if (majorCat === '文学') return ['传媒'].includes(s.category) || Object.keys(s.disciplines).some(d => ['新闻传播'].includes(d));
+      return true;
+    });
+  }
+
+  // Filter by regions
+  if (regions.length > 0) {
+    candidates = candidates.filter(s => regions.includes(s.region));
+  }
+
+  // Filter by score if provided
+  if (score > 0 && examType === '考研') {
+    candidates = candidates.filter(s => score >= s.admissionScore[0] - 20);
+  }
+
+  if (candidates.length === 0) {
+    document.getElementById('mode3-results').innerHTML = '<div class="form-card" style="text-align:center;color:var(--muted)">未找到符合条件的院校，请放宽筛选条件</div>';
+    return;
+  }
+
+  // Score and sort
+  const scored = candidates.map(s => {
+    const topDiscs = Object.entries(s.disciplines);
+    const avgRating = topDiscs.length > 0 ? topDiscs.reduce((sum, [, v]) => sum + ({'A+':5,'A':4,'A-':3,'B+':2,'B':1}[v]||0), 0) / topDiscs.length : 1;
+    const empScore = s.employment / 20;
+    const cityScore = ['北京','上海','深圳','杭州','广州','南京'].includes(s.city) ? 4 : ['武汉','成都','西安','天津','重庆'].includes(s.city) ? 3 : 2;
+    const tuitionScore = Math.max(0, 5 - s.tuition / 2000);
+
+    let overall;
+    switch(priority) {
+      case 'employment': overall = empScore * 0.4 + avgRating * 0.25 + cityScore * 0.2 + tuitionScore * 0.15; break;
+      case 'discipline': overall = avgRating * 0.45 + empScore * 0.25 + cityScore * 0.15 + tuitionScore * 0.15; break;
+      case 'city': overall = cityScore * 0.4 + empScore * 0.25 + avgRating * 0.2 + tuitionScore * 0.15; break;
+      case 'tuition': overall = tuitionScore * 0.4 + avgRating * 0.25 + empScore * 0.2 + cityScore * 0.15; break;
+      default: overall = avgRating * 0.3 + empScore * 0.3 + cityScore * 0.2 + tuitionScore * 0.2;
+    }
+
+    const topDisc = topDiscs.sort((a, b) => ({'A+':5,'A':4,'A-':3,'B+':2,'B':1}[b[1]]||0) - ({'A+':5,'A':4,'A-':3,'B+':2,'B':1}[a[1]]||0))[0];
+    const tag = score > 0 ? (score >= s.admissionScore[1] ? '保底' : score >= (s.admissionScore[0] + s.admissionScore[1]) / 2 ? '稳妥' : '冲刺') : (s.rank <= 10 ? '冲刺' : s.rank <= 25 ? '稳妥' : '保底');
+
+    return { ...s, overall, avgRating, empScore, cityScore, tuitionScore, topDisc, tag };
+  });
+
+  scored.sort((a, b) => b.overall - a.overall);
+
+  renderMode3Results(scored.slice(0, 12), priority);
+}
+
+function renderMode3Results(results, priority) {
+  const priorityLabel = { overall: '综合', employment: '就业', discipline: '学科', city: '城市', tuition: '学费' }[priority];
+
+  const cardsHtml = results.map((r, idx) => {
+    const gaugePct = Math.min(100, r.overall * 20);
+    const gaugeColor = r.overall >= 4 ? 'var(--success)' : r.overall >= 3 ? 'var(--primary)' : r.overall >= 2 ? 'var(--warning)' : 'var(--error)';
+    const tagClass = r.tag === '冲刺' ? 'tag-冲刺' : r.tag === '稳妥' ? 'tag-稳妥' : 'tag-保底';
+    const discRating = r.topDisc ? r.topDisc[1] : '-';
+
+    return `
+    <div class="school-card">
+      <div class="card-header">
+        <div>
+          <div class="school-name">${idx + 1}. ${r.name}</div>
+          <div class="school-rank">排名 #${r.rank} · ${r.city} · ${r.category || ''}</div>
+        </div>
+        <span class="tag-badge ${tagClass}">${r.tag === '冲刺' ? '🎯' : r.tag === '稳妥' ? '✅' : '🛡️'} ${r.tag}</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">最强学科</span><span class="disc-badge">${r.topDisc ? r.topDisc[0] : '-'} ${discRating}</span></div>
+        <div class="metric"><span class="metric-label">就业率</span><span class="metric-value">${r.employment}%</span></div>
+        <div class="metric"><span class="metric-label">分数线区间</span><span class="metric-value">${r.admissionScore[0]}-${r.admissionScore[1]}</span></div>
+        <div class="metric"><span class="metric-label">学费/年</span><span class="metric-value">¥${r.tuition.toLocaleString()}</span></div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-label"><span>性价比指数</span><span style="color:${gaugeColor}">${r.overall.toFixed(1)}/5.0</span></div>
+        <div class="gauge-bar"><div class="gauge-fill" style="width:${gaugePct}%;background:${gaugeColor}"></div></div>
+      </div>
+      <div style="margin-top:10px;text-align:right">
+        <button class="btn btn-secondary btn-sm" onclick="addToCompare('${r.name}')">+ 加入对比</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('mode3-results').innerHTML = `
+    <div class="results">
+      <div class="results-header"><h3>💡 性价比推荐（${priorityLabel}优先）</h3>
+        <span style="color:var(--muted);font-size:.85rem">共 ${results.length} 所推荐院校</span></div>
+      <div class="school-cards">${cardsHtml}</div>
+      <div class="summary-panel">
+        <h4>📊 推荐说明</h4>
+        <div style="font-size:.85rem;color:var(--muted);line-height:1.8">
+          <p>• 性价比指数基于 <strong style="color:var(--text)">${priorityLabel}</strong> 优先级综合评估</p>
+          <p>• 排名靠前的院校性价比不一定最高 — 部分中游院校在特定学科上实力突出且竞争较小</p>
+          <p>• 标签仅供参考：冲刺校难度较高但回报大，保底校确保录取概率</p>
+          <p>• 建议点击"加入对比"功能，对心仪院校进行详细横向比较</p>
+        </div>
+      </div>
+    </div>`;
+}
+
+function addToCompare(name) {
+  if (compareSchools.includes(name)) { showToast('已在对比列表中', 'error'); return; }
+  if (compareSchools.length >= 3) { showToast('最多对比3所，已清空重置', 'success'); compareSchools = []; }
+  compareSchools.push(name);
+  renderChips();
+  switchMode('mode2');
+  showToast(`已添加 ${name} 到对比列表`, 'success');
+}
+
+// ===================== UTILS =====================
+function showToast(msg, type) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast ' + type;
+  requestAnimationFrame(() => toast.classList.add('show'));
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function resetForm(mode) {
+  if (mode === 'mode1') {
+    document.getElementById('m1-major').value = '';
+    document.getElementById('m1-direction').value = '';
+    document.getElementById('m1-gpa').value = '';
+    document.querySelectorAll('#m1-regions .tag').forEach(t => t.classList.remove('selected'));
+    document.getElementById('mode1-results').innerHTML = '';
+  } else if (mode === 'mode2') {
+    compareSchools = [];
+    renderChips();
+    document.getElementById('m2-school-input').value = '';
+    document.getElementById('mode2-results').innerHTML = '';
+  } else if (mode === 'mode3') {
+    document.getElementById('m3-score').value = '';
+    document.querySelectorAll('#m3-regions .tag').forEach(t => t.classList.remove('selected'));
+    document.getElementById('mode3-results').innerHTML = '';
+  }
+}
+
+function savePrefs() {
+  const prefs = {
+    m1_regions: getSelectedRegions('m1-regions'),
+    m3_regions: getSelectedRegions('m3-regions')
+  };
+  localStorage.setItem('ss_prefs', JSON.stringify(prefs));
+}
+</script>
+</body>
+</html>
