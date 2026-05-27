@@ -30,7 +30,7 @@
 
 - **100% 兼容** — 完整包含 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的所有数据和能力
 - **🔬 学术猎头（NEW）** — 13 个 AI/CS 顶会论文扫描 + 作者学术画像 + 15 渠道一键找人 + 候选人跟进管理
-- **🖥️ HTML 数据看板（NEW）** — 5 个独立 HTML 页面，深色主题 + 毛玻璃卡片 + 金色主色调，双击即用
+- **🖥️ HTML 数据看板** — 高校信息检索 + 学术猎头两个在线看板，深色主题 + 毛玻璃卡片，[在线体验](https://mrlmrmml.github.io/university-insight/)
 - **人才排名** — 基于企业内部数据的结果导向高校排名
 - **JD 解析** — 自然语言输入，自动解析岗位需求
 - **多维指标** — 6 个一级指标，覆盖专业能力、AI 能力、潜力等
@@ -62,6 +62,8 @@ cd ~/.opencode/skills/university-insight && git pull
 | 💼 **校招助手** | HR 专用（目标校筛选/校招策略/ROI估算） | 开箱即用 |
 | 🏆 **人才排名** | 人才分析（人才画像/匹配度/结果导向排名） | 需导入数据 |
 | 🔬 **学术猎头** | 学术人才（顶会扫描/作者画像/15渠道找人/候选人管理） | API 驱动 |
+
+在线看板：[mrlmrmml.github.io/university-insight](https://mrlmrmml.github.io/university-insight/)
 
 ---
 
@@ -136,25 +138,17 @@ cd ~/.opencode/skills/university-insight && git pull
 
 ## 🖥️ HTML 数据看板
 
-每个 Skill 都配有独立的 HTML 数据看板，下载后双击即可在浏览器中打开：
+**🔗 在线体验：[mrlmrmml.github.io/university-insight](https://mrlmrmml.github.io/university-insight/)**
 
-| 看板 | 文件 | 功能亮点 |
-|------|------|----------|
-| 🏛️ 高校信息检索 | `docs/pages/university-search.html` | 高校搜索/多维筛选/卡片表格对比三视图/详情模态框 |
-| 📚 择校分析 | `docs/pages/school-selection.html` | 考研择校向导/院校对比雷达图/性价比推荐 |
-| 💼 校招助手 | `docs/pages/campus-recruitment.html` | 三梯队目标校/6章策略报告/招聘漏斗/毕业生流向 |
-| 🏆 人才排名 | `docs/pages/talent-ranking.html` | 拖拽导入数据/排名仪表盘/JD匹配分析 |
-| 🔬 学术猎头 | `docs/pages/academic-headhunter.html` | 13顶会扫描/作者信号卡/15渠道广播/候选人管理 |
-| 📊 总入口 | `docs/pages/index.html` | 五页导航入口 |
+| 看板 | 功能亮点 |
+|------|----------|
+| 🏛️ **高校信息检索** | 337 所高校搜索/两级国家地区筛选/软科+QS 双排名/卡片表格对比视图/详情模态框 |
+| 🔬 **学术猎头** | 13 个顶会扫描(2018-2026)/作者学术画像(DBLP+S2)/15 渠道广播找人/候选人管理 |
+| 📊 **总入口** | 导航首页 |
 
-**设计特点**：深色主题 + 毛玻璃卡片 + 金色主色调(#E8A040) + 响应式布局 + 键盘可访问
+择校分析、校招助手、人才排名仅支持作为 Skill 使用（无独立 HTML 页面）。
 
-```bash
-# 快速打开
-open docs/pages/index.html          # macOS
-xdg-open docs/pages/index.html      # Linux
-start docs/pages/index.html         # Windows
-```
+**设计特点**：深色主题 + 毛玻璃卡片 + 银蓝主色调 + 响应式布局 + 键盘可访问
 
 ---
 
@@ -324,12 +318,10 @@ university-insight/
 │
 └── docs/
     └── pages/                        # HTML 数据看板
-        ├── index.html                # 五页导航入口
+        ├── index.html                # 导航入口
         ├── university-search.html    # 🏛️ 高校信息检索
-        ├── school-selection.html     # 📚 择校分析
-        ├── campus-recruitment.html   # 💼 校招助手
-        ├── talent-ranking.html       # 🏆 人才排名
-        └── academic-headhunter.html  # 🔬 学术猎头
+        ├── academic-headhunter.html  # 🔬 学术猎头
+        └── data/                     # 内嵌数据
 ```
 
 ---
