@@ -569,17 +569,23 @@ function onCountryChange() {
 }
 function applyFilters() {
   const q = document.getElementById('searchInput').value.toLowerCase().trim();
-  
+  const country = document.getElementById('filterCountry').value;
+  const regionEl = document.getElementById('filterRegion');
+  const region = regionEl ? regionEl.value : '';
   const level = document.getElementById('filterLevel').value;
-  // disc filter removed
   const maxRank = parseInt(document.getElementById('rankSlider').value);
   const sort = document.getElementById('sortSelect').value;
 
-  localStorage.setItem('uni_filters', JSON.stringify({ search: q, region, level }));
+  localStorage.setItem('uni_filters', JSON.stringify({ search: q, country, region, level }));
 
   filteredResults = allUniversities.filter(u => {
     if (q && !u.name.toLowerCase().includes(q) && !u.en.toLowerCase().includes(q) && !u.city.includes(q)) return false;
-    if (region && u.region !== region) return false;
+    if (country === '中国') {
+      if (u.isInternational) return false;
+      if (region && u.region !== region) return false;
+    } else if (country) {
+      if (!u.isInternational || (u.country !== country && u.region !== country)) return false;
+    }
     if (level && !u.level.includes(level)) return false;
     if (u.ranking && u.ranking > maxRank) return false;
     if (activeTags.size > 0 && u.tags) {
