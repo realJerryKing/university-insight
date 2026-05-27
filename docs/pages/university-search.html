@@ -39,6 +39,18 @@
   --surface: rgba(255,255,255,0.03);
   --sidebar-w: 250px;
   --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+
+  --muted: #6b7280;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --glass-border: rgba(255,255,255,0.1);
+  --font-body: 'Inter','Noto Sans SC',-apple-system,sans-serif;
+  --font-heading: 'Noto Serif SC','Inter',serif;
+  --font-mono: 'JetBrains Mono',monospace;
+  --glass: rgba(255,255,255,0.05);
+  --surface: rgba(255,255,255,0.03);
+  --sidebar-w: 250px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
 }
 html{font-size: 16px;scroll-behavior:smooth}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
@@ -49,27 +61,8 @@ input,select{font-family:inherit;outline:none}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px}
 
-/* Sidebar */
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(10,10,15,0.95);
-  backdrop-filter:blur(20px);border-right:1px solid var(--border);z-index:100;
-  display:flex;flex-direction:column;transition:transform var(--transition)}
-.sidebar.collapsed{transform:translateX(calc(-1 * var(--sidebar-w)))}
-.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
-.sidebar-header h2{font-family:var(--font-heading);font-size:1.2rem;color:var(--primary)}
-.sidebar-header p{font-size:0.75rem;color:var(--muted);margin-top:4px}
-.sidebar-nav{flex:1;padding:12px 0;overflow-y:auto}
-.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px 20px;color:var(--muted);
-  font-size:0.9rem;transition:all var(--transition);border-left:3px solid transparent}
-.sidebar-nav a:hover{color:var(--text);background:var(--surface)}
-.sidebar-nav a.active{color:var(--primary);background:rgba(232,160,64,0.08);border-left-color:var(--primary)}
-.sidebar-nav a .icon{font-size:1.1rem;width:24px;text-align:center}
-.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);font-size:0.7rem;color:var(--muted)}
-.collapse-btn{position:fixed;left:var(--sidebar-w);top:16px;z-index:101;
-  width:28px;height:28px;background:var(--glass);border:1px solid var(--border);
-  border-radius:6px;color:var(--muted);font-size:0.8rem;display:flex;align-items:center;
-  justify-content:center;transition:all var(--transition);backdrop-filter:blur(10px)}
-.collapse-btn:hover{color:var(--primary);border-color:var(--primary)}
-.sidebar.collapsed~.collapse-btn{left:0}
+
+
 .main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
 .sidebar.collapsed~.main{margin-left:0}
 
@@ -102,7 +95,7 @@ input,select{font-family:inherit;outline:none}
 .search-input input{width:100%;padding:10px 16px 10px 40px;background:var(--glass);
   border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:0.95rem}
 .search-input{position:relative}
-.search-input::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+h%;transform:translateY(-50%);
   font-size:1rem;z-index:1}
 .range-group{min-width:200px}
 .range-group input[type=range]{width:100%;accent-color:var(--primary)}
@@ -260,11 +253,9 @@ tr:hover td{background:var(--surface)}
   .filter-panel,.toolbar,.cards-grid,.table-wrap,.compare-view{padding-left:20px;padding-right:20px}
   .cards-grid{grid-template-columns:1fr}
   .detail-grid{grid-template-columns:1fr}
-  .mobile-menu-btn{display:flex!important}
+  
 }
-.mobile-menu-btn{display:none;position:fixed;top:12px;left:12px;z-index:102;
-  width:36px;height:36px;background:var(--glass);border:1px solid var(--border);border-radius:8px;
-  color:var(--text);font-size:1.2rem;align-items:center;justify-content:center}
+
 
 /* Print */
 @media print{
@@ -275,16 +266,38 @@ tr:hover td{background:var(--surface)}
   .uni-card{break-inside:avoid;margin-bottom:12px;border:1px solid #ccc}
   body{background:#fff;color:#000}
 }
+
+select option{background:#1a1a24;color:#e8e8e8;}
+select{background:rgba(255,255,255,0.05)!important;}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+.collapse-btn{position:fixed;top:50%;z-index:101;width:24px;height:56px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:0 8px 8px 0;color:var(--muted);font-size:0.7rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition);transform:translateY(-50%);left:var(--sidebar-w)}
+.collapse-btn:hover{color:var(--primary);border-color:var(--primary)}
+.sidebar.collapsed~.collapse-btn{left:0}
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+.mobile-menu-btn{display:none;position:fixed;top:14px;left:14px;z-index:150;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:1.1rem;cursor:pointer}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.mobile-open{transform:translateX(0)}.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}.mobile-menu-btn{display:block}}
 </style>
 </head>
 <body>
-
 <button class="mobile-menu-btn" onclick="toggleMobile()" aria-label="菜单">☰</button>
-
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <a href="index.html" style="text-decoration:none;color:inherit;display:block"><h2>🎓 University Insight</h2>
-    <p>高校智能分析平台</p></a>
+    <a href="index.html" style="text-decoration:none;color:inherit;display:block">
+      <h2>🎓 University Insight</h2>
+      <p>高校智能分析平台</p>
+    </a>
   </div>
   <nav class="sidebar-nav">
     <a href="index.html"><span class="icon">🏠</span>首页</a>
@@ -294,10 +307,10 @@ tr:hover td{background:var(--surface)}
     <a href="talent-ranking.html"><span class="icon">🏆</span>人才排名</a>
     <a href="academic-headhunter.html"><span class="icon">🔬</span>学术猎头</a>
   </nav>
-  <div class="sidebar-footer">University Insight Suite v1.0<br>数据更新：2025</div>
+  <div class="sidebar-footer">University Insight Suite</div>
 </aside>
-
 <button class="collapse-btn" id="collapseBtn" onclick="toggleSidebar()" aria-label="收起侧栏">◀</button>
+
 
 <main class="main" id="main">
   <!-- Hero -->
@@ -665,7 +678,7 @@ function updateComparison() {
   const dims = ['学科实力','就业质量','科研水平','师资力量','国际化'];
   const getScores = u => {
     const intlScore = u.isIntl ? 90 : (u.qs ? Math.max(10, 100 - u.qs/5) : 30);
-    const researchScore = u.research经费 ? Math.min(95, u.research经费/2 + 20) : 50;
+    const researchScore = (u.researchFunding||u.research经费||0) ? Math.min(95, (u.researchFunding||u.research经费||0)/2 + 20) : 50;
     const facultyScore = u.academicians ? Math.min(95, u.academicians * 1.2 + 10) : 60;
     const empScore = u.employment || 90;
     const subScore = u.aplus ? Math.min(95, u.aplus * 3 + 30) : 50;
@@ -754,7 +767,7 @@ function switchTab(tab, btn) {
       ${u.salary ? miniBar('薪资指数', Math.min(100,u.salary/150), 100, 'var(--primary)') : ''}
     </div>`,
     research: `<div class="detail-grid">
-      ${detail('科研经费', u.research经费 ? u.research经费+'亿' : '-')}
+      ${detail('科研经费', (u.researchFunding||u.research经费||0) ? (u.researchFunding||u.research经费||0)+'亿' : '-')}
       ${detail('重点实验室', u.lab||'-')}
       ${detail('院士数', u.academicians||'-', 'mono')}
     </div>`,
@@ -810,6 +823,30 @@ document.addEventListener('DOMContentLoaded', () => {
     sb.classList.add('collapsed');
     if (btn) btn.textContent = '▶';
   }
-});</script>
+});
+// === SIDEBAR TOGGLE ===
+function toggleSidebar(){
+  var sb=document.getElementById('sidebar');
+  var btn=document.getElementById('collapseBtn');
+  if(!sb)return;
+  sb.classList.toggle('collapsed');
+  if(btn)btn.textContent=sb.classList.contains('collapsed')?'▶':'◀';
+  try{localStorage.setItem('sidebar_collapsed',sb.classList.contains('collapsed'))}catch(e){}
+}
+function toggleMobile(){
+  var sb=document.getElementById('sidebar');
+  if(sb)sb.classList.toggle('mobile-open');
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(localStorage.getItem('sidebar_collapsed')==='true'){
+      var sb=document.getElementById('sidebar');
+      var btn=document.getElementById('collapseBtn');
+      if(sb&&!sb.classList.contains('collapsed')){sb.classList.add('collapsed');if(btn)btn.textContent='▶';}
+    }
+  }catch(e){}
+});
+// === END SIDEBAR TOGGLE ===
+</script>
 </body>
 </html>

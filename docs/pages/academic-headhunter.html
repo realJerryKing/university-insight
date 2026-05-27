@@ -38,6 +38,18 @@
   --surface: rgba(255,255,255,0.03);
   --sidebar-w: 250px;
   --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+
+  --muted: #6b7280;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --glass-border: rgba(255,255,255,0.1);
+  --font-body: 'Inter','Noto Sans SC',-apple-system,sans-serif;
+  --font-heading: 'Noto Serif SC','Inter',serif;
+  --font-mono: 'JetBrains Mono',monospace;
+  --glass: rgba(255,255,255,0.05);
+  --surface: rgba(255,255,255,0.03);
+  --sidebar-w: 250px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size: 16px;scroll-behavior:smooth}
@@ -47,16 +59,7 @@ body{background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans SC',s
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.15);border-radius:3px}
 ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.25)}
 
-/* Sidebar */
-.sidebar{position:fixed;left:0;top:0;width:var(--sidebar-w);height:100vh;background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform .3s}
-.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
-.sidebar-header h1{font-family:'Noto Serif SC',serif;font-size:1.15rem;color:var(--primary);font-weight:700;letter-spacing:1px}
-.sidebar-header p{font-size:.7rem;color:var(--muted);margin-top:4px}
-.sidebar-nav{flex:1;padding:12px 10px;overflow-y:auto}
-.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-size:.85rem;transition:all .2s;margin-bottom:2px}
-.sidebar-nav a:hover{background:var(--glass);color:var(--text)}
-.sidebar-nav a.active{background:rgba(232,160,64,0.12);color:var(--primary);font-weight:600}
-.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border);font-size:.65rem;color:var(--muted);text-align:center}
+
 
 /* Main */
 .main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;padding:0}
@@ -199,36 +202,60 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .top-3 .circle-name{color:var(--primary)}
 
 /* Responsive */
-@media(max-width:900px){
-  .sidebar{transform:translateX(-100%)}
-  .sidebar.open{transform:translateX(0)}
+
   .main{margin-left:0}
   .hero,.tabs,.tab-content{padding-left:20px;padding-right:20px}
   .channel-grid{grid-template-columns:repeat(3,1fr)}
   .dash-cards{grid-template-columns:repeat(2,1fr)}
   .conf-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
 }
+
+select option{background:#1a1a24;color:#e8e8e8;}
+select{background:rgba(255,255,255,0.05)!important;}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+.collapse-btn{position:fixed;top:50%;z-index:101;width:24px;height:56px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:0 8px 8px 0;color:var(--muted);font-size:0.7rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition);transform:translateY(-50%);left:var(--sidebar-w)}
+.collapse-btn:hover{color:var(--primary);border-color:var(--primary)}
+.sidebar.collapsed~.collapse-btn{left:0}
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+.mobile-menu-btn{display:none;position:fixed;top:14px;left:14px;z-index:150;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:1.1rem;cursor:pointer}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.mobile-open{transform:translateX(0)}.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}.mobile-menu-btn{display:block}}
 </style>
 </head>
 <body>
-
-<!-- Sidebar -->
+<button class="mobile-menu-btn" onclick="toggleMobile()" aria-label="菜单">☰</button>
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <h1>University Insight</h1>
-    <p>学术人才发现平台</p>
+    <a href="index.html" style="text-decoration:none;color:inherit;display:block">
+      <h2>🎓 University Insight</h2>
+      <p>高校智能分析平台</p>
+    </a>
   </div>
   <nav class="sidebar-nav">
     <a href="index.html"><span class="icon">🏠</span>首页</a>
-    <a href="university-search.html">🏛️ 高校信息检索</a>
-    <a href="school-selection.html">📚 择校分析</a>
-    <a href="campus-recruitment.html">💼 校招助手</a>
-    <a href="talent-ranking.html">🏆 人才排名</a>
-    <a href="academic-headhunter.html" class="active">🔬 学术猎头</a>
+    <a href="university-search.html"><span class="icon">🏛️</span>高校信息检索</a>
+    <a href="school-selection.html"><span class="icon">📚</span>择校分析</a>
+    <a href="campus-recruitment.html"><span class="icon">💼</span>校招助手</a>
+    <a href="talent-ranking.html"><span class="icon">🏆</span>人才排名</a>
+    <a href="academic-headhunter.html" class="active"><span class="icon">🔬</span>学术猎头</a>
   </nav>
-  <div class="sidebar-footer">University Insight Suite © 2026</div>
+  <div class="sidebar-footer">University Insight Suite</div>
 </aside>
+<button class="collapse-btn" id="collapseBtn" onclick="toggleSidebar()" aria-label="收起侧栏">◀</button>
 
+
+<!-- Sidebar -->
 <!-- Main Content -->
 <div class="main">
   <div class="hero">
@@ -1483,6 +1510,30 @@ document.addEventListener('DOMContentLoaded', () => {
     sb.classList.add('collapsed');
     if (btn) btn.textContent = '▶';
   }
-});</script>
+});
+// === SIDEBAR TOGGLE ===
+function toggleSidebar(){
+  var sb=document.getElementById('sidebar');
+  var btn=document.getElementById('collapseBtn');
+  if(!sb)return;
+  sb.classList.toggle('collapsed');
+  if(btn)btn.textContent=sb.classList.contains('collapsed')?'▶':'◀';
+  try{localStorage.setItem('sidebar_collapsed',sb.classList.contains('collapsed'))}catch(e){}
+}
+function toggleMobile(){
+  var sb=document.getElementById('sidebar');
+  if(sb)sb.classList.toggle('mobile-open');
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(localStorage.getItem('sidebar_collapsed')==='true'){
+      var sb=document.getElementById('sidebar');
+      var btn=document.getElementById('collapseBtn');
+      if(sb&&!sb.classList.contains('collapsed')){sb.classList.add('collapsed');if(btn)btn.textContent='▶';}
+    }
+  }catch(e){}
+});
+// === END SIDEBAR TOGGLE ===
+</script>
 </body>
 </html>
