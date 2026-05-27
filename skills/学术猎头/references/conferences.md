@@ -8,7 +8,7 @@
 - 方向：表示学习、大模型、深度学习理论
 - 录用率：~30%（含 Poster/Spotlight/Oral）
 - 每年 4-5 月举办
-- Papercopilot 数据覆盖：2022-2026
+- Papercopilot 数据覆盖：2022-2026；DBLP 历史数据覆盖至 2018
 
 ### ICML
 - 全称：International Conference on Machine Learning
@@ -16,7 +16,7 @@
 - 方向：机器学习理论与应用
 - 录用率：~25%
 - 每年 7 月举办
-- Papercopilot 数据覆盖：2022-2026
+- Papercopilot 数据覆盖：2022-2026；DBLP 历史数据覆盖至 2018
 
 ### NeurIPS
 - 全称：Neural Information Processing Systems
@@ -24,7 +24,7 @@
 - 方向：机器学习、神经科学、优化
 - 录用率：~26%
 - 每年 12 月举办
-- Papercopilot 数据覆盖：2022-2026
+- Papercopilot 数据覆盖：2022-2026；DBLP 历史数据覆盖至 2018
 
 ### AAAI
 - 全称：Association for the Advancement of Artificial Intelligence
@@ -41,7 +41,7 @@
 - 方向：计算机视觉、图像处理
 - 录用率：~25%
 - 每年 6 月举办
-- Papercopilot 数据覆盖：2022-2026
+- Papercopilot 数据覆盖：2022-2026；DBLP 历史数据覆盖至 2018
 
 ### ICCV
 - 全称：International Conference on Computer Vision
