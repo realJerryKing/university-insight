@@ -362,13 +362,7 @@ select{background:rgba(255,255,255,0.05)!important;}
             <option value="">全部</option><option>985</option><option>211</option><option>双一流</option><option>普通本科</option>
           </select>
         </div>
-        <div class="filter-group">
-          <label>学科门类</label>
-          <select id="filterDisc" onchange="applyFilters()">
-            <option value="">全部</option><option>工学</option><option>理学</option><option>医学</option><option>文学</option>
-            <option>管理学</option><option>经济学</option><option>法学</option><option>教育学</option><option>农学</option><option>艺术学</option>
-          </select>
-        </div>
+
         <div class="filter-group range-group">
           <label>排名范围: <span class="range-val" id="rankVal">1 - 250</span></label>
           <input type="range" id="rankSlider" min="1" max="250" value="250" oninput="updateRankLabel();applyFilters()">
@@ -613,10 +607,11 @@ function renderCards() {
     const apPct = ((u.aplus||0)/total*100).toFixed(0);
     const aPct = ((u.a||0)/total*100).toFixed(0);
     const bpPct = ((u.bplus||0)/total*100).toFixed(0);
+    const showEn = u.en && u.en !== u.name;
     return `<div class="uni-card" style="animation-delay:${i*0.03}s" onclick="openDetail(${u.id})" tabindex="0" role="button" aria-label="${u.name}">
       <div class="rank-badge">${u.ranking || 'N/A'}</div>
       <h3>${u.name}</h3>
-      <div class="en-name">${u.en}</div>
+      ${showEn ? `<div class="en-name">${u.en}</div>` : ''}
       <div class="card-tags">${tags}${c9}${intl}</div>
       <div class="card-stats">
         <div class="card-stat">A+学科: <strong>${u.aplus || 0}</strong></div>
@@ -639,7 +634,7 @@ function renderTable() {
     const tags = u.level.map(l => `<span class="tag-${l==='985'?'985':l==='211'?'211':l==='双一流'?'syl':'intl'}">${l}</span>`).join('');
     return `<tr onclick="openDetail(${u.id})" style="cursor:pointer" tabindex="0">
       <td class="td-rank">${u.ranking||'-'}</td>
-      <td class="td-name">${u.name}<br><small style="color:var(--muted);font-weight:400">${u.en}</small></td>
+      <td class="td-name">${u.name}${u.en && u.en !== u.name ? `<br><small style="color:var(--muted);font-weight:400">${u.en}</small>` : ''}</td>
       <td>${u.city}</td>
       <td class="td-tags">${tags}</td>
       <td>${u.aplus||0}</td>
@@ -860,6 +855,25 @@ document.addEventListener('DOMContentLoaded',function(){
   }catch(e){}
 });
 // === END SIDEBAR TOGGLE ===
+
+// === ENRICH INTERNATIONAL TAGS ===
+(function(){
+  if(typeof universities==='undefined')return;
+  var ivy=['哈佛大学','耶鲁大学','普林斯顿大学','哥伦比亚大学','宾夕法尼亚大学','康奈尔大学','布朗大学','达特茅斯学院'];
+  var g5=['牛津大学','剑桥大学','帝国理工学院','伦敦大学学院','伦敦政治经济学院'];
+  var go8=['墨尔本大学','悉尼大学','澳大利亚国立大学','新南威尔士大学','昆士兰大学','莫纳什大学','西澳大学','阿德莱德大学'];
+  var sg=['新加坡国立大学','南洋理工大学'];
+  universities.forEach(function(u){
+    if(ivy.includes(u.name))u.tags.push('常春藤');
+    if(g5.includes(u.name))u.tags.push('G5');
+    if(go8.includes(u.name))u.tags.push('澳洲八校');
+    if(sg.includes(u.name))u.tags.push('新加坡');
+    if(u.name.includes('香港'))u.tags.push('港校');
+    // 确保国际高校至少有国家标签
+    if(u.isInternational&&u.tags.length===0&&u.region)u.tags.push(u.region);
+  });
+})();
+// === END ENRICH ===
 </script>
 </body>
 </html>
