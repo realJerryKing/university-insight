@@ -553,7 +553,7 @@ function resetFilters() {
   document.getElementById('searchInput').value = '';
   document.getElementById('filterRegion').value = '';
   document.getElementById('filterLevel').value = '';
-  document.getElementById('filterDisc').value = '';
+  // disc filter removed
   document.getElementById('rankSlider').value = 250;
   updateRankLabel();
   activeTags.clear();
@@ -564,17 +564,16 @@ function applyFilters() {
   const q = document.getElementById('searchInput').value.toLowerCase().trim();
   const region = document.getElementById('filterRegion').value;
   const level = document.getElementById('filterLevel').value;
-  const disc = document.getElementById('filterDisc').value;
+  // disc filter removed
   const maxRank = parseInt(document.getElementById('rankSlider').value);
   const sort = document.getElementById('sortSelect').value;
 
-  localStorage.setItem('uni_filters', JSON.stringify({ search: q, region, level, disc }));
+  localStorage.setItem('uni_filters', JSON.stringify({ search: q, region, level }));
 
   filteredResults = allUniversities.filter(u => {
     if (q && !u.name.toLowerCase().includes(q) && !u.en.toLowerCase().includes(q) && !u.city.includes(q)) return false;
     if (region && u.region !== region) return false;
     if (level && !u.level.includes(level)) return false;
-    if (disc && u.dominance && !u.dominance.includes(disc)) return false;
     if (u.ranking && u.ranking > maxRank) return false;
     if (activeTags.size > 0 && u.tags) {
       for (const t of activeTags) { if (!u.tags.includes(t)) return false; }
@@ -609,7 +608,7 @@ function renderCards() {
     const bpPct = ((u.bplus||0)/total*100).toFixed(0);
     const showEn = u.en && u.en !== u.name;
     return `<div class="uni-card" style="animation-delay:${i*0.03}s" onclick="openDetail(${u.id})" tabindex="0" role="button" aria-label="${u.name}">
-      <div class="rank-badge">${u.ranking || 'N/A'}</div>
+      <div class="rank-badge">${u.isInternational ? 'QS' : '软科'}#${u.ranking || 'N/A'}</div>
       <h3>${u.name}</h3>
       ${showEn ? `<div class="en-name">${u.en}</div>` : ''}
       <div class="card-tags">${tags}${c9}${intl}</div>
