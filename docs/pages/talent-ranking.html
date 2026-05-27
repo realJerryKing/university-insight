@@ -6,7 +6,31 @@
 <title>人才排名 - University Insight Suite</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400&display=swap');
-:root{--bg:#0a0a0f;--surface:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.08);--primary:#E8A040;--primary-hover:#F2C060;--secondary:#7B5EA0;--text:#e8e8e8;--muted:#888;--border:rgba(255,255,255,0.1);--success:#4ade80;--warning:#fbbf24;--error:#f87171;--info:#60a5fa;--sidebar-w:240px;--radius:12px;--radius-sm:8px;--transition:0.3s cubic-bezier(0.4,0,0.2,1)}
+:root {
+  --bg: #0b0e14;
+  --bg-surface: rgba(255,255,255,0.04);
+  --bg-glass: rgba(255,255,255,0.07);
+  --bg-glass-hover: rgba(255,255,255,0.12);
+  --primary: #F0B429;
+  --primary-glow: rgba(240,180,41,0.15);
+  --primary-hover: #F7C948;
+  --secondary: #7C3AED;
+  --accent-cyan: #22D3EE;
+  --accent-green: #34D399;
+  --accent-pink: #F472B6;
+  --accent-blue: #60A5FA;
+  --text: #f0f0f0;
+  --text-secondary: #a0a8b8;
+  --text-muted: #6b7280;
+  --border: rgba(255,255,255,0.1);
+  --border-glow: rgba(240,180,41,0.25);
+  --danger: #EF4444;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 20px var(--primary-glow);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Inter','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
@@ -26,7 +50,7 @@ a:hover{color:var(--primary-hover)}
 .sidebar-logo{padding:16px 20px 24px;border-bottom:1px solid var(--border);margin-bottom:8px}
 .sidebar-logo h2{font-size:18px;background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .sidebar-logo .sub{font-size:11px;color:var(--muted);margin-top:4px;font-family:'JetBrains Mono',monospace}
-.nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--muted);font-size:14px;cursor:pointer;transition:all var(--transition);border-left:3px solid transparent;position:relative}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--muted);font-size: 16px;cursor:pointer;transition:all var(--transition);border-left:3px solid transparent;position:relative}
 .nav-item:hover{color:var(--text);background:var(--surface)}
 .nav-item.active{color:var(--primary);background:rgba(232,160,64,0.08);border-left-color:var(--primary)}
 .nav-item .icon{font-size:18px;width:24px;text-align:center}
@@ -53,7 +77,7 @@ a:hover{color:var(--primary-hover)}
 .data-banner .banner-icon{font-size:28px}
 .data-banner .banner-text{flex:1}
 .data-banner .banner-text h3{font-size:15px;margin-bottom:2px;font-family:'Inter',sans-serif;font-weight:600}
-.data-banner .banner-text p{font-size:13px;color:var(--muted)}
+.data-banner .banner-text p{font-size: 14px;color:var(--muted)}
 
 /* Sections */
 .section{padding:32px 40px}
@@ -70,19 +94,19 @@ a:hover{color:var(--primary-hover)}
 .drop-zone:hover,.drop-zone.drag-over{border-color:var(--primary);background:rgba(232,160,64,0.06);transform:scale(1.005)}
 .drop-zone .dz-icon{font-size:48px;margin-bottom:12px;opacity:0.7}
 .drop-zone .dz-text{font-size:16px;color:var(--text);margin-bottom:8px}
-.drop-zone .dz-hint{font-size:13px;color:var(--muted)}
+.drop-zone .dz-hint{font-size: 14px;color:var(--muted)}
 .drop-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all var(--transition);font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size: 14px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all var(--transition);font-family:inherit}
 .btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2)}
 .btn-primary{background:rgba(232,160,64,0.15);border-color:rgba(232,160,64,0.3);color:var(--primary)}
 .btn-primary:hover{background:rgba(232,160,64,0.25);border-color:var(--primary)}
-.btn-sm{padding:5px 10px;font-size:12px}
+.btn-sm{padding:5px 10px;font-size: 13px}
 .btn-group{display:flex;gap:8px;flex-wrap:wrap}
 
 /* Tables */
-.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table{width:100%;border-collapse:collapse;font-size: 14px}
 .data-table th{text-align:left;padding:10px 12px;background:rgba(255,255,255,0.04);color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2}
 .data-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle}
 .data-table tr{transition:background var(--transition)}
@@ -105,8 +129,8 @@ a:hover{color:var(--primary-hover)}
 /* Filters */
 .filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
 .filter-group{display:flex;align-items:center;gap:6px}
-.filter-group label{font-size:12px;color:var(--muted);white-space:nowrap}
-select,textarea,input[type="text"],input[type="number"]{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 12px;font-size:13px;font-family:inherit;outline:none;transition:border-color var(--transition)}
+.filter-group label{font-size: 13px;color:var(--muted);white-space:nowrap}
+select,textarea,input[type="text"],input[type="number"]{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 12px;font-size: 14px;font-family:inherit;outline:none;transition:border-color var(--transition)}
 select:focus,textarea:focus,input:focus{border-color:var(--primary)}
 select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
 textarea{resize:vertical;min-height:100px;width:100%}
@@ -120,12 +144,12 @@ textarea{resize:vertical;min-height:100px;width:100%}
 .podium-block.silver{background:linear-gradient(180deg,rgba(192,192,192,0.12),rgba(192,192,192,0.04));border:1px solid rgba(192,192,192,0.25);border-bottom:none;height:160px}
 .podium-block.bronze{background:linear-gradient(180deg,rgba(205,127,50,0.12),rgba(205,127,50,0.04));border:1px solid rgba(205,127,50,0.25);border-bottom:none;height:130px}
 .podium-medal{font-size:32px;margin-bottom:8px}
-.podium-name{font-size:14px;font-weight:600;text-align:center;margin-bottom:4px}
+.podium-name{font-size: 16px;font-weight:600;text-align:center;margin-bottom:4px}
 .podium-score{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700}
 .podium-block.gold .podium-score{color:#FFD700}
 .podium-block.silver .podium-score{color:#C0C0C0}
 .podium-block.bronze .podium-score{color:#CD7F32}
-.podium-label{margin-top:8px;font-size:12px;color:var(--muted);font-weight:500}
+.podium-label{margin-top:8px;font-size: 13px;color:var(--muted);font-weight:500}
 
 /* Charts */
 .chart-container{position:relative;display:flex;align-items:center;justify-content:center}
@@ -134,7 +158,7 @@ textarea{resize:vertical;min-height:100px;width:100%}
 
 /* Sliders */
 .slider-group{margin-bottom:16px}
-.slider-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.slider-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size: 14px}
 .slider-header .label{color:var(--text)}
 .slider-header .value{color:var(--primary);font-family:'JetBrains Mono',monospace}
 input[type="range"]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);outline:none;margin:8px 0}
@@ -147,7 +171,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .tag-success{background:rgba(74,222,128,0.15);color:var(--success)}
 
 /* Toggle */
-.toggle-wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.toggle-wrap{display:flex;align-items:center;gap:8px;font-size: 14px;color:var(--muted)}
 .toggle{position:relative;width:40px;height:22px;cursor:pointer}
 .toggle input{opacity:0;width:0;height:0}
 .toggle .track{position:absolute;inset:0;background:rgba(255,255,255,0.1);border-radius:11px;transition:background var(--transition)}
@@ -171,7 +195,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .match-rank{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--primary);width:48px;text-align:center}
 .match-info{flex:1}
 .match-info h4{font-size:16px;margin-bottom:4px;font-family:'Inter',sans-serif}
-.match-info p{font-size:12px;color:var(--muted);line-height:1.6}
+.match-info p{font-size: 13px;color:var(--muted);line-height:1.6}
 .match-score{text-align:right}
 .match-score .big{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--primary)}
 .match-score .small{font-size:11px;color:var(--muted)}
@@ -204,7 +228,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 
 /* Tooltip */
 .tooltip-wrap{position:relative;cursor:help}
-.tooltip-wrap .tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(20,20,30,0.95);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--transition);z-index:50}
+.tooltip-wrap .tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(20,20,30,0.95);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size: 13px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--transition);z-index:50}
 .tooltip-wrap:hover .tooltip{opacity:1}
 
 .hidden{display:none!important}
@@ -214,7 +238,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .text-center{text-align:center}
 .text-muted{color:var(--muted)}
 .text-primary{color:var(--primary)}
-.text-sm{font-size:12px}
+.text-sm{font-size: 13px}
 .flex-between{display:flex;justify-content:space-between;align-items:center}
 .gap-12{gap:12px}
 </style>
@@ -284,7 +308,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
       </div>
 
       <div id="formatHelp" class="hidden mt-16">
-        <h4 style="font-size:14px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">必填字段</h4>
+        <h4 style="font-size: 16px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">必填字段</h4>
         <table class="data-table" style="margin-bottom:16px">
           <thead><tr><th>字段</th><th>说明</th><th>示例</th></tr></thead>
           <tbody>
@@ -299,7 +323,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
           </tbody>
         </table>
         <div id="optionalFields" class="hidden">
-          <h4 style="font-size:14px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">可选字段（评分维度）</h4>
+          <h4 style="font-size: 16px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">可选字段（评分维度）</h4>
           <table class="data-table">
             <thead><tr><th>字段</th><th>说明</th><th>范围</th></tr></thead>
             <tbody>
@@ -399,7 +423,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
       <div class="glass-card">
         <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">输入岗位描述</h3>
         <textarea id="jdInput" placeholder="粘贴 JD 内容，或在下方使用结构化输入..."></textarea>
-        <div style="margin:12px 0;font-size:13px;color:var(--muted);text-align:center">── 或结构化输入 ──</div>
+        <div style="margin:12px 0;font-size: 14px;color:var(--muted);text-align:center">── 或结构化输入 ──</div>
         <div class="filter-group mb-16">
           <label>岗位类型</label>
           <select id="jdPosition"><option value="技术类">技术类</option><option value="产品类">产品类</option><option value="设计类">设计类</option><option value="研发类">研发类</option><option value="生产类">生产类</option><option value="运营类">运营类</option><option value="市场类">市场类</option><option value="职能类">职能类</option><option value="管理类">管理类</option></select>
@@ -408,7 +432,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
           <label class="text-sm text-muted" style="display:block;margin-bottom:6px">技能关键词（逗号分隔）</label>
           <input type="text" id="jdSkills" placeholder="例: Python, 机器学习, 数据分析" style="width:100%">
         </div>
-        <h4 style="font-size:13px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">维度权重调整</h4>
+        <h4 style="font-size: 14px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">维度权重调整</h4>
         <div id="weightSliders"></div>
         <button class="btn btn-primary" style="width:100%;margin-top:16px;justify-content:center" onclick="runJdMatch()">🔍 开始匹配分析</button>
       </div>
@@ -426,28 +450,7 @@ const DIMENSIONS = ['ability','ai_capability','performance','potential','culture
 const DIM_LABELS = {ability:'专业能力',ai_capability:'AI能力',performance:'绩效',potential:'潜力',culture_fit:'文化适配',business_contribution:'业务贡献'};
 const DIM_WEIGHTS_DEFAULT = {ability:20,ai_capability:20,performance:15,potential:25,culture_fit:10,business_contribution:10};
 
-const DEMO_UNIVERSITIES = [
-  {name:'清华大学',scores:{ability:95,ai_capability:88,performance:91,potential:93,culture_fit:90,business_contribution:89},sample:156,trend:'↑'},
-  {name:'北京大学',scores:{ability:93,ai_capability:85,performance:89,potential:92,culture_fit:88,business_contribution:87},sample:134,trend:'→'},
-  {name:'浙江大学',scores:{ability:91,ai_capability:87,performance:88,potential:90,culture_fit:86,business_contribution:85},sample:128,trend:'↑'},
-  {name:'上海交通大学',scores:{ability:90,ai_capability:86,performance:87,potential:89,culture_fit:85,business_contribution:86},sample:121,trend:'↑'},
-  {name:'复旦大学',scores:{ability:89,ai_capability:84,performance:86,potential:88,culture_fit:87,business_contribution:84},sample:115,trend:'→'},
-  {name:'中国科学技术大学',scores:{ability:92,ai_capability:89,performance:85,potential:91,culture_fit:82,business_contribution:80},sample:98,trend:'↑'},
-  {name:'南京大学',scores:{ability:88,ai_capability:83,performance:84,potential:87,culture_fit:85,business_contribution:83},sample:102,trend:'↓'},
-  {name:'华中科技大学',scores:{ability:87,ai_capability:82,performance:83,potential:86,culture_fit:84,business_contribution:82},sample:108,trend:'→'},
-  {name:'武汉大学',scores:{ability:86,ai_capability:81,performance:82,potential:85,culture_fit:83,business_contribution:81},sample:96,trend:'↑'},
-  {name:'西安交通大学',scores:{ability:85,ai_capability:80,performance:81,potential:84,culture_fit:82,business_contribution:80},sample:89,trend:'→'},
-  {name:'哈尔滨工业大学',scores:{ability:88,ai_capability:84,performance:80,potential:83,culture_fit:79,business_contribution:78},sample:82,trend:'↓'},
-  {name:'中山大学',scores:{ability:84,ai_capability:79,performance:81,potential:83,culture_fit:84,business_contribution:82},sample:91,trend:'↑'},
-  {name:'同济大学',scores:{ability:83,ai_capability:78,performance:80,potential:82,culture_fit:81,business_contribution:80},sample:78,trend:'→'},
-  {name:'北京航空航天大学',scores:{ability:86,ai_capability:85,performance:79,potential:84,culture_fit:78,business_contribution:77},sample:75,trend:'↑'},
-  {name:'天津大学',scores:{ability:82,ai_capability:77,performance:79,potential:81,culture_fit:80,business_contribution:79},sample:72,trend:'→'},
-  {name:'四川大学',scores:{ability:81,ai_capability:76,performance:78,potential:80,culture_fit:81,business_contribution:78},sample:85,trend:'↓'},
-  {name:'东南大学',scores:{ability:83,ai_capability:79,performance:77,potential:81,culture_fit:79,business_contribution:77},sample:70,trend:'→'},
-  {name:'中南大学',scores:{ability:80,ai_capability:75,performance:77,potential:79,culture_fit:80,business_contribution:78},sample:68,trend:'↑'},
-  {name:'华南理工大学',scores:{ability:81,ai_capability:78,performance:76,potential:80,culture_fit:78,business_contribution:79},sample:74,trend:'→'},
-  {name:'电子科技大学',scores:{ability:85,ai_capability:86,performance:78,potential:83,culture_fit:77,business_contribution:76},sample:80,trend:'↑'},
-];
+const DEMO_UNIVERSITIES = [{"name": "北京大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 128}, {"name": "清华大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 77}, {"name": "中国人民大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 2}, {"name": "北京交通大学", "level": ["211", "双一流"], "city": "北京", "academicians": 12}, {"name": "北京工业大学", "level": ["211", "双一流"], "city": "北京", "academicians": 5}, {"name": "北京航空航天大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 17}, {"name": "北京理工大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 3}, {"name": "北京科技大学", "level": ["211", "双一流"], "city": "北京", "academicians": 7}, {"name": "北京化工大学", "level": ["211", "双一流"], "city": "北京", "academicians": 5}, {"name": "北京邮电大学", "level": ["211", "双一流"], "city": "北京", "academicians": 8}, {"name": "中国农业大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 18}, {"name": "北京林业大学", "level": ["211", "双一流"], "city": "北京", "academicians": 16}, {"name": "北京协和医学院", "level": ["211", "双一流"], "city": "北京", "academicians": 24}, {"name": "北京中医药大学", "level": ["211", "双一流"], "city": "北京", "academicians": 2}, {"name": "北京师范大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 7}, {"name": "首都师范大学", "level": ["211", "双一流"], "city": "北京", "academicians": 1}, {"name": "北京外国语大学", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中国传媒大学", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中央财经大学", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "对外经济贸易大学", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "外交学院", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中国人民公安大学", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "北京体育大学", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中央音乐学院", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中国音乐学院", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中央美术学院", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中央戏剧学院", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中央民族大学", "level": ["985", "211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中国政法大学", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "南开大学", "level": ["985", "211", "双一流"], "city": "天津", "academicians": 15}, {"name": "天津大学", "level": ["985", "211", "双一流"], "city": "天津", "academicians": 5}, {"name": "天津工业大学", "level": ["双一流"], "city": "天津", "academicians": 0}, {"name": "天津医科大学", "level": ["211", "双一流"], "city": "天津", "academicians": 3}, {"name": "天津中医药大学", "level": ["双一流"], "city": "天津", "academicians": 0}, {"name": "华北电力大学", "level": ["211", "双一流"], "city": "北京", "academicians": 3}, {"name": "河北工业大学", "level": ["211", "双一流"], "city": "天津", "academicians": 3}, {"name": "太原理工大学", "level": ["211", "双一流"], "city": "太原", "academicians": 2}, {"name": "内蒙古大学", "level": ["211", "双一流"], "city": "呼和浩特", "academicians": 2}, {"name": "辽宁大学", "level": ["211", "双一流"], "city": "沈阳", "academicians": 0}, {"name": "大连理工大学", "level": ["985", "211", "双一流"], "city": "大连", "academicians": 8}, {"name": "大连海事大学", "level": ["211", "双一流"], "city": "大连", "academicians": 11}, {"name": "吉林大学", "level": ["985", "211", "双一流"], "city": "长春", "academicians": 7}, {"name": "延边大学", "level": ["211", "双一流"], "city": "延吉", "academicians": 5}, {"name": "东北师范大学", "level": ["211", "双一流"], "city": "长春", "academicians": 2}, {"name": "哈尔滨工业大学", "level": ["985", "211", "双一流"], "city": "哈尔滨", "academicians": 27}, {"name": "哈尔滨工程大学", "level": ["211", "双一流"], "city": "哈尔滨", "academicians": 8}, {"name": "东北农业大学", "level": ["211", "双一流"], "city": "哈尔滨", "academicians": 1}, {"name": "东北林业大学", "level": ["211", "双一流"], "city": "哈尔滨", "academicians": 3}, {"name": "复旦大学", "level": ["985", "211", "双一流"], "city": "上海", "academicians": 18}, {"name": "同济大学", "level": ["985", "211", "双一流"], "city": "上海", "academicians": 48}, {"name": "上海交通大学", "level": ["985", "211", "双一流"], "city": "上海", "academicians": 30}, {"name": "华东理工大学", "level": ["211", "双一流"], "city": "上海", "academicians": 11}, {"name": "东华大学", "level": ["211", "双一流"], "city": "上海", "academicians": 0}, {"name": "上海海洋大学", "level": ["211", "双一流"], "city": "上海", "academicians": 0}, {"name": "上海中医药大学", "level": ["211", "双一流"], "city": "上海", "academicians": 0}, {"name": "上海外国语大学", "level": ["211", "双一流"], "city": "上海", "academicians": 0}, {"name": "上海财经大学", "level": ["211", "双一流"], "city": "上海", "academicians": 0}, {"name": "上海体育学院", "level": ["双一流"], "city": "上海", "academicians": 0}, {"name": "上海音乐学院", "level": ["双一流"], "city": "上海", "academicians": 0}, {"name": "上海大学", "level": ["211", "双一流"], "city": "上海", "academicians": 0}, {"name": "华东师范大学", "level": ["985", "211", "双一流"], "city": "上海", "academicians": 4}, {"name": "南京大学", "level": ["985", "211", "双一流"], "city": "南京", "academicians": 36}, {"name": "苏州大学", "level": ["211", "双一流"], "city": "苏州", "academicians": 0}, {"name": "东南大学", "level": ["985", "211", "双一流"], "city": "南京", "academicians": 19}, {"name": "南京航空航天大学", "level": ["211", "双一流"], "city": "南京", "academicians": 0}, {"name": "南京理工大学", "level": ["211", "双一流"], "city": "南京", "academicians": 0}, {"name": "中国矿业大学", "level": ["211", "双一流"], "city": "徐州", "academicians": 0}, {"name": "河海大学", "level": ["211", "双一流"], "city": "南京", "academicians": 0}, {"name": "江南大学", "level": ["211", "双一流"], "city": "无锡", "academicians": 0}, {"name": "南京林业大学", "level": ["双一流"], "city": "南京", "academicians": 0}, {"name": "南京信息工程大学", "level": ["双一流"], "city": "南京", "academicians": 0}, {"name": "南京农业大学", "level": ["211", "双一流"], "city": "南京", "academicians": 0}, {"name": "中国药科大学", "level": ["211", "双一流"], "city": "南京", "academicians": 0}, {"name": "南京师范大学", "level": ["211", "双一流"], "city": "南京", "academicians": 0}, {"name": "浙江大学", "level": ["985", "211", "双一流"], "city": "杭州", "academicians": 30}, {"name": "中国美术学院", "level": ["双一流"], "city": "杭州", "academicians": 0}, {"name": "宁波大学", "level": ["双一流"], "city": "宁波", "academicians": 0}, {"name": "安徽大学", "level": ["211", "双一流"], "city": "合肥", "academicians": 0}, {"name": "中国科学技术大学", "level": ["985", "211", "双一流"], "city": "合肥", "academicians": 63}, {"name": "合肥工业大学", "level": ["211", "双一流"], "city": "合肥", "academicians": 0}, {"name": "厦门大学", "level": ["985", "211", "双一流"], "city": "厦门", "academicians": 15}, {"name": "福州大学", "level": ["211", "双一流"], "city": "福州", "academicians": 0}, {"name": "南昌大学", "level": ["211", "双一流"], "city": "南昌", "academicians": 0}, {"name": "山东大学", "level": ["985", "211", "双一流"], "city": "济南", "academicians": 3}, {"name": "中国海洋大学", "level": ["985", "211", "双一流"], "city": "青岛", "academicians": 15}, {"name": "中国石油大学（华东）", "level": ["211", "双一流"], "city": "青岛", "academicians": 0}, {"name": "郑州大学", "level": ["211", "双一流"], "city": "郑州", "academicians": 0}, {"name": "河南大学", "level": ["双一流"], "city": "开封", "academicians": 0}, {"name": "武汉大学", "level": ["985", "211", "双一流"], "city": "武汉", "academicians": 20}, {"name": "华中科技大学", "level": ["985", "211", "双一流"], "city": "武汉", "academicians": 26}, {"name": "中国地质大学（武汉）", "level": ["211", "双一流"], "city": "武汉", "academicians": 0}, {"name": "武汉理工大学", "level": ["211", "双一流"], "city": "武汉", "academicians": 0}, {"name": "华中农业大学", "level": ["211", "双一流"], "city": "武汉", "academicians": 0}, {"name": "华中师范大学", "level": ["211", "双一流"], "city": "武汉", "academicians": 0}, {"name": "中南财经政法大学", "level": ["211", "双一流"], "city": "武汉", "academicians": 0}, {"name": "湖南大学", "level": ["985", "211", "双一流"], "city": "长沙", "academicians": 18}, {"name": "中南大学", "level": ["985", "211", "双一流"], "city": "长沙", "academicians": 17}, {"name": "湖南师范大学", "level": ["211", "双一流"], "city": "长沙", "academicians": 0}, {"name": "国防科技大学", "level": ["985", "211", "双一流"], "city": "长沙", "academicians": 17}, {"name": "中山大学", "level": ["985", "211", "双一流"], "city": "广州", "academicians": 8}, {"name": "暨南大学", "level": ["211", "双一流"], "city": "广州", "academicians": 0}, {"name": "华南理工大学", "level": ["985", "211", "双一流"], "city": "广州", "academicians": 11}, {"name": "华南师范大学", "level": ["211", "双一流"], "city": "广州", "academicians": 0}, {"name": "南方医科大学", "level": ["双一流"], "city": "广州", "academicians": 0}, {"name": "广州医科大学", "level": ["双一流"], "city": "广州", "academicians": 0}, {"name": "广州中医药大学", "level": ["211", "双一流"], "city": "广州", "academicians": 0}, {"name": "华南农业大学", "level": ["双一流"], "city": "广州", "academicians": 0}, {"name": "海南大学", "level": ["211", "双一流"], "city": "海口", "academicians": 0}, {"name": "广西大学", "level": ["211", "双一流"], "city": "南宁", "academicians": 0}, {"name": "重庆大学", "level": ["985", "211", "双一流"], "city": "重庆", "academicians": 10}, {"name": "西南大学", "level": ["211", "双一流"], "city": "重庆", "academicians": 0}, {"name": "西南交通大学", "level": ["211", "双一流"], "city": "成都", "academicians": 0}, {"name": "西南石油大学", "level": ["211", "双一流"], "city": "成都", "academicians": 0}, {"name": "成都理工大学", "level": ["211", "双一流"], "city": "成都", "academicians": 0}, {"name": "四川农业大学", "level": ["211", "双一流"], "city": "雅安", "academicians": 0}, {"name": "成都中医药大学", "level": ["211", "双一流"], "city": "成都", "academicians": 0}, {"name": "四川大学", "level": ["985", "211", "双一流"], "city": "成都", "academicians": 1}, {"name": "电子科技大学", "level": ["985", "211", "双一流"], "city": "成都", "academicians": 2}, {"name": "西南财经大学", "level": ["211", "双一流"], "city": "成都", "academicians": 0}, {"name": "贵州大学", "level": ["211", "双一流"], "city": "贵阳", "academicians": 0}, {"name": "云南大学", "level": ["211", "双一流"], "city": "昆明", "academicians": 0}, {"name": "西藏大学", "level": ["211", "双一流"], "city": "拉萨", "academicians": 0}, {"name": "西北大学", "level": ["211", "双一流"], "city": "西安", "academicians": 0}, {"name": "西安交通大学", "level": ["985", "211", "双一流"], "city": "西安", "academicians": 9}, {"name": "西北工业大学", "level": ["985", "211", "双一流"], "city": "西安", "academicians": 10}, {"name": "西安电子科技大学", "level": ["211", "双一流"], "city": "西安", "academicians": 0}, {"name": "长安大学", "level": ["211", "双一流"], "city": "西安", "academicians": 0}, {"name": "陕西师范大学", "level": ["211", "双一流"], "city": "西安", "academicians": 0}, {"name": "西北农林科技大学", "level": ["985", "211", "双一流"], "city": "咸阳", "academicians": 4}, {"name": "兰州大学", "level": ["985", "211", "双一流"], "city": "兰州", "academicians": 18}, {"name": "西北师范大学", "level": ["双一流"], "city": "兰州", "academicians": 0}, {"name": "青海大学", "level": ["211", "双一流"], "city": "西宁", "academicians": 0}, {"name": "宁夏大学", "level": ["211", "双一流"], "city": "银川", "academicians": 0}, {"name": "新疆大学", "level": ["211", "双一流"], "city": "乌鲁木齐", "academicians": 0}, {"name": "石河子大学", "level": ["211", "双一流"], "city": "石河子", "academicians": 0}, {"name": "中国矿业大学（北京）", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中国地质大学（北京）", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "中国石油大学（北京）", "level": ["211", "双一流"], "city": "北京", "academicians": 0}, {"name": "山西大学", "level": ["双一流"], "city": "太原", "academicians": 0}, {"name": "南京医科大学", "level": ["双一流"], "city": "南京", "academicians": 0}, {"name": "湘潭大学", "level": ["双一流"], "city": "湘潭", "academicians": 0}, {"name": "南方科技大学", "level": ["双一流"], "city": "深圳", "academicians": 0}, {"name": "上海科技大学", "level": ["双一流"], "city": "上海", "academicians": 0}, {"name": "哈尔滨工业大学（深圳）", "level": ["211"], "city": "深圳", "academicians": 0}, {"name": "中国科学院大学", "level": ["双一流"], "city": "北京", "academicians": 0}, {"name": "海军军医大学", "level": ["双一流"], "city": "上海", "academicians": 0}, {"name": "空军军医大学", "level": ["双一流"], "city": "西安", "academicians": 0}, {"name": "东北大学", "level": ["985", "211", "双一流"], "city": "沈阳", "academicians": 18}];
 
 const DEMO_POSITION_TYPES = ['技术类','产品类','设计类','研发类','生产类','运营类','市场类','职能类','管理类'];
 const DEMO_DEGREES = ['本科','硕士','博士'];
@@ -697,7 +700,7 @@ function renderRadar() {
   const labels = ['专业能力','AI能力','绩效','潜力','文化适配','业务贡献'];
   const n = 6;
   const sorted = getSorted().slice(0,5);
-  const colors = ['#E8A040','#7B5EA0','#4ade80','#60a5fa','#f87171'];
+  const colors = ['#F0B429','#7B5EA0','#4ade80','#60a5fa','#f87171'];
 
   // Grid
   for(let level=1;level<=5;level++){
@@ -806,7 +809,7 @@ function renderPie() {
   }
   const entries = Object.entries(posTypes).sort((a,b)=>b[1]-a[1]);
   const total = entries.reduce((s,e)=>s+e[1],0);
-  const colors = ['#E8A040','#7B5EA0','#4ade80','#60a5fa','#f87171','#fbbf24','#a78bfa','#34d399','#f472b6'];
+  const colors = ['#F0B429','#7B5EA0','#4ade80','#60a5fa','#f87171','#fbbf24','#a78bfa','#34d399','#f472b6'];
   const cx=140,cy=130,r=95;
   let angle = -Math.PI/2;
   entries.forEach(([name,count],i) => {
@@ -849,7 +852,7 @@ function renderDegreeChart() {
   const entries = Object.entries(degrees).sort((a,b)=>b[1]-a[1]);
   const maxVal = Math.max(...entries.map(e=>e[1]),1);
   const barH=36,gap=16,startY=40,startX=70,barW=220;
-  const barColors=['#E8A040','#7B5EA0','#4ade80','#60a5fa'];
+  const barColors=['#F0B429','#7B5EA0','#4ade80','#60a5fa'];
 
   entries.forEach(([name,count],i)=>{
     const y=startY+i*(barH+gap);
@@ -944,7 +947,7 @@ function renderJdBarChart(top5) {
   if(top5.length===0)return;
   const maxScore = Math.max(...top5.map(u=>u.matchScore),1);
   const barW=60,gap=24,startX=40,baseY=170;
-  const colors=['#FFD700','#C0C0C0','#CD7F32','#E8A040','#7B5EA0'];
+  const colors=['#FFD700','#C0C0C0','#CD7F32','#F0B429','#7B5EA0'];
   top5.forEach((u,i)=>{
     const x=startX+i*(barW+gap);
     const h=(u.matchScore/100)*130;

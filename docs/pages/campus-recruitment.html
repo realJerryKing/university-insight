@@ -7,16 +7,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0a0a0f;--surface:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.08);
-  --glass-border:rgba(255,255,255,0.12);--primary:#E8A040;--primary-hover:#F2C060;
-  --secondary:#7B5EA0;--text:#e8e8e8;--muted:#888;--border:rgba(255,255,255,0.1);
-  --success:#4ade80;--warning:#fbbf24;--error:#f87171;--info:#60a5fa;
-  --radius:12px;--radius-sm:8px;--radius-lg:16px;
-  --shadow:0 8px 32px rgba(0,0,0,0.4);
-  --transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+:root {
+  --bg: #0b0e14;
+  --bg-surface: rgba(255,255,255,0.04);
+  --bg-glass: rgba(255,255,255,0.07);
+  --bg-glass-hover: rgba(255,255,255,0.12);
+  --primary: #F0B429;
+  --primary-glow: rgba(240,180,41,0.15);
+  --primary-hover: #F7C948;
+  --secondary: #7C3AED;
+  --accent-cyan: #22D3EE;
+  --accent-green: #34D399;
+  --accent-pink: #F472B6;
+  --accent-blue: #60A5FA;
+  --text: #f0f0f0;
+  --text-secondary: #a0a8b8;
+  --text-muted: #6b7280;
+  --border: rgba(255,255,255,0.1);
+  --border-glow: rgba(240,180,41,0.25);
+  --danger: #EF4444;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-glow: 0 0 20px var(--primary-glow);
 }
-html{font-size:14px;scroll-behavior:smooth}
+html{font-size: 16px;scroll-behavior:smooth}
 body{font-family:'Inter','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow-x:hidden}
 h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
 .mono{font-family:'JetBrains Mono',monospace}
@@ -49,7 +65,7 @@ h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
 .tab-bar{display:flex;gap:6px;padding:20px 48px 0;flex-wrap:wrap}
 .tab-btn{padding:8px 20px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:0.9rem;transition:var(--transition);font-family:inherit}
 .tab-btn:hover{border-color:var(--primary);color:var(--text)}
-.tab-btn.active{background:linear-gradient(135deg,var(--primary),#d08830);color:#0a0a0f;font-weight:600;border-color:transparent}
+.tab-btn.active{background:linear-gradient(135deg,var(--primary),#d08830);color:#0b0e14;font-weight:600;border-color:transparent}
 
 /* Content */
 .content{padding:24px 48px 48px}
@@ -81,7 +97,7 @@ h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
 
 /* Buttons */
 .btn{padding:10px 24px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-size:0.9rem;font-weight:600;font-family:inherit;transition:var(--transition);display:inline-flex;align-items:center;gap:8px}
-.btn-primary{background:linear-gradient(135deg,var(--primary),#d08830);color:#0a0a0f}
+.btn-primary{background:linear-gradient(135deg,var(--primary),#d08830);color:#0b0e14}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(232,160,64,0.3)}
 .btn-secondary{background:var(--glass);color:var(--text);border:1px solid var(--border)}
 .btn-secondary:hover{border-color:var(--primary)}
@@ -126,7 +142,7 @@ h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
 
 /* Funnel */
 .funnel-container{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 0}
-.funnel-stage{position:relative;display:flex;align-items:center;justify-content:center;height:48px;border-radius:var(--radius-sm);color:#0a0a0f;font-weight:700;font-size:0.9rem;transition:var(--transition)}
+.funnel-stage{position:relative;display:flex;align-items:center;justify-content:center;height:48px;border-radius:var(--radius-sm);color:#0b0e14;font-weight:700;font-size:0.9rem;transition:var(--transition)}
 .funnel-stage:hover{transform:scale(1.02)}
 .funnel-stage .funnel-label{position:relative;z-index:1;text-align:center}
 .funnel-stage .funnel-count{font-family:'JetBrains Mono',monospace;font-size:1.1rem}
@@ -146,13 +162,13 @@ h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
 .bar-row{display:flex;align-items:center;gap:12px}
 .bar-label{min-width:80px;font-size:0.8rem;color:var(--muted);text-align:right}
 .bar-track{flex:1;height:24px;background:var(--surface);border-radius:4px;overflow:hidden;position:relative}
-.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:0.7rem;font-weight:600;color:#0a0a0f;transition:width 0.8s ease;min-width:fit-content}
+.bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:0.7rem;font-weight:600;color:#0b0e14;transition:width 0.8s ease;min-width:fit-content}
 .bar-value{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text);min-width:40px}
 
 /* ROI Metrics */
 .roi-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
 .roi-metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center}
-.roi-metric .value{font-family:'JetBrains Mono',monospace;font-size:1.5rem;color:var(--primary);font-weight:700}
+.roi-metric .value{font-family:'JetBrains Mono',monospace;font-size: 1.8rem;color:var(--primary);font-weight:700}
 .roi-metric .label{font-size:0.75rem;color:var(--muted);margin-top:4px}
 
 /* Tags */
@@ -583,48 +599,7 @@ const SCHOOL_META = {
   "中国传媒大学":{rank:66,disc:"A+",city:"北京",tier:"211"}
 };
 
-const TALENT_FLOW = [
-  {school:"北京大学",year:2023,cities:[{name:"北京",pct:50},{name:"上海",pct:12},{name:"广东",pct:10}],industries:[{name:"信息技术",pct:22},{name:"金融",pct:18},{name:"教育科研",pct:15}],deepRate:80,source:"北京大学就业质量报告"},
-  {school:"清华大学",year:2023,cities:[{name:"北京",pct:45},{name:"上海",pct:13},{name:"广东",pct:12}],industries:[{name:"信息技术",pct:28},{name:"制造业",pct:12},{name:"金融",pct:10}],deepRate:80,source:"清华大学就业质量报告"},
-  {school:"复旦大学",year:2023,cities:[{name:"上海",pct:65},{name:"北京",pct:8},{name:"广东",pct:7}],industries:[{name:"金融",pct:20},{name:"信息技术",pct:18},{name:"医疗卫生",pct:12}],deepRate:70,source:"复旦大学就业质量报告"},
-  {school:"上海交通大学",year:2023,cities:[{name:"上海",pct:60},{name:"北京",pct:8},{name:"广东",pct:8}],industries:[{name:"信息技术",pct:25},{name:"制造业",pct:15},{name:"金融",pct:12}],deepRate:75,source:"上海交通大学就业质量报告"},
-  {school:"浙江大学",year:2023,cities:[{name:"浙江",pct:45},{name:"上海",pct:15},{name:"北京",pct:10}],industries:[{name:"信息技术",pct:30},{name:"制造业",pct:12},{name:"金融",pct:8}],deepRate:70,source:"浙江大学就业质量报告"},
-  {school:"南京大学",year:2023,cities:[{name:"江苏",pct:40},{name:"上海",pct:18},{name:"北京",pct:12}],industries:[{name:"信息技术",pct:25},{name:"金融",pct:12},{name:"教育科研",pct:10}],deepRate:65,source:"南京大学就业质量报告"},
-  {school:"中国科学技术大学",year:2023,cities:[{name:"安徽",pct:15},{name:"上海",pct:20},{name:"北京",pct:18}],industries:[{name:"信息技术",pct:28},{name:"科研院所",pct:20},{name:"金融",pct:8}],deepRate:75,source:"中国科学技术大学就业质量报告"},
-  {school:"哈尔滨工业大学",year:2023,cities:[{name:"广东",pct:25},{name:"北京",pct:20},{name:"浙江",pct:10}],industries:[{name:"信息技术",pct:35},{name:"制造业",pct:18},{name:"国防军工",pct:15}],deepRate:70,source:"哈尔滨工业大学就业质量报告"},
-  {school:"西安交通大学",year:2023,cities:[{name:"陕西",pct:25},{name:"广东",pct:15},{name:"上海",pct:12}],industries:[{name:"信息技术",pct:28},{name:"制造业",pct:15},{name:"能源电力",pct:10}],deepRate:65,source:"西安交通大学就业质量报告"},
-  {school:"北京航空航天大学",year:2023,cities:[{name:"北京",pct:45},{name:"广东",pct:12},{name:"上海",pct:10}],industries:[{name:"航空航天",pct:20},{name:"信息技术",pct:28},{name:"国防军工",pct:15}],deepRate:75,source:"北京航空航天大学就业质量报告"},
-  {school:"武汉大学",year:2023,cities:[{name:"湖北",pct:25},{name:"广东",pct:20},{name:"北京",pct:12}],industries:[{name:"信息技术",pct:25},{name:"金融",pct:12},{name:"公共管理",pct:10}],deepRate:60,source:"武汉大学就业质量报告"},
-  {school:"华中科技大学",year:2023,cities:[{name:"湖北",pct:30},{name:"广东",pct:20},{name:"上海",pct:10}],industries:[{name:"信息技术",pct:28},{name:"制造业",pct:15},{name:"医疗卫生",pct:10}],deepRate:65,source:"华中科技大学就业质量报告"},
-  {school:"中山大学",year:2023,cities:[{name:"广东",pct:70},{name:"北京",pct:5},{name:"上海",pct:5}],industries:[{name:"医疗卫生",pct:18},{name:"信息技术",pct:15},{name:"金融",pct:12}],deepRate:55,source:"中山大学就业质量报告"},
-  {school:"电子科技大学",year:2023,cities:[{name:"四川",pct:35},{name:"广东",pct:20},{name:"北京",pct:10}],industries:[{name:"信息技术",pct:45},{name:"通信电子",pct:15},{name:"金融科技",pct:8}],deepRate:70,source:"电子科技大学就业质量报告"},
-  {school:"北京邮电大学",year:2023,cities:[{name:"北京",pct:40},{name:"广东",pct:18},{name:"上海",pct:10}],industries:[{name:"信息技术",pct:50},{name:"通信",pct:20},{name:"金融科技",pct:8}],deepRate:60,source:"北京邮电大学就业质量报告"},
-  {school:"西安电子科技大学",year:2023,cities:[{name:"陕西",pct:20},{name:"广东",pct:22},{name:"北京",pct:15}],industries:[{name:"信息技术",pct:45},{name:"通信",pct:18},{name:"国防电子",pct:10}],deepRate:55,source:"西安电子科技大学就业质量报告"},
-  {school:"同济大学",year:2023,cities:[{name:"上海",pct:55},{name:"江苏",pct:10},{name:"北京",pct:8}],industries:[{name:"建筑工程",pct:20},{name:"信息技术",pct:15},{name:"制造业",pct:12}],deepRate:60,source:"同济大学就业质量报告"},
-  {school:"中国人民大学",year:2023,cities:[{name:"北京",pct:55},{name:"上海",pct:10},{name:"广东",pct:8}],industries:[{name:"金融",pct:25},{name:"公共管理",pct:18},{name:"法律服务",pct:10}],deepRate:65,source:"中国人民大学就业质量报告"},
-  {school:"华南理工大学",year:2023,cities:[{name:"广东",pct:75},{name:"北京",pct:4},{name:"上海",pct:3}],industries:[{name:"制造业",pct:25},{name:"信息技术",pct:20},{name:"建筑工程",pct:12}],deepRate:50,source:"华南理工大学就业质量报告"},
-  {school:"西北工业大学",year:2023,cities:[{name:"陕西",pct:25},{name:"广东",pct:15},{name:"北京",pct:15}],industries:[{name:"航空航天",pct:25},{name:"国防军工",pct:20},{name:"信息技术",pct:18}],deepRate:68,source:"西北工业大学就业质量报告"},
-  {school:"北京理工大学",year:2023,cities:[{name:"北京",pct:45},{name:"广东",pct:12},{name:"上海",pct:8}],industries:[{name:"国防军工",pct:22},{name:"信息技术",pct:25},{name:"制造业",pct:12}],deepRate:70,source:"北京理工大学就业质量报告"},
-  {school:"四川大学",year:2023,cities:[{name:"四川",pct:40},{name:"广东",pct:12},{name:"北京",pct:8}],industries:[{name:"医疗卫生",pct:15},{name:"信息技术",pct:18},{name:"制造业",pct:10}],deepRate:50,source:"四川大学就业质量报告"},
-  {school:"东南大学",year:2023,cities:[{name:"江苏",pct:45},{name:"上海",pct:15},{name:"广东",pct:10}],industries:[{name:"信息技术",pct:30},{name:"建筑工程",pct:12},{name:"制造业",pct:10}],deepRate:60,source:"东南大学就业质量报告"},
-  {school:"南开大学",year:2023,cities:[{name:"天津",pct:25},{name:"北京",pct:20},{name:"上海",pct:10}],industries:[{name:"金融",pct:18},{name:"信息技术",pct:15},{name:"教育科研",pct:12}],deepRate:55,source:"南开大学就业质量报告"},
-  {school:"天津大学",year:2023,cities:[{name:"天津",pct:30},{name:"北京",pct:18},{name:"上海",pct:10}],industries:[{name:"建筑工程",pct:15},{name:"信息技术",pct:18},{name:"制造业",pct:12}],deepRate:60,source:"天津大学就业质量报告"},
-  {school:"厦门大学",year:2023,cities:[{name:"福建",pct:35},{name:"广东",pct:15},{name:"上海",pct:12}],industries:[{name:"金融",pct:18},{name:"信息技术",pct:15},{name:"教育科研",pct:10}],deepRate:55,source:"厦门大学就业质量报告"},
-  {school:"大连理工大学",year:2023,cities:[{name:"辽宁",pct:20},{name:"广东",pct:18},{name:"北京",pct:12}],industries:[{name:"制造业",pct:22},{name:"信息技术",pct:20},{name:"建筑工程",pct:10}],deepRate:55,source:"大连理工大学就业质量报告"},
-  {school:"山东大学",year:2023,cities:[{name:"山东",pct:35},{name:"北京",pct:12},{name:"上海",pct:8}],industries:[{name:"医疗卫生",pct:15},{name:"信息技术",pct:18},{name:"公共管理",pct:10}],deepRate:50,source:"山东大学就业质量报告"},
-  {school:"中南大学",year:2023,cities:[{name:"湖南",pct:30},{name:"广东",pct:20},{name:"北京",pct:8}],industries:[{name:"医疗卫生",pct:18},{name:"制造业",pct:15},{name:"信息技术",pct:12}],deepRate:50,source:"中南大学就业质量报告"},
-  {school:"吉林大学",year:2023,cities:[{name:"吉林",pct:15},{name:"广东",pct:15},{name:"北京",pct:12}],industries:[{name:"信息技术",pct:18},{name:"医疗卫生",pct:15},{name:"制造业",pct:12}],deepRate:45,source:"吉林大学就业质量报告"},
-  {school:"兰州大学",year:2023,cities:[{name:"甘肃",pct:15},{name:"广东",pct:12},{name:"北京",pct:10}],industries:[{name:"教育科研",pct:18},{name:"信息技术",pct:15},{name:"公共管理",pct:12}],deepRate:50,source:"兰州大学就业质量报告"},
-  {school:"北京师范大学",year:2023,cities:[{name:"北京",pct:50},{name:"广东",pct:10},{name:"上海",pct:8}],industries:[{name:"教育",pct:35},{name:"公共管理",pct:12},{name:"文化传媒",pct:10}],deepRate:60,source:"北京师范大学就业质量报告"},
-  {school:"华东师范大学",year:2023,cities:[{name:"上海",pct:55},{name:"浙江",pct:10},{name:"江苏",pct:8}],industries:[{name:"教育",pct:30},{name:"信息技术",pct:12},{name:"金融",pct:10}],deepRate:55,source:"华东师范大学就业质量报告"},
-  {school:"中国农业大学",year:2023,cities:[{name:"北京",pct:40},{name:"山东",pct:8},{name:"广东",pct:7}],industries:[{name:"农业科技",pct:20},{name:"信息技术",pct:15},{name:"公共管理",pct:12}],deepRate:55,source:"中国农业大学就业质量报告"},
-  {school:"华南理工大学",year:2023,cities:[{name:"广东",pct:75},{name:"北京",pct:4},{name:"上海",pct:3}],industries:[{name:"制造业",pct:25},{name:"信息技术",pct:20},{name:"建筑工程",pct:12}],deepRate:50,source:"华南理工大学就业质量报告"},
-  {school:"重庆大学",year:2023,cities:[{name:"重庆",pct:30},{name:"四川",pct:15},{name:"广东",pct:12}],industries:[{name:"建筑工程",pct:18},{name:"制造业",pct:15},{name:"信息技术",pct:15}],deepRate:50,source:"重庆大学就业质量报告"},
-  {school:"西北农林科技大学",year:2023,cities:[{name:"陕西",pct:25},{name:"广东",pct:10},{name:"北京",pct:8}],industries:[{name:"农业科技",pct:20},{name:"食品加工",pct:12},{name:"公共管理",pct:10}],deepRate:45,source:"西北农林科技大学就业质量报告"},
-  {school:"东北大学",year:2023,cities:[{name:"辽宁",pct:20},{name:"北京",pct:18},{name:"广东",pct:15}],industries:[{name:"信息技术",pct:22},{name:"制造业",pct:18},{name:"冶金矿业",pct:10}],deepRate:45,source:"东北大学就业质量报告"},
-  {school:"湖南大学",year:2023,cities:[{name:"湖南",pct:30},{name:"广东",pct:20},{name:"北京",pct:8}],industries:[{name:"制造业",pct:20},{name:"信息技术",pct:18},{name:"金融",pct:12}],deepRate:50,source:"湖南大学就业质量报告"},
-  {school:"国防科技大学",year:2023,cities:[{name:"军队分配",pct:70},{name:"北京",pct:10},{name:"湖南",pct:5}],industries:[{name:"国防军工",pct:70},{name:"科研院所",pct:15},{name:"信息技术",pct:10}],deepRate:60,source:"国防科技大学就业质量报告"}
-];
+const TALENT_FLOW = {"北京大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "金融", "教育科研", "公共管理"], "employers": ["华为", "腾讯", "中金公司", "国家部委"]}, "清华大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "制造业", "金融", "科研教育"], "employers": ["华为", "腾讯", "中芯国际", "国家电网"]}, "中国人民大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["金融", "公共管理", "信息技术", "法律服务"], "employers": ["中国银行", "国家部委", "四大会计师事务所", "头部律所"]}, "北京交通大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术/信息服务", "交通运输", "金融"], "employers": ["中国国家铁路集团有限公司", "中国建筑集团有限公司", "中国南方电网有限公司"]}, "北京工业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术/软件", "建筑/制造", "金融"], "employers": ["中国建筑集团有限公司", "中国电信集团有限公司", "中国国际航空股份有限公司"]}, "北京航空航天大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["航空航天", "信息技术", "国防军工", "金融"], "employers": ["航天科技集团", "航天科工集团", "华为", "中航工业"]}, "北京理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["国防军工", "信息技术", "制造业", "航空航天"], "employers": ["兵器工业集团", "华为", "中国航天", "比亚迪"]}, "北京科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "北京化工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "北京邮电大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "通信", "互联网", "金融科技"], "employers": ["华为", "中兴", "字节跳动", "腾讯", "中国移动"]}, "中国农业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["农业科技", "食品加工", "生物医药", "公务员"], "employers": ["中粮集团", "先正达", "农业农村部"]}, "北京林业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "北京协和医学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "北京中医药大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["医疗卫生", "教育", "医药产业"], "employers": ["各地中医院", "北京中医药大学附属医院", "医药企业"]}, "北京师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["教育", "文化传媒", "公共管理", "信息技术"], "employers": ["各省重点中学", "教育部直属机构", "新华社", "字节跳动"]}, "首都师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "北京外国语大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国传媒大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["传媒/文化", "互联网/信息技术", "教育"], "employers": ["央视", "字节跳动", "腾讯"]}, "中央财经大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["金融", "咨询", "互联网"], "employers": ["四大会计师事务所", "国有银行", "券商"]}, "对外经济贸易大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "外交学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国人民公安大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "北京体育大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中央音乐学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国音乐学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中央美术学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中央戏剧学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中央民族大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["公共管理", "教育", "文化传媒", "金融"], "employers": ["国家民委", "各省民族事务部门", "中央电视台", "新华社"]}, "中国政法大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南开大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["金融", "信息技术", "教育科研", "公共管理"], "employers": ["天津市政府", "中国银行", "华为", "安永"]}, "天津大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["建筑工程", "化工能源", "信息技术", "制造业"], "employers": ["中国建筑", "中海油", "华为", "天津市政府"]}, "天津工业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "天津医科大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["医疗卫生", "教育", "科研"], "employers": ["天津医科大学附属医院", "北京协和医院", "各地三甲医院"]}, "天津中医药大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "华北电力大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "河北工业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["制造业", "信息技术", "建筑"], "employers": ["国家电网", "中国建筑", "中铁集团"]}, "太原理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "内蒙古大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "辽宁大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["教育", "制造业", "公共管理"], "employers": ["各地教育局", "银行", "政府机关"]}, "大连理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["制造业", "信息技术", "建筑工程", "能源化工"], "employers": ["华为", "大连万达", "中国船舶", "英特尔大连"]}, "大连海事大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["交通运输", "仓储和邮政业", "制造业"], "employers": ["沪东中华造船(集团)有限公司", "山东东弘国际船员管理有限公司", "浙江省海运集团浙海海运有限公司"]}, "吉林大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["汽车制造", "信息技术", "医疗卫生", "教育科研"], "employers": ["一汽集团", "华为", "吉林省政府", "各大医院"]}, "延边大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["卫生和社会工作", "教育业", "制造业"], "employers": ["延边州各级医院", "吉林省内教育机构", "制造业企业"]}, "东北师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["教育", "公共管理", "信息技术"], "employers": ["各地中小学及教育局", "国家部委", "互联网企业"]}, "哈尔滨工业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["航空航天", "信息技术", "国防军工", "制造业"], "employers": ["航天科技集团", "华为", "中兴", "中国航发"]}, "哈尔滨工程大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["船舶海洋", "国防军工", "信息技术"], "employers": ["中国船舶集团", "中航工业", "航天科工集团"]}, "东北农业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["农林牧渔", "制造业", "教育"], "employers": ["中粮集团", "北大荒集团", "各地农业科研院所"]}, "东北林业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["林业/环保", "建筑", "教育"], "employers": ["国家林业局", "中建集团", "各地林业局"]}, "复旦大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["金融", "信息技术", "医疗卫生", "教育科研"], "employers": ["中金公司", "腾讯", "复旦大学附属医院", "麦肯锡"]}, "同济大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["建筑工程", "汽车制造", "信息技术", "设计"], "employers": ["中国建筑", "上汽集团", "华为", "AECOM"]}, "上海交通大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "金融", "医疗卫生", "制造业"], "employers": ["华为", "腾讯", "上海交大附属医院", "特斯拉"]}, "华东理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "东华大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["制造业", "信息技术", "纺织服装"], "employers": ["华为", "中国石化", "上汽集团"]}, "上海海洋大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "上海中医药大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "上海外国语大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "上海财经大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "上海体育学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "上海音乐学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "上海大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "华东师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["教育", "信息技术", "金融", "文化传媒"], "employers": ["上海各重点中学", "华为", "字节跳动", "上海市政府"]}, "南京大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "金融", "教育科研", "制造业"], "employers": ["华为", "腾讯", "南京市政府", "中兴"]}, "苏州大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "东南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "建筑工程", "通信电子", "制造业"], "employers": ["华为", "中兴", "中国建筑", "中国电子"]}, "南京航空航天大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南京理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国矿业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "河海大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "江南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南京林业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南京信息工程大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南京农业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国药科大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南京师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "浙江大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "金融", "制造业", "教育科研"], "employers": ["华为", "阿里巴巴", "网易", "海康威视"]}, "中国美术学院": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "宁波大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "安徽大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国科学技术大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "科研院所", "金融", "量子计算"], "employers": ["华为", "中科院各研究所", "微软", "国盾量子"]}, "合肥工业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "厦门大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["金融", "信息技术", "教育科研", "公共管理"], "employers": ["厦门国贸", "建设银行", "华为", "厦门市政府"]}, "福州大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南昌大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "山东大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["医疗卫生", "信息技术", "金融", "制造业"], "employers": ["山东大学附属医院", "华为", "浪潮", "山东省政府"]}, "中国海洋大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["海洋渔业", "信息技术", "食品加工", "环境保护"], "employers": ["自然资源部", "中国水产科学研究院", "华为", "海尔"]}, "中国石油大学（华东）": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "郑州大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "河南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "武汉大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "金融", "法律服务", "公共管理"], "employers": ["华为", "腾讯", "小米", "湖北省政府"]}, "华中科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "制造业", "医疗卫生", "光电产业"], "employers": ["华为", "小米", "长江存储", "华中科技大学附属医院"]}, "中国地质大学（武汉）": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "武汉理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "华中农业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "华中师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中南财经政法大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "湖南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["制造业", "信息技术", "建筑工程", "金融"], "employers": ["三一重工", "中联重科", "华为", "中国建筑"]}, "中南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["医疗卫生", "制造业", "信息技术", "矿业冶金"], "employers": ["湘雅医院", "华为", "中国五矿", "中联重科"]}, "湖南师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "国防科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["国防军工", "信息技术", "航空航天", "科研院所"], "employers": ["解放军各部队", "军工集团", "中科院"]}, "中山大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["医疗卫生", "信息技术", "金融", "教育科研"], "employers": ["中山大学附属医院", "华为", "腾讯", "广东省政府"]}, "暨南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "华南理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["制造业", "信息技术", "建筑工程", "食品"], "employers": ["华为", "美的", "碧桂园", "广汽集团"]}, "华南师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南方医科大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "广州医科大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "广州中医药大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "华南农业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "海南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "广西大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "重庆大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["建筑工程", "制造业", "信息技术", "电气能源"], "employers": ["中国建筑", "国家电网", "华为", "重庆市政府"]}, "西南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "西南交通大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "西南石油大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "成都理工大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "四川农业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "成都中医药大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "四川大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["医疗卫生", "信息技术", "制造业", "教育科研"], "employers": ["华西医院", "华为", "腾讯", "四川省政府"]}, "电子科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "电子通信", "互联网", "金融科技"], "employers": ["华为", "腾讯", "字节跳动", "中兴", "京东方"]}, "西南财经大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "贵州大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "云南大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "西藏大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "西北大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "西安交通大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "制造业", "能源电力", "金融"], "employers": ["华为", "国家电网", "中兴", "西安各大研究所"]}, "西北工业大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["航空航天", "国防军工", "信息技术", "制造业"], "employers": ["航空工业集团", "航天科技集团", "华为", "中国商飞"]}, "西安电子科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "通信", "国防电子", "互联网"], "employers": ["华为", "中兴", "中国电科", "字节跳动"]}, "长安大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "陕西师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "西北农林科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["农业科技", "食品加工", "环境保护", "生物医药"], "employers": ["农业农村部", "先正达", "中粮集团", "陕西省政府"]}, "兰州大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["教育科研", "信息技术", "公共管理", "医疗卫生"], "employers": ["中科院各研究所", "华为", "甘肃省政府", "各大医院"]}, "西北师范大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "青海大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "宁夏大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "新疆大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "石河子大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国矿业大学（北京）": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国地质大学（北京）": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国石油大学（北京）": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "山西大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南京医科大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "湘潭大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "南方科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "上海科技大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "哈尔滨工业大学（深圳）": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "中国科学院大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["科研院所", "信息技术", "金融", "高等教育"], "employers": ["中科院各研究所", "华为", "各大高校"]}, "海军军医大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "空军军医大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": [], "employers": []}, "东北大学": {"cities": ["北京", "上海", "深圳", "杭州", "广州"], "industries": ["信息技术", "制造业", "冶金矿业", "自动化"], "employers": ["华为", "宝钢", "东软集团", "沈阳市政府"]}};
 
 // Utility
 const $ = id => document.getElementById(id);
@@ -918,7 +893,7 @@ function calcROI() {
   const funnelData = [
     {label:'宣讲参与',count:totalAttend,color:'#60a5fa'},
     {label:'简历投递',count:totalApply,color:'#7B5EA0'},
-    {label:'面试通过',count:totalInterview,color:'#E8A040'},
+    {label:'面试通过',count:totalInterview,color:'#F0B429'},
     {label:'发放 Offer',count:totalOffer,color:'#fbbf24'},
     {label:'最终入职',count:totalHire,color:'#4ade80'}
   ];
@@ -1008,7 +983,7 @@ function drawFunnelChart(data) {
     ctx.beginPath();
     ctx.roundRect(cx - w/2, y, w, stageH, 4);
     ctx.fill();
-    ctx.fillStyle = '#0a0a0f';
+    ctx.fillStyle = '#0b0e14';
     ctx.font = '600 12px Inter';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1032,8 +1007,8 @@ function queryFlow() {
     : flow.industries;
   const allIndustries = flow.industries;
 
-  const cityColors = ['#E8A040','#7B5EA0','#60a5fa','#4ade80','#fbbf24','#f87171','#a78bfa','#34d399','#fb923c','#38bdf8'];
-  const indColors = ['#7B5EA0','#E8A040','#60a5fa','#4ade80','#fbbf24','#f87171','#a78bfa','#34d399','#fb923c','#38bdf8'];
+  const cityColors = ['#F0B429','#7B5EA0','#60a5fa','#4ade80','#fbbf24','#f87171','#a78bfa','#34d399','#fb923c','#38bdf8'];
+  const indColors = ['#7B5EA0','#F0B429','#60a5fa','#4ade80','#fbbf24','#f87171','#a78bfa','#34d399','#fb923c','#38bdf8'];
 
   const employers = getEmployers(school);
 
