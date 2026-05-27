@@ -27,10 +27,14 @@ def load_csv(name):
 
 
 def parse_num(s):
-    """从字符串提取数字，如 '98%以上' -> 98, '约53000人' -> 53000"""
+    """从字符串提取数字，如 '98%以上' -> 98, '约53000人' -> 53000, '约2.5万人' -> 25000"""
     if s is None:
         return None
     s = str(s)
+    # 检查"万"单位
+    m_wan = re.search(r"([\d.]+)\s*万", s)
+    if m_wan:
+        return int(float(m_wan.group(1)) * 10000)
     m = re.search(r"[\d.]+", s.replace(",", ""))
     return float(m.group()) if m else None
 
@@ -67,6 +71,25 @@ SPECIAL_TAGS = {
     "五院四系": ["中国政法大学", "西南政法大学", "华东政法大学",
                 "中南财经政法大学", "西北政法大学", "北京大学", "中国人民大学",
                 "武汉大学", "吉林大学"],
+    "卓越大学联盟": ["北京理工大学", "重庆大学", "大连理工大学", "东南大学",
+                    "哈尔滨工业大学", "华南理工大学", "天津大学", "同济大学", "西北工业大学"],
+    "常春藤": ["Harvard University", "Yale University", "Princeton University",
+              "Columbia University", "University of Pennsylvania", "Cornell University",
+              "Brown University", "Dartmouth College",
+              "哈佛大学", "耶鲁大学", "普林斯顿大学", "哥伦比亚大学",
+              "宾夕法尼亚大学", "康奈尔大学", "布朗大学", "达特茅斯学院"],
+    "G5": ["University of Oxford", "University of Cambridge", "Imperial College London",
+           "UCL", "London School of Economics and Political Science",
+           "牛津大学", "剑桥大学", "帝国理工学院", "伦敦大学学院", "伦敦政治经济学院"],
+    "澳洲八校": ["University of Melbourne", "University of Sydney", "Australian National University",
+                "UNSW Sydney", "University of Queensland", "Monash University",
+                "University of Western Australia", "University of Adelaide",
+                "墨尔本大学", "悉尼大学", "澳大利亚国立大学", "新南威尔士大学",
+                "昆士兰大学", "莫纳什大学", "西澳大学", "阿德莱德大学"],
+    "港校": ["香港大学", "香港中文大学", "香港科技大学", "香港城市大学",
+            "香港理工大学", "香港浸会大学", "香港教育大学",
+            "The University of Hong Kong", "Chinese University of Hong Kong",
+            "Hong Kong University of Science and Technology"],
 }
 
 # 城市 → 省份
@@ -90,12 +113,57 @@ CITY_PROVINCE = {
 }
 
 
-def get_tags(name, level):
+# QS 2026 中国高校排名（公开数据）
+QS_CN_2026 = {
+    "北京大学": 14, "清华大学": 20, "复旦大学": 39, "上海交通大学": 45,
+    "浙江大学": 47, "南京大学": 120, "中国科学技术大学": 133,
+    "武汉大学": 194, "同济大学": 216, "哈尔滨工业大学": 252,
+    "华中科技大学": 275, "北京师范大学": 271, "天津大学": 302,
+    "南开大学": 307, "西安交通大学": 290, "中山大学": 323,
+    "厦门大学": 362, "四川大学": 368, "北京航空航天大学": 377,
+    "华南理工大学": 385, "东南大学": 392, "吉林大学": 407,
+    "北京科技大学": 414, "大连理工大学": 431, "山东大学": 374,
+    "华东师范大学": 501, "上海大学": 494, "北京理工大学": 302,
+    "中国农业大学": 534, "北京交通大学": 520, "电子科技大学": 491,
+    "中南大学": 499, "湖南大学": 571, "重庆大学": 561,
+    "华东理工大学": 581, "深圳大学": 595, "南方科技大学": 601,
+    "郑州大学": 621, "南京理工大学": 641, "南京航空航天大学": 651,
+    "暨南大学": 580, "苏州大学": 621, "兰州大学": 701,
+    "北京邮电大学": 601, "西北工业大学": 531, "中国海洋大学": 571,
+    "中国人民大学": 556, "北京外国语大学": 701, "上海外国语大学": 701,
+    "对外经济贸易大学": 661, "中央财经大学": 701, "上海财经大学": 701,
+    "武汉理工大学": 601, "华中农业大学": 651, "华中师范大学": 651,
+    "南京农业大学": 701, "南京师范大学": 701, "东北大学": 46,
+    "中国地质大学（武汉）": 701, "河海大学": 701, "江南大学": 701,
+    "合肥工业大学": 701, "中国矿业大学": 701, "南昌大学": 701,
+    "福州大学": 701, "云南大学": 701, "太原理工大学": 701,
+    "新疆大学": 801, "海南大学": 801, "广西大学": 801,
+    "贵州大学": 801, "内蒙古大学": 801, "宁夏大学": 801,
+    "青海大学": 801, "西藏大学": 801, "延边大学": 801,
+    "石河子大学": 801, "北京中医药大学": 701, "中国药科大学": 701,
+    "上海中医药大学": 701, "南京信息工程大学": 701, "南京林业大学": 701,
+    "上海海洋大学": 701, "天津医科大学": 701, "南京医科大学": 701,
+    "中国医科大学": 701, "哈尔滨工程大学": 651, "东北师范大学": 701,
+    "辽宁大学": 801, "东北农业大学": 801, "东北林业大学": 801,
+    "大连海事大学": 801, "河北工业大学": 801, "国防科技大学": 999,
+    "北京工业大学": 581, "上海师范大学": 701, "浙江工业大学": 701,
+    "杭州电子科技大学": 701, "宁波大学": 701, "中国美术学院": 999,
+    "上海体育学院": 999, "上海音乐学院": 999,
+    "中央民族大学": 701, "西南大学": 701, "西南交通大学": 701,
+    "西南财经大学": 701, "电子科技大学": 491, "四川农业大学": 801,
+    "西安电子科技大学": 651, "西北大学": 18, "长安大学": 801,
+    "陕西师范大学": 701, "第四军医大学": 999,
+}
+
+
+def get_tags(name, level, en_name=""):
     """为学校生成标签"""
     tags = [t for t in level if t in ("985", "211", "双一流")]
+    # 用中文名和英文名同时匹配
     for tag_name, members in SPECIAL_TAGS.items():
-        if name in members:
-            tags.append(tag_name)
+        if name in members or en_name in members:
+            if tag_name not in tags:
+                tags.append(tag_name)
     return tags
 
 
@@ -147,12 +215,12 @@ def build_university_search():
             "region": CITY_REGION.get(city, "其他"),
             "level": level,
             "ranking": rank_map.get(name, 999),
+            "qs": QS_CN_2026.get(name, 0),
             "aplus": d["A+"],
             "a": d["A"],
             "bplus": d["B+"],
             "employment": employment_rate or 0,
             "academicians": int(academicians) if academicians else 0,
-            "qs": 0,
             "students": int(student_count) if student_count else 0,
             "tags": get_tags(name, level),
             "dominance": info.get("类型", "").replace("类", "").split("/")[0:2] if info.get("类型") else [],
@@ -201,7 +269,7 @@ def build_university_search():
             "the": r.get("the_2026", 0),
             "arwu": r.get("arwu_2025", 0),
             "students": enr.get("total", 0),
-            "tags": [s.get("country", "")],
+            "tags": get_tags(cn_name, ["国际"], en_name) + [s.get("country", "")],
             "dominance": s.get("strengths", [])[:3],
             "subjects": {},
             "acceptanceRate": adm.get("acceptance_rate", ""),

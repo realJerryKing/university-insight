@@ -236,6 +236,26 @@ select{background:rgba(255,255,255,0.05)!important;}
 .sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
 .sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
 .sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+
+.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}}
+
+select option{background:#1a1a24;color:#e8e8e8;}
+select{background:rgba(255,255,255,0.05)!important;}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
 .collapse-btn{position:fixed;top:50%;z-index:101;width:24px;height:56px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:0 8px 8px 0;color:var(--muted);font-size:0.7rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition);transform:translateY(-50%);left:var(--sidebar-w)}
 .collapse-btn:hover{color:var(--primary);border-color:var(--primary)}
 .sidebar.collapsed~.collapse-btn{left:0}
@@ -903,7 +923,7 @@ function renderScanResults(){
     const topicTags = p.topics.map(t => `<span class="badge" style="background:rgba(123,94,160,0.12);color:var(--secondary)">${t}</span>`).join(' ');
 
     html += `<div class="glass-card paper-card">
-      <div class="paper-title">📄 <a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a> ${typeBadge}</div>
+      <div class="paper-title">📄 <a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a> ${typeBadge}</div>
       <div class="paper-meta">
         <span class="badge badge-conf">${p.conf} ${p.year}</span>
         <span>方向: ${p.topics.join(', ')}</span>
@@ -964,7 +984,7 @@ function addCandidateFromPaper(paperId){
   candidates.push({
     id: Date.now(), name: first.name, inst: first.inst, status: 'pending',
     tags: p.topics, hindex: 0, citations: 0, firstAuthor: 0,
-    notes: `来自论文: <a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a>`, updated: new Date().toISOString().slice(0,10)
+    notes: `来自论文: <a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a>`, updated: new Date().toISOString().slice(0,10)
   });
   saveCandidates();
   alert(`已添加 ${first.name} 到候选人列表`);
@@ -1135,7 +1155,7 @@ function renderPubList(name){
 
     html += `<tr>
       <td>${p.year}</td>
-      <td><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a> <br>${topicTags}</td>
+      <td><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a> <br>${topicTags}</td>
       <td><span class="badge badge-conf">${p.conf}</span></td>
       <td>${roleHtml}</td>
       <td style="font-family:'JetBrains Mono',monospace">${p.citations.toLocaleString()}</td>
@@ -1200,7 +1220,7 @@ function searchTitle(){
     }).join(' | ');
 
     html += `<div class="glass-card paper-card">
-      <div class="paper-title"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></div>
+      <div class="paper-title"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a></div>
       <div class="paper-meta"><span class="badge badge-conf">${p.conf} ${p.year}</span></div>
       <div class="paper-authors" style="margin-top:6px">${authorsHtml}</div>
       <div style="font-size:.72rem;color:var(--muted);margin-top:4px">📍 ${p.insts.join(', ')} · 引用: ${p.citations}</div>
@@ -1522,6 +1542,34 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btn) btn.textContent = '▶';
   }
 });
+
+
+
+function getPaperLinks(paper) {
+  const t = encodeURIComponent(paper.title || '');
+  const q = (paper.title || '').replace(/[^\w\s]/g, '');
+  return {
+    dblp: 'https://dblp.org/search?q=' + t,
+    scholar: 'https://scholar.google.com/scholar?q=' + t,
+    arxiv: 'https://arxiv.org/search/?query=' + q + '&searchtype=all',
+    semantic: 'https://www.semanticscholar.org/search?q=' + t + '&sort=relevance',
+    openreview: 'https://openreview.net/search?term=' + t + '&content=all',
+  };
+}
+function getAuthorLinks(name) {
+  const n = encodeURIComponent(name || '');
+  return {
+    dblp: 'https://dblp.org/search/author?q=' + n,
+    scholar: 'https://scholar.google.com/citations?hl=en&user=' + n,
+    semantic: 'https://www.semanticscholar.org/search?q=' + n + '&sort=relevance',
+    arxiv: 'https://arxiv.org/search/?query=' + n + '&searchtype=author',
+    github: 'https://github.com/search?q=' + n + '&type=users',
+    linkedin: 'https://www.linkedin.com/search/results/all/?keywords=' + n,
+    homepage: 'https://www.google.com/search?q=%22' + n + '%22+homepage+site:edu',
+  };
+}
+
+
 
 
 
