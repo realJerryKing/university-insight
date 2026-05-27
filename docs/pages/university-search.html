@@ -369,11 +369,15 @@ select{background:rgba(255,255,255,0.05)!important;}
           <input type="text" id="searchInput" placeholder="搜索高校名称、学科、城市..." oninput="applyFilters()">
         </div>
         <div class="filter-group">
+          <label>国家/地区</label>
+          <select id="filterCountry" onchange="onCountryChange()">
+            <option value="">全部</option><option value="中国">中国</option><option value="美国">美国</option><option value="英国">英国</option><option value="日本">日本</option><option value="澳大利亚">澳大利亚</option><option value="加拿大">加拿大</option><option value="新加坡">新加坡</option><option value="中国香港">中国香港</option><option value="以色列">以色列</option><option value="瑞士">瑞士</option><option value="德国">德国</option>
+          </select>
+        </div>
+        <div class="filter-group" id="regionGroup" style="display:none">
           <label>地区</label>
           <select id="filterRegion" onchange="applyFilters()">
-            <option value="">全部</option>
-            <option>华东</option><option>华北</option><option>华南</option><option>华中</option>
-            <option>西南</option><option>西北</option><option>东北</option><option>港澳台</option><option>国际</option>
+            <option value="">全部</option><option>华北</option><option>东北</option><option>华东</option><option>华中</option><option>华南</option><option>西南</option><option>西北</option>
           </select>
         </div>
         <div class="filter-group">
@@ -522,7 +526,7 @@ function loadPrefs() {
   if (saved) {
     try {
       const f = JSON.parse(saved);
-      if (f.region) document.getElementById('filterRegion').value = f.region;
+      var fr=document.getElementById('filterRegion'); if (f.region&&fr) fr.value = f.region;
       if (f.level) document.getElementById('filterLevel').value = f.level;
       if (f.search) document.getElementById('searchInput').value = f.search;
     } catch(e) {}
@@ -548,8 +552,8 @@ function updateRankLabel() {
 }
 function resetFilters() {
   document.getElementById('searchInput').value = '';
-  document.getElementById('filterRegion').value = '';
-  document.getElementById('filterLevel').value = '';
+  var fr=document.getElementById('filterRegion'); if(fr) fr.value = '';
+  var fl=document.getElementById('filterLevel'); if(fl) fl.value = '';
   // disc filter removed
   document.getElementById('rankSlider').value = 250;
   updateRankLabel();
