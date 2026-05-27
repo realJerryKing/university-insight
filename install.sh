@@ -51,7 +51,7 @@ fi
 
 # 创建快速访问目录
 mkdir -p "$HOME/university-insight-pages"
-for page in "university-search" "school-selection" "campus-recruitment" "talent-ranking" "academic-headhunter"; do
+for page in "university-search" "academic-headhunter"; do
     if [ -f "$SCRIPT_DIR/docs/pages/${page}.html" ]; then
         cp "$SCRIPT_DIR/docs/pages/${page}.html" "$HOME/university-insight-pages/"
     fi
@@ -71,9 +71,6 @@ echo "  • 学术猎头    — 学术人才（顶会扫描/作者画像/15渠�
 echo ""
 echo "HTML 数据看板（5 页）："
 echo "  • ~/university-insight-pages/university-search.html    — 高校信息检索"
-echo "  • ~/university-insight-pages/school-selection.html     — 择校分析"
-echo "  • ~/university-insight-pages/campus-recruitment.html   — 校招助手"
-echo "  • ~/university-insight-pages/talent-ranking.html       — 人才排名"
 echo "  • ~/university-insight-pages/academic-headhunter.html  — 学术猎头"
 echo ""
 echo "💡 重启 OpenCode 后 Skills 即可使用"
