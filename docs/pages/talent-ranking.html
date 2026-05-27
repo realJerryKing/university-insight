@@ -31,14 +31,6 @@
   --shadow: 0 8px 32px rgba(0,0,0,0.4);
   --shadow-glow: 0 0 20px var(--primary-glow);
 
-  --font-body: 'Inter','Noto Sans SC',-apple-system,sans-serif;
-  --font-heading: 'Noto Serif SC','Inter',serif;
-  --font-mono: 'JetBrains Mono',monospace;
-  --glass: rgba(255,255,255,0.05);
-  --surface: rgba(255,255,255,0.03);
-  --sidebar-w: 250px;
-  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
-
   --muted: #6b7280;
   --radius: 12px;
   --radius-sm: 8px;
@@ -87,7 +79,7 @@ a:hover{color:var(--primary-hover)}
 .data-banner .banner-icon{font-size:28px}
 .data-banner .banner-text{flex:1}
 .data-banner .banner-text h3{font-size:15px;margin-bottom:2px;font-family:'Inter',sans-serif;font-weight:600}
-.data-banner .banner-text p{font-size: 14px;color:var(--muted)}
+.data-banner .banner-text p{font-size: 16px;color:var(--muted)}
 
 /* Sections */
 .section{padding:32px 40px}
@@ -104,19 +96,19 @@ a:hover{color:var(--primary-hover)}
 .drop-zone:hover,.drop-zone.drag-over{border-color:var(--primary);background:rgba(232,160,64,0.06);transform:scale(1.005)}
 .drop-zone .dz-icon{font-size:48px;margin-bottom:12px;opacity:0.7}
 .drop-zone .dz-text{font-size:16px;color:var(--text);margin-bottom:8px}
-.drop-zone .dz-hint{font-size: 14px;color:var(--muted)}
+.drop-zone .dz-hint{font-size: 16px;color:var(--muted)}
 .drop-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size: 14px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all var(--transition);font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size: 16px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all var(--transition);font-family:inherit}
 .btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2)}
 .btn-primary{background:rgba(232,160,64,0.15);border-color:rgba(232,160,64,0.3);color:var(--primary)}
 .btn-primary:hover{background:rgba(232,160,64,0.25);border-color:var(--primary)}
-.btn-sm{padding:5px 10px;font-size: 13px}
+.btn-sm{padding:5px 10px;font-size: 14px}
 .btn-group{display:flex;gap:8px;flex-wrap:wrap}
 
 /* Tables */
-.data-table{width:100%;border-collapse:collapse;font-size: 14px}
+.data-table{width:100%;border-collapse:collapse;font-size: 16px}
 .data-table th{text-align:left;padding:10px 12px;background:rgba(255,255,255,0.04);color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2}
 .data-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:middle}
 .data-table tr{transition:background var(--transition)}
@@ -139,8 +131,8 @@ a:hover{color:var(--primary-hover)}
 /* Filters */
 .filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
 .filter-group{display:flex;align-items:center;gap:6px}
-.filter-group label{font-size: 13px;color:var(--muted);white-space:nowrap}
-select,textarea,input[type="text"],input[type="number"]{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 12px;font-size: 14px;font-family:inherit;outline:none;transition:border-color var(--transition)}
+.filter-group label{font-size: 14px;color:var(--muted);white-space:nowrap}
+select,textarea,input[type="text"],input[type="number"]{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 12px;font-size: 16px;font-family:inherit;outline:none;transition:border-color var(--transition)}
 select:focus,textarea:focus,input:focus{border-color:var(--primary)}
 select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
 textarea{resize:vertical;min-height:100px;width:100%}
@@ -159,7 +151,7 @@ textarea{resize:vertical;min-height:100px;width:100%}
 .podium-block.gold .podium-score{color:#FFD700}
 .podium-block.silver .podium-score{color:#C0C0C0}
 .podium-block.bronze .podium-score{color:#CD7F32}
-.podium-label{margin-top:8px;font-size: 13px;color:var(--muted);font-weight:500}
+.podium-label{margin-top:8px;font-size: 14px;color:var(--muted);font-weight:500}
 
 /* Charts */
 .chart-container{position:relative;display:flex;align-items:center;justify-content:center}
@@ -168,7 +160,7 @@ textarea{resize:vertical;min-height:100px;width:100%}
 
 /* Sliders */
 .slider-group{margin-bottom:16px}
-.slider-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size: 14px}
+.slider-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size: 16px}
 .slider-header .label{color:var(--text)}
 .slider-header .value{color:var(--primary);font-family:'JetBrains Mono',monospace}
 input[type="range"]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:rgba(255,255,255,0.1);outline:none;margin:8px 0}
@@ -181,7 +173,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .tag-success{background:rgba(74,222,128,0.15);color:var(--success)}
 
 /* Toggle */
-.toggle-wrap{display:flex;align-items:center;gap:8px;font-size: 14px;color:var(--muted)}
+.toggle-wrap{display:flex;align-items:center;gap:8px;font-size: 16px;color:var(--muted)}
 .toggle{position:relative;width:40px;height:22px;cursor:pointer}
 .toggle input{opacity:0;width:0;height:0}
 .toggle .track{position:absolute;inset:0;background:rgba(255,255,255,0.1);border-radius:11px;transition:background var(--transition)}
@@ -205,7 +197,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .match-rank{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--primary);width:48px;text-align:center}
 .match-info{flex:1}
 .match-info h4{font-size:16px;margin-bottom:4px;font-family:'Inter',sans-serif}
-.match-info p{font-size: 13px;color:var(--muted);line-height:1.6}
+.match-info p{font-size: 14px;color:var(--muted);line-height:1.6}
 .match-score{text-align:right}
 .match-score .big{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--primary)}
 .match-score .small{font-size:11px;color:var(--muted)}
@@ -236,7 +228,7 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 
 /* Tooltip */
 .tooltip-wrap{position:relative;cursor:help}
-.tooltip-wrap .tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(20,20,30,0.95);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size: 13px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--transition);z-index:50}
+.tooltip-wrap .tooltip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:rgba(20,20,30,0.95);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size: 14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity var(--transition);z-index:50}
 .tooltip-wrap:hover .tooltip{opacity:1}
 
 .hidden{display:none!important}
@@ -246,9 +238,29 @@ input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;hei
 .text-center{text-align:center}
 .text-muted{color:var(--muted)}
 .text-primary{color:var(--primary)}
-.text-sm{font-size: 13px}
+.text-sm{font-size: 14px}
 .flex-between{display:flex;justify-content:space-between;align-items:center}
 .gap-12{gap:12px}
+
+select option{background:#1a1a24;color:#e8e8e8;}
+select{background:rgba(255,255,255,0.05)!important;}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+
+.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}}
 
 select option{background:#1a1a24;color:#e8e8e8;}
 select{background:rgba(255,255,255,0.05)!important;}
@@ -293,7 +305,6 @@ select{background:rgba(255,255,255,0.05)!important;}
   <div class="sidebar-footer">University Insight Suite</div>
 </aside>
 <button class="collapse-btn" id="collapseBtn" onclick="toggleSidebar()" aria-label="收起侧栏">◀</button>
-
 
 <button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
 
@@ -473,7 +484,7 @@ select{background:rgba(255,255,255,0.05)!important;}
       <div class="glass-card">
         <h3 style="font-size:15px;margin-bottom:16px;font-family:'Inter',sans-serif;font-weight:600">输入岗位描述</h3>
         <textarea id="jdInput" placeholder="粘贴 JD 内容，或在下方使用结构化输入..."></textarea>
-        <div style="margin:12px 0;font-size: 14px;color:var(--muted);text-align:center">── 或结构化输入 ──</div>
+        <div style="margin:12px 0;font-size: 16px;color:var(--muted);text-align:center">── 或结构化输入 ──</div>
         <div class="filter-group mb-16">
           <label>岗位类型</label>
           <select id="jdPosition"><option value="技术类">技术类</option><option value="产品类">产品类</option><option value="设计类">设计类</option><option value="研发类">研发类</option><option value="生产类">生产类</option><option value="运营类">运营类</option><option value="市场类">市场类</option><option value="职能类">职能类</option><option value="管理类">管理类</option></select>
@@ -482,7 +493,7 @@ select{background:rgba(255,255,255,0.05)!important;}
           <label class="text-sm text-muted" style="display:block;margin-bottom:6px">技能关键词（逗号分隔）</label>
           <input type="text" id="jdSkills" placeholder="例: Python, 机器学习, 数据分析" style="width:100%">
         </div>
-        <h4 style="font-size: 14px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">维度权重调整</h4>
+        <h4 style="font-size: 16px;margin-bottom:12px;font-family:'Inter',sans-serif;font-weight:600">维度权重调整</h4>
         <div id="weightSliders"></div>
         <button class="btn btn-primary" style="width:100%;margin-top:16px;justify-content:center" onclick="runJdMatch()">🔍 开始匹配分析</button>
       </div>
@@ -1056,6 +1067,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btn) btn.textContent = '▶';
   }
 });
+
+
 // === SIDEBAR TOGGLE ===
 function toggleSidebar(){
   var sb=document.getElementById('sidebar');

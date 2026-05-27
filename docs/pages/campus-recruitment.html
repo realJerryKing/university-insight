@@ -32,14 +32,6 @@
   --shadow: 0 8px 32px rgba(0,0,0,0.4);
   --shadow-glow: 0 0 20px var(--primary-glow);
 
-  --font-body: 'Inter','Noto Sans SC',-apple-system,sans-serif;
-  --font-heading: 'Noto Serif SC','Inter',serif;
-  --font-mono: 'JetBrains Mono',monospace;
-  --glass: rgba(255,255,255,0.05);
-  --surface: rgba(255,255,255,0.03);
-  --sidebar-w: 250px;
-  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
-
   --muted: #6b7280;
   --radius: 12px;
   --radius-sm: 8px;
@@ -179,7 +171,7 @@ h1,h2,h3,h4{font-family:'Noto Serif SC',serif;font-weight:700}
 /* ROI Metrics */
 .roi-metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
 .roi-metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center}
-.roi-metric .value{font-family:'JetBrains Mono',monospace;font-size: 1.8rem;color:var(--primary);font-weight:700}
+.roi-metric .value{font-family:'JetBrains Mono',monospace;font-size: 2.2rem;color:var(--primary);font-weight:700}
 .roi-metric .label{font-size:0.75rem;color:var(--muted);margin-top:4px}
 
 /* Tags */
@@ -233,6 +225,26 @@ select{background:rgba(255,255,255,0.05)!important;}
 .sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
 .sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
 .sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+
+.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}}
+
+select option{background:#1a1a24;color:#e8e8e8;}
+select{background:rgba(255,255,255,0.05)!important;}
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
 .collapse-btn{position:fixed;top:50%;z-index:101;width:24px;height:56px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:0 8px 8px 0;color:var(--muted);font-size:0.7rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition);transform:translateY(-50%);left:var(--sidebar-w)}
 .collapse-btn:hover{color:var(--primary);border-color:var(--primary)}
 .sidebar.collapsed~.collapse-btn{left:0}
@@ -262,7 +274,6 @@ select{background:rgba(255,255,255,0.05)!important;}
   <div class="sidebar-footer">University Insight Suite</div>
 </aside>
 <button class="collapse-btn" id="collapseBtn" onclick="toggleSidebar()" aria-label="收起侧栏">◀</button>
-
 
 <main class="main">
   <section class="hero">
@@ -1220,6 +1231,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btn) btn.textContent = '▶';
   }
 });
+
+
+// === FIX TALENT_FLOW ===
+(function(){
+  if(typeof TALENT_FLOW==='undefined')return;
+  if(!Array.isArray(TALENT_FLOW)){
+    var arr=[];
+    Object.keys(TALENT_FLOW).forEach(function(school){
+      var d=TALENT_FLOW[school];
+      arr.push({
+        school:school,
+        cities:(d.cities||[]).map(function(c){return typeof c==='object'?c:{name:c,pct:'-'}}),
+        industries:(d.industries||[]).map(function(i){return typeof i==='object'?i:{name:i,pct:'-'}}),
+        employers:d.employers||[],
+        deepRate:d.deepRate||'-',
+        year:d.year||2024
+      });
+    });
+    window.TALENT_FLOW=arr;
+  }
+})();
+// === END FIX TALENT_FLOW ===
+
 // === SIDEBAR TOGGLE ===
 function toggleSidebar(){
   var sb=document.getElementById('sidebar');

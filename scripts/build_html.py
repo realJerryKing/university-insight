@@ -38,13 +38,74 @@ def parse_num(s):
 # ============================================================
 # 1. 构建高校信息检索数据
 # ============================================================
+
+# 城市 → 地区映射（直接用城市名，不用省份）
+CITY_REGION = {
+    "北京": "华北", "天津": "华北", "石家庄": "华北", "太原": "华北", "呼和浩特": "华北",
+    "上海": "华东", "南京": "华东", "杭州": "华东", "合肥": "华东", "福州": "华东",
+    "南昌": "华东", "济南": "华东", "青岛": "华东", "苏州": "华东", "无锡": "华东",
+    "徐州": "华东", "宁波": "华东", "厦门": "华东",
+    "广州": "华南", "深圳": "华南", "南宁": "华南", "海口": "华南",
+    "武汉": "华中", "长沙": "华中", "郑州": "华中", "湘潭": "华中", "开封": "华中",
+    "成都": "西南", "重庆": "西南", "贵阳": "西南", "昆明": "西南", "拉萨": "西南",
+    "雅安": "西南",
+    "西安": "西北", "兰州": "西北", "西宁": "西北", "银川": "西北", "乌鲁木齐": "西北",
+    "石河子": "西北", "咸阳": "西北",
+    "沈阳": "东北", "大连": "东北", "长春": "东北", "哈尔滨": "东北", "延吉": "东北",
+}
+
+# 特殊标签
+SPECIAL_TAGS = {
+    "C9联盟": ["北京大学", "清华大学", "浙江大学", "复旦大学", "上海交通大学",
+                "南京大学", "中国科学技术大学", "哈尔滨工业大学", "西安交通大学"],
+    "华东五校": ["浙江大学", "复旦大学", "上海交通大学", "南京大学", "中国科学技术大学"],
+    "国防七子": ["北京航空航天大学", "北京理工大学", "哈尔滨工业大学",
+                "哈尔滨工程大学", "南京航空航天大学", "南京理工大学", "西北工业大学"],
+    "两电一邮": ["电子科技大学", "西安电子科技大学", "北京邮电大学"],
+    "建筑老八校": ["清华大学", "同济大学", "东南大学", "天津大学",
+                  "华南理工大学", "重庆大学", "哈尔滨工业大学", "西安建筑科技大学"],
+    "五院四系": ["中国政法大学", "西南政法大学", "华东政法大学",
+                "中南财经政法大学", "西北政法大学", "北京大学", "中国人民大学",
+                "武汉大学", "吉林大学"],
+}
+
+# 城市 → 省份
+CITY_PROVINCE = {
+    "北京": "北京", "天津": "天津", "上海": "上海", "重庆": "重庆",
+    "哈尔滨": "黑龙江", "长春": "吉林", "沈阳": "辽宁", "大连": "辽宁", "延吉": "吉林",
+    "南京": "江苏", "苏州": "江苏", "无锡": "江苏", "徐州": "江苏",
+    "杭州": "浙江", "宁波": "浙江",
+    "合肥": "安徽", "福州": "福建", "厦门": "福建", "南昌": "江西",
+    "济南": "山东", "青岛": "山东",
+    "广州": "广东", "深圳": "广东",
+    "武汉": "湖北", "长沙": "湖南", "湘潭": "湖南",
+    "郑州": "河南", "开封": "河南",
+    "成都": "四川", "雅安": "四川",
+    "西安": "陕西", "咸阳": "陕西",
+    "兰州": "甘肃", "贵阳": "贵州", "昆明": "云南",
+    "太原": "山西", "呼和浩特": "内蒙古",
+    "南宁": "广西", "海口": "海南",
+    "拉萨": "西藏", "西宁": "青海", "银川": "宁夏", "乌鲁木齐": "新疆", "石河子": "新疆",
+    "石家庄": "河北",
+}
+
+
+def get_tags(name, level):
+    """为学校生成标签"""
+    tags = [t for t in level if t in ("985", "211", "双一流")]
+    for tag_name, members in SPECIAL_TAGS.items():
+        if name in members:
+            tags.append(tag_name)
+    return tags
+
+
 def build_university_search():
     univ = load_json("universities.json")
     intl = load_json("international_universities.json")
     disc = load_csv("disciplines.csv")
     rankings = load_csv("rankings.csv")
 
-    # 学科评估聚合: 学校 -> {A+: n, A: n, A-: n, B+: n}
+    # 学科评估聚合
     disc_map = {}
     for row in disc:
         school = row["院校"]
@@ -59,30 +120,19 @@ def build_university_search():
     for row in rankings:
         rank_map[row["name"]] = int(row["rank"]) if row.get("rank") else 999
 
-    # 省份 -> 地区映射
-    region_map = {
-        "北京": "华北", "天津": "华北", "河北": "华北", "山西": "华北", "内蒙古": "华北",
-        "上海": "华东", "江苏": "华东", "浙江": "华东", "安徽": "华东", "福建": "华东",
-        "江西": "华东", "山东": "华东",
-        "广东": "华南", "广西": "华南", "海南": "华南",
-        "湖北": "华中", "湖南": "华中", "河南": "华中",
-        "四川": "西南", "重庆": "西南", "贵州": "西南", "云南": "西南", "西藏": "西南",
-        "陕西": "西北", "甘肃": "西北", "青海": "西北", "宁夏": "西北", "新疆": "西北",
-        "辽宁": "东北", "吉林": "东北", "黑龙江": "东北",
-    }
+    # 去重：收集中国高校名称，用于过滤国际高校
+    cn_names = set(univ.keys())
 
     schools = []
     for i, (name, info) in enumerate(univ.items()):
         d = disc_map.get(name, {"A+": 0, "A": 0, "A-": 0, "B+": 0})
         city = info.get("城市", "")
-        province = city  # 简化
         level = info.get("层次", [])
         emp = info.get("就业概况", {})
         research = info.get("科研概况", {})
         faculty = info.get("师资概况", {})
         students = info.get("生源概况", {})
 
-        # 提取数值
         employment_rate = parse_num(emp.get("就业率", ""))
         academicians = faculty.get("两院院士") if isinstance(faculty.get("两院院士"), (int, float)) else parse_num(faculty.get("两院院士", ""))
         student_count = parse_num(students.get("在校生规模", ""))
@@ -93,8 +143,8 @@ def build_university_search():
             "name": name,
             "en": "",
             "city": city,
-            "province": province,
-            "region": region_map.get(city, "其他"),
+            "province": CITY_PROVINCE.get(city, city),
+            "region": CITY_REGION.get(city, "其他"),
             "level": level,
             "ranking": rank_map.get(name, 999),
             "aplus": d["A+"],
@@ -104,7 +154,7 @@ def build_university_search():
             "academicians": int(academicians) if academicians else 0,
             "qs": 0,
             "students": int(student_count) if student_count else 0,
-            "tags": [t for t in level if t in ["985", "211", "双一流"]],
+            "tags": get_tags(name, level),
             "dominance": info.get("类型", "").replace("类", "").split("/")[0:2] if info.get("类型") else [],
             "subjects": {},
             "researchFunding": int(research_funding) if research_funding else 0,
@@ -123,20 +173,25 @@ def build_university_search():
             "dataYear": emp.get("数据年份", ""),
         })
 
-    # 国际高校
+    # 国际高校（去重：跳过已在中国高校列表中的）
     intl_schools = intl.get("高校", [])
     for j, s in enumerate(intl_schools):
+        cn_name = s.get("name_cn", "")
+        en_name = s.get("name", "")
+        # 跳过重复
+        if cn_name in cn_names:
+            continue
         r = s.get("rankings", {})
         adm = s.get("admission", {})
         emp = s.get("employment", {})
         enr = s.get("enrollment", {})
         schools.append({
             "id": len(schools) + 1,
-            "name": s.get("name_cn", s.get("name", "")),
-            "en": s.get("name", ""),
+            "name": cn_name,
+            "en": en_name,
             "city": s.get("city", ""),
             "country": s.get("country", ""),
-            "region": s.get("region", "国际"),
+            "region": s.get("country", "国际"),
             "level": ["国际"],
             "ranking": r.get("qs_2026", 999),
             "aplus": 0, "a": 0, "bplus": 0,
