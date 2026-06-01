@@ -72,17 +72,30 @@ def generate_template(universities, provinces, year=2024):
     return template
 
 
-if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("用法: python3 import_scores.py <json_file>")
-        print("或:   python3 import_scores.py --template")
-        sys.exit(1)
+def find_score_files():
+    """Auto-discover score JSON files in data directory."""
+    data_dir = SKILL_ROOT / "data"
+    patterns = ["*scores*.json", "*score*.json", "*分数线*.json"]
+    found = []
+    for pat in patterns:
+        found.extend(data_dir.glob(pat))
+    return sorted(set(found))
 
-    if sys.argv[1] == "--template":
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 2 and sys.argv[1] == "--template":
         template = generate_template(
             ["北京大学", "清华大学"],
             ["北京", "上海", "广东", "浙江", "江苏"]
         )
         print(json.dumps(template, ensure_ascii=False, indent=2))
-    else:
+    elif len(sys.argv) >= 2:
         import_scores(sys.argv[1])
+    else:
+        files = find_score_files()
+        if not files:
+            print("未发现分数线数据文件，跳过导入")
+            sys.exit(0)
+        for f in files:
+            print(f"导入 {f.name}...")
+            import_scores(str(f))

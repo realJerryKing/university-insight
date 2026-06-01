@@ -58,8 +58,24 @@ def import_admission(json_path):
     print(f"导入完成: 新增 {added}, 跳过(已存在) {skipped}")
 
 
+def find_admission_files():
+    """Auto-discover admission JSON files in data directory."""
+    data_dir = Path(__file__).resolve().parent.parent / "data"
+    patterns = ["*admission*.json", "*报录比*.json", "*考研*.json"]
+    found = []
+    for pat in patterns:
+        found.extend(data_dir.glob(pat))
+    return sorted(set(found))
+
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("用法: python3 import_admission.py <json_file>")
-        sys.exit(1)
-    import_admission(sys.argv[1])
+    if len(sys.argv) >= 2:
+        import_admission(sys.argv[1])
+    else:
+        files = find_admission_files()
+        if not files:
+            print("未发现考研报录比数据文件，跳过导入")
+            sys.exit(0)
+        for f in files:
+            print(f"导入 {f.name}...")
+            import_admission(str(f))
