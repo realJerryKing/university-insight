@@ -205,6 +205,1415 @@ select option:hover,select option:checked{background:#2a2a3a;color:#fff}
   .conf-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
 }
 
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+
+.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}}
+
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+
+.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}}
+
+
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,17,23,0.97);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform var(--transition)}
+.sidebar.collapsed{transform:translateX(-100%)}
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-header h2{font-family:var(--font-heading);font-size:1.15rem;color:var(--primary)}
+.sidebar-header p{font-size:0.72rem;color:var(--muted);margin-top:4px}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:var(--muted);font-size:0.88rem;font-weight:500;transition:all var(--transition);border-left:3px solid transparent;text-decoration:none}
+.sidebar-nav a:hover{color:var(--text);background:var(--surface);border-left-color:rgba(255,255,255,0.15)}
+.sidebar-nav a.active{color:var(--primary);background:rgba(139,157,195,0.08);border-left-color:var(--primary)}
+.sidebar-nav a .icon{font-size:1.05rem;width:22px;text-align:center}
+.sidebar-footer{padding:14px 20px;border-top:1px solid var(--border);font-size:0.65rem;color:var(--muted)}
+.collapse-btn{position:fixed;top:50%;z-index:101;width:24px;height:56px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:0 8px 8px 0;color:var(--muted);font-size:0.7rem;display:flex;align-items:center;justify-content:center;transition:all var(--transition);transform:translateY(-50%);left:var(--sidebar-w)}
+.collapse-btn:hover{color:var(--primary);border-color:var(--primary)}
+.sidebar.collapsed~.collapse-btn{left:0}
+.main{margin-left:var(--sidebar-w);min-height:100vh;transition:margin-left var(--transition)}
+.sidebar.collapsed~.main{margin-left:0}
+.mobile-menu-btn{display:none;position:fixed;top:14px;left:14px;z-index:150;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:1.1rem;cursor:pointer}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.mobile-open{transform:translateX(0)}.main{margin-left:0;padding:0 16px 40px}.collapse-btn{display:none}.mobile-menu-btn{display:block}}
+</style>
+</head>
+<body>
+<button class="mobile-menu-btn" onclick="toggleMobile()" aria-label="菜单">☰</button>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" style="text-decoration:none;color:inherit;display:block">
+      <h2>🎓 University Insight</h2>
+      <p>高校智能分析平台</p>
+    </a>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="index.html"><span class="icon">🏠</span>首页</a>
+    <a href="university-search.html"><span class="icon">🏛️</span>高校信息检索</a>
+                <a href="academic-headhunter.html" class="active"><span class="icon">🔬</span>学术猎头</a>
+  </nav>
+  <div class="sidebar-footer">University Insight Suite</div>
+</aside>
+<button class="collapse-btn" id="collapseBtn" onclick="toggleSidebar()" aria-label="收起侧栏">◀</button>
+
+<!-- Sidebar -->
+<!-- Main Content -->
+<div class="main">
+  <div class="hero">
+    <h2>🔬 学术猎头</h2>
+    <p>顶会论文扫描 · 作者追踪 · 广播找人 · 候选人管理 — 全链路学术人才发现</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-scan">📄 顶会论文扫描</button>
+    <button class="tab-btn" data-tab="tab-author">👤 作者找人</button>
+    <button class="tab-btn" data-tab="tab-title">🔎 标题找人</button>
+    <button class="tab-btn" data-tab="tab-broadcast">📡 广播找人</button>
+    <button class="tab-btn" data-tab="tab-manage">📋 候选人管理</button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- ============ Tab 1: Conference Paper Scan ============ -->
+    <div class="tab-pane active" id="tab-scan">
+      <!-- Quick Direction Buttons -->
+      <div style="margin-bottom:18px">
+        <div class="section-label">快速方向</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="dir-btn" data-dir="llm" onclick="toggleDir(this)">🔥 大模型</button>
+          <button class="dir-btn" data-dir="cv" onclick="toggleDir(this)">👁️ CV/具身/自驾</button>
+          <button class="dir-btn" data-dir="robot" onclick="toggleDir(this)">🤖 机器人</button>
+        </div>
+      </div>
+
+      <!-- Conference Selector -->
+      <div class="section-label">会议筛选 (13个顶会)</div>
+      <div class="conf-grid" id="confGrid">
+        <label class="conf-item"><input type="checkbox" value="ICLR"> ICLR</label>
+        <label class="conf-item"><input type="checkbox" value="ICML"> ICML</label>
+        <label class="conf-item"><input type="checkbox" value="NeurIPS"> NeurIPS</label>
+        <label class="conf-item"><input type="checkbox" value="AAAI"> AAAI</label>
+        <label class="conf-item"><input type="checkbox" value="CVPR"> CVPR</label>
+        <label class="conf-item"><input type="checkbox" value="ICCV"> ICCV</label>
+        <label class="conf-item"><input type="checkbox" value="ECCV"> ECCV</label>
+        <label class="conf-item"><input type="checkbox" value="ACL"> ACL</label>
+        <label class="conf-item"><input type="checkbox" value="EMNLP"> EMNLP</label>
+        <label class="conf-item"><input type="checkbox" value="CoRL"> CoRL</label>
+        <label class="conf-item"><input type="checkbox" value="ICRA"> ICRA</label>
+        <label class="conf-item"><input type="checkbox" value="IROS"> IROS</label>
+        <label class="conf-item"><input type="checkbox" value="RSS"> RSS</label>
+      </div>
+
+      <!-- Year Range -->
+      <div class="section-label">年份</div>
+      <div class="pill-grid" id="yearPills">
+        <span class="pill" data-year="2018" onclick="togglePill(this)">2018</span>
+        <span class="pill" data-year="2019" onclick="togglePill(this)">2019</span>
+        <span class="pill" data-year="2020" onclick="togglePill(this)">2020</span>
+        <span class="pill" data-year="2021" onclick="togglePill(this)">2021</span>
+        <span class="pill" data-year="2022" onclick="togglePill(this)">2022</span>
+        <span class="pill" data-year="2023" onclick="togglePill(this)">2023</span>
+        <span class="pill" data-year="2024" onclick="togglePill(this)">2024</span>
+        <span class="pill" data-year="2025" onclick="togglePill(this)">2025</span>
+        <span class="pill" data-year="2026" onclick="togglePill(this)">2026</span>
+      </div>
+
+      <!-- Target Schools -->
+      <div class="section-label">目标院校</div>
+      <div class="pill-grid" id="schoolPills">
+        <span class="pill" data-school="HKU" onclick="togglePill(this)">HKU</span>
+        <span class="pill" data-school="CUHK" onclick="togglePill(this)">CUHK</span>
+        <span class="pill" data-school="HKUST" onclick="togglePill(this)">HKUST</span>
+        <span class="pill" data-school="PolyU" onclick="togglePill(this)">PolyU</span>
+        <span class="pill" data-school="CityU" onclick="togglePill(this)">CityU</span>
+        <span class="pill" data-school="NUS" onclick="togglePill(this)">NUS</span>
+        <span class="pill" data-school="NTU" onclick="togglePill(this)">NTU</span>
+        <span class="pill" data-school="UM" onclick="togglePill(this)">UM</span>
+        <span class="pill" data-school="THU" onclick="togglePill(this)">清华</span>
+        <span class="pill" data-school="PKU" onclick="togglePill(this)">北大</span>
+        <span class="pill" data-school="ZJU" onclick="togglePill(this)">浙大</span>
+        <span class="pill" data-school="SJTU" onclick="togglePill(this)">上交</span>
+        <span class="pill" data-school="Fudan" onclick="togglePill(this)">复旦</span>
+        <span class="pill" data-school="USTC" onclick="togglePill(this)">中科大</span>
+        <span class="pill" data-school="HIT" onclick="togglePill(this)">哈工大</span>
+        <span class="pill" data-school="HUST" onclick="togglePill(this)">华科</span>
+        <span class="pill" data-school="WHU" onclick="togglePill(this)">武大</span>
+        <span class="pill" data-school="NWPU" onclick="togglePill(this)">西工大</span>
+        <span class="pill" data-school="NJU" onclick="togglePill(this)">南大</span>
+        <span class="pill" data-school="SEU" onclick="togglePill(this)">东南</span>
+        <span class="pill" data-school="NKU" onclick="togglePill(this)">南开</span>
+        <span class="pill" data-school="CUHKSZ" onclick="togglePill(this)">港中深</span>
+        <span class="pill" data-school="CAS" onclick="togglePill(this)">CAS</span>
+        <span class="pill" data-school="BUAA" onclick="togglePill(this)">北航</span>
+        <span class="pill" data-school="BIT" onclick="togglePill(this)">北理</span>
+        <span class="pill" data-school="TJU" onclick="togglePill(this)">同济</span>
+        <span class="pill" data-school="Stanford" onclick="togglePill(this)">Stanford</span>
+        <span class="pill" data-school="MIT" onclick="togglePill(this)">MIT</span>
+        <span class="pill" data-school="CMU" onclick="togglePill(this)">CMU</span>
+        <span class="pill" data-school="Harvard" onclick="togglePill(this)">Harvard</span>
+        <span class="pill" data-school="UCB" onclick="togglePill(this)">UCB</span>
+        <span class="pill" data-school="UIUC" onclick="togglePill(this)">UIUC</span>
+        <span class="pill" data-school="UCSD" onclick="togglePill(this)">UCSD</span>
+        <span class="pill" data-school="JHU" onclick="togglePill(this)">JHU</span>
+        <span class="pill" data-school="Princeton" onclick="togglePill(this)">Princeton</span>
+        <span class="pill" data-school="Cornell" onclick="togglePill(this)">Cornell</span>
+        <span class="pill" data-school="UW" onclick="togglePill(this)">UW</span>
+        <span class="pill" data-school="Oxford" onclick="togglePill(this)">Oxford</span>
+        <span class="pill" data-school="Cambridge" onclick="togglePill(this)">Cambridge</span>
+        <span class="pill" data-school="IC" onclick="togglePill(this)">IC</span>
+        <span class="pill" data-school="UCL" onclick="togglePill(this)">UCL</span>
+        <span class="pill" data-school="ETH" onclick="togglePill(this)">ETH</span>
+        <span class="pill" data-school="EPFL" onclick="togglePill(this)">EPFL</span>
+        <span class="pill" data-school="TUM" onclick="togglePill(this)">TUM</span>
+        <span class="pill" data-school="KAIST" onclick="togglePill(this)">KAIST</span>
+        <span class="pill" data-school="UTokyo" onclick="togglePill(this)">UTokyo</span>
+        <span class="pill" data-school="UPenn" onclick="togglePill(this)">UPenn</span>
+        <span class="pill" data-school="USyd" onclick="togglePill(this)">USyd</span>
+      </div>
+
+      <!-- Direction Filter -->
+      <div class="section-label">研究方向</div>
+      <div class="pill-grid" id="dirPills">
+        <span class="pill" data-topic="LLM" onclick="togglePill(this)">LLM</span>
+        <span class="pill" data-topic="多模态" onclick="togglePill(this)">多模态</span>
+        <span class="pill" data-topic="VLA" onclick="togglePill(this)">VLA</span>
+        <span class="pill" data-topic="世界模型" onclick="togglePill(this)">世界模型</span>
+        <span class="pill" data-topic="生成扩散" onclick="togglePill(this)">生成扩散</span>
+        <span class="pill" data-topic="具身" onclick="togglePill(this)">具身</span>
+        <span class="pill" data-topic="自驾" onclick="togglePill(this)">自驾</span>
+        <span class="pill" data-topic="强化学习" onclick="togglePill(this)">强化学习</span>
+        <span class="pill" data-topic="CV" onclick="togglePill(this)">CV</span>
+        <span class="pill" data-topic="3D" onclick="togglePill(this)">3D</span>
+        <span class="pill" data-topic="图学习" onclick="togglePill(this)">图学习</span>
+        <span class="pill" data-topic="高效" onclick="togglePill(this)">高效</span>
+      </div>
+
+      <!-- Keyword + Actions -->
+      <div style="display:flex;gap:10px;align-items:end;margin-top:18px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">
+          <div class="section-label" style="margin-top:0">关键词</div>
+          <input type="text" id="keywordInput" placeholder="论文标题关键词匹配...">
+        </div>
+        <button class="btn btn-primary" onclick="runScan()">🔍 开始扫描</button>
+        <button class="btn" onclick="resetScan()">🔄 重置</button>
+        <button class="btn" onclick="exportScanResults()">📥 导出结果</button>
+      </div>
+
+      <!-- Oral/Spotlight toggle -->
+      <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+        <label style="display:flex;align-items:center;gap:6px;font-size:.8rem;cursor:pointer;color:var(--muted)">
+          <input type="checkbox" id="oralOnly" style="accent-color:var(--primary)"> 仅 Oral/Spotlight
+        </label>
+        <div style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn btn-sm" onclick="sortScan('papers')">按论文数</button>
+          <button class="btn btn-sm" onclick="sortScan('citations')">按引用数</button>
+          <button class="btn btn-sm" onclick="sortScan('freq')">按频次</button>
+        </div>
+      </div>
+
+      <!-- Summary bar -->
+      <div class="stats-bar" id="scanSummary" style="margin-top:16px;display:none">
+        <span>共 <span class="stat-val" id="scanTotalPapers">0</span> 篇论文</span>
+        <span><span class="stat-val" id="scanTotalAuthors">0</span> 位研究者</span>
+        <span><span class="stat-val" id="scanTotalInst">0</span> 个机构</span>
+      </div>
+
+      <!-- Circle Overview -->
+      <div class="circle-overview" id="circleOverview" style="display:none">
+        <h4>⭐ 圈子速览 — 高频研究者 (≥2篇)</h4>
+        <div id="circleList"></div>
+      </div>
+
+      <!-- Results -->
+      <div id="scanResults"></div>
+    </div>
+
+    <!-- ============ Tab 2: Author Search ============ -->
+    <div class="tab-pane" id="tab-author">
+      <div style="display:flex;gap:10px;align-items:end;margin-bottom:20px">
+        <div style="flex:1">
+          <div class="section-label" style="margin-top:0">搜索作者</div>
+          <input type="text" id="authorSearchInput" placeholder="输入姓名（中文拼音或英文全名），如 luo ping / Yann LeCun">
+        </div>
+        <button class="btn btn-primary" onclick="searchAuthor()">🔍 搜索</button>
+      </div>
+
+      <div id="authorResults" style="display:none">
+        <div style="display:flex;gap:20px">
+          <!-- Left: Candidate list -->
+          <div style="width:38%;min-width:280px">
+            <div class="section-label">候选人列表</div>
+            <div style="display:flex;gap:6px;margin-bottom:10px">
+              <button class="btn btn-sm" onclick="sortAuthors('papers')">论文数</button>
+              <button class="btn btn-sm" onclick="sortAuthors('hindex')">h-index</button>
+              <button class="btn btn-sm" onclick="sortAuthors('relevance')">相关度</button>
+            </div>
+            <input type="text" id="authorFilterInput" placeholder="筛选: VLA, CUHK ..." oninput="filterAuthors()" style="margin-bottom:10px">
+            <div id="authorList"></div>
+          </div>
+
+          <!-- Right: Profile -->
+          <div style="flex:1">
+            <!-- Quality signal card -->
+            <div id="signalCard" class="signal-card glass-card" style="display:none"></div>
+            <!-- Publication list -->
+            <div id="pubList" style="display:none">
+              <div class="section-label">发表列表</div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+                <select id="pubYearFrom" onchange="filterPubs()" style="width:auto;padding:5px 8px;font-size:.78rem">
+                  <option value="">起始年</option>
+                  <option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option>
+                </select>
+                <span style="color:var(--muted)">—</span>
+                <select id="pubYearTo" onchange="filterPubs()" style="width:auto;padding:5px 8px;font-size:.78rem">
+                  <option value="">结束年</option>
+                  <option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option>
+                </select>
+              </div>
+              <table class="data-table" id="pubTable">
+                <thead><tr><th>年份</th><th>论文</th><th>会议</th><th>角色</th><th>引用</th></tr></thead>
+                <tbody id="pubBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ Tab 3: Title Search ============ -->
+    <div class="tab-pane" id="tab-title">
+      <div style="display:flex;gap:10px;align-items:end;margin-bottom:20px">
+        <div style="flex:1">
+          <div class="section-label" style="margin-top:0">标题关键词搜索</div>
+          <input type="text" id="titleSearchInput" placeholder="输入论文标题关键词，如 world model autonomous driving">
+        </div>
+        <label style="display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--muted);white-space:nowrap">
+          <input type="checkbox" id="arxivToggle" style="accent-color:var(--primary)"> 含 ArXiv
+        </label>
+        <button class="btn btn-primary" onclick="searchTitle()">🔍 搜索</button>
+      </div>
+      <div id="titleResults"></div>
+    </div>
+
+    <!-- ============ Tab 4: Broadcast ============ -->
+    <div class="tab-pane" id="tab-broadcast">
+      <div class="glass-card" style="margin-bottom:20px">
+        <div class="section-label" style="margin-top:0">广播搜索条件</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+          <div>
+            <label style="font-size:.72rem;color:var(--muted);display:block;margin-bottom:4px">姓名 *</label>
+            <input type="text" id="bcName" placeholder="Zhang Wei">
+          </div>
+          <div>
+            <label style="font-size:.72rem;color:var(--muted);display:block;margin-bottom:4px">机构 (可选)</label>
+            <input type="text" id="bcInst" placeholder="HKU, tsinghua">
+          </div>
+          <div>
+            <label style="font-size:.72rem;color:var(--muted);display:block;margin-bottom:4px">研究方向 (可选)</label>
+            <input type="text" id="bcDir" placeholder="LLM, robotics">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">15 通道搜索</div>
+      <div class="channel-grid" id="channelGrid"></div>
+
+      <!-- Email Inference -->
+      <div class="glass-card" style="margin-top:24px">
+        <div class="section-label" style="margin-top:0">📧 邮箱推断</div>
+        <div style="display:flex;gap:10px;margin-bottom:14px">
+          <input type="text" id="emailName" placeholder="英文全名，如 Wei Zhang">
+          <input type="text" id="emailInst" placeholder="机构关键词，如 HKU, tsinghua" style="width:220px">
+          <button class="btn btn-primary" onclick="inferEmail()">推断邮箱</button>
+        </div>
+        <div id="emailResults"></div>
+        <p style="font-size:.7rem;color:var(--muted);margin-top:8px">💡 提示：通过 ArXiv 论文页面的 "Author Information" 可确认作者真实邮箱</p>
+      </div>
+
+      <!-- Search History -->
+      <div class="glass-card" style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="section-label" style="margin-top:0">搜索历史</div>
+          <button class="btn btn-sm" onclick="clearBroadcastHistory()">清空</button>
+        </div>
+        <div class="history-list" id="broadcastHistory"></div>
+      </div>
+    </div>
+
+    <!-- ============ Tab 5: Candidate Management ============ -->
+    <div class="tab-pane" id="tab-manage">
+      <!-- Stats Dashboard -->
+      <div class="dash-cards">
+        <div class="dash-card"><div class="dc-val" style="color:var(--warning)" id="cntPending">0</div><div class="dc-label">🟡 待跟进</div></div>
+        <div class="dash-card"><div class="dc-val" style="color:var(--info)" id="cntContacted">0</div><div class="dc-label">🔵 已联系</div></div>
+        <div class="dash-card"><div class="dc-val" style="color:var(--muted)" id="cntRejected">0</div><div class="dc-label">⚫ 不合适</div></div>
+        <div class="dash-card"><div class="dc-val" style="color:var(--primary)" id="cntTotal">0</div><div class="dc-label">📊 总计</div></div>
+      </div>
+
+      <!-- Filter bar -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+        <select id="statusFilter" onchange="renderCandidates()" style="width:auto;padding:7px 10px;font-size:.8rem">
+          <option value="all">全部状态</option>
+          <option value="pending">🟡 待跟进</option>
+          <option value="contacted">🔵 已联系</option>
+          <option value="rejected">⚫ 不合适</option>
+        </select>
+        <input type="text" id="instFilter" placeholder="筛选机构..." oninput="renderCandidates()" style="width:160px">
+        <input type="text" id="dirFilter" placeholder="筛选方向..." oninput="renderCandidates()" style="width:160px">
+        <select id="sortFilter" onchange="renderCandidates()" style="width:auto;padding:7px 10px;font-size:.8rem">
+          <option value="updated">最近更新</option>
+          <option value="name">姓名</option>
+          <option value="hindex">h-index</option>
+        </select>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn btn-sm" onclick="exportCSV()">📥 导出 CSV</button>
+          <button class="btn btn-sm" onclick="document.getElementById('importFile').click()">📤 导入候选人</button>
+          <input type="file" id="importFile" accept=".csv" style="display:none" onchange="importCSV(event)">
+        </div>
+      </div>
+
+      <!-- Candidate Table -->
+      <div style="overflow-x:auto">
+        <table class="data-table" id="candidateTable">
+          <thead><tr>
+            <th>姓名</th><th>机构</th><th>状态</th><th>方向标签</th><th>h-index</th><th>引用</th><th>一作数</th><th>备注</th><th>操作</th>
+          </tr></thead>
+          <tbody id="candidateBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /tab-content -->
+</div><!-- /main -->
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>编辑候选人</h3>
+    <input type="hidden" id="editId">
+    <label>姓名</label>
+    <input type="text" id="editName" readonly style="opacity:.6">
+    <label>状态</label>
+    <div class="radio-group">
+      <label><input type="radio" name="editStatus" value="pending"><span>🟡 待跟进</span></label>
+      <label><input type="radio" name="editStatus" value="contacted"><span>🔵 已联系</span></label>
+      <label><input type="radio" name="editStatus" value="rejected"><span>⚫ 不合适</span></label>
+    </div>
+    <label>备注</label>
+    <textarea id="editNotes" rows="3" placeholder="添加备注..."></textarea>
+    <label>方向标签 (逗号分隔)</label>
+    <input type="text" id="editTags" placeholder="LLM, VLA, 具身">
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveCandidate()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ DEMO DATA ============
+const DEMO_PAPERS = [
+  {id:1,title:"Visual Language Action Models for Robotic Manipulation",conf:"ICLR",year:2025,type:"Oral",topics:["VLA","具身","LLM"],authors:[{name:"Yao Zhihao",inst:"CUHK",role:"first"},{name:"Li Fei",inst:"THU",role:"corresponding"}],insts:["CUHK","THU"],citations:128},
+  {id:2,title:"Scaling Laws for World Models in Autonomous Driving",conf:"NeurIPS",year:2025,type:"Spotlight",topics:["世界模型","自驾"],authors:[{name:"Wang Yunpeng",inst:"THU",role:"first"},{name:"Zhang Li",inst:"HKU",role:""}],insts:["THU","HKU"],citations:87},
+  {id:3,title:"LLM-Driven Multi-Agent Autonomous Driving Planning",conf:"CVPR",year:2025,type:"Oral",topics:["LLM","自驾"],authors:[{name:"Chen Ming",inst:"Stanford",role:"first"},{name:"Wang Yunpeng",inst:"THU",role:"corresponding"}],insts:["Stanford","THU"],citations:156},
+  {id:4,title:"Diffusion Policy for Contact-Rich Manipulation",conf:"CoRL",year:2024,type:"",topics:["生成扩散","具身","强化学习"],authors:[{name:"Chi Cheng",inst:"CMU",role:"first"},{name:"Li Fei",inst:"THU",role:"corresponding"}],insts:["CMU","THU"],citations:203},
+  {id:5,title:"3D Gaussian Splatting for Real-Time Scene Reconstruction",conf:"ICCV",year:2023,type:"Oral",topics:["3D","CV"],authors:[{name:"Kerbl Bernhard",inst:"INRIA",role:"first"},{name:"Drettakis George",inst:"INRIA",role:"corresponding"}],insts:["INRIA"],citations:1580},
+  {id:6,title:"Segment Anything in Medical Images",conf:"CVPR",year:2024,type:"Oral",topics:["CV","多模态"],authors:[{name:"Ma Jun",inst:"THU",role:"first"},{name:"He Yuting",inst:"PKU",role:"corresponding"}],insts:["THU","PKU"],citations:412},
+  {id:7,title:"RLHF Alignment for Large Language Models",conf:"ICML",year:2024,type:"Oral",topics:["LLM","强化学习"],authors:[{name:"Ouyang Long",inst:"OpenAI",role:"first"},{name:"Wu Jeffrey",inst:"Stanford",role:"corresponding"}],insts:["OpenAI","Stanford"],citations:3200},
+  {id:8,title:"Efficient Vision Transformers via Token Pruning",conf:"ECCV",year:2024,type:"",topics:["CV","高效"],authors:[{name:"Rao Yongming",inst:"PKU",role:"first"},{name:"Zhao Yiyang",inst:"PKU",role:""}],insts:["PKU"],citations:189},
+  {id:9,title:"UniSim: A Unified Simulator for Autonomous Driving",conf:"ICRA",year:2024,type:"Oral",topics:["自驾","世界模型","具身"],authors:[{name:"Yang Ze",inst:"Stanford",role:"first"},{name:"Li Fei",inst:"THU",role:"corresponding"}],insts:["Stanford","THU"],citations:267},
+  {id:10,title:"Graph Neural Networks for Molecular Property Prediction",conf:"NeurIPS",year:2023,type:"Spotlight",topics:["图学习"],authors:[{name:"Liu Yixin",inst:"NUS",role:"first"},{name:"Zhang Muhan",inst:"PKU",role:"corresponding"}],insts:["NUS","PKU"],citations:312},
+  {id:11,title:"VLA-Adapter: Efficient Vision-Language-Action Model",conf:"ICLR",year:2026,type:"Oral",topics:["VLA","具身","高效"],authors:[{name:"Luo Ping",inst:"HKU",role:"first"},{name:"Yao Zhihao",inst:"CUHK",role:"corresponding"}],insts:["HKU","CUHK"],citations:42},
+  {id:12,title:"World Model Pre-training for Embodied AI",conf:"ICML",year:2025,type:"Spotlight",topics:["世界模型","具身","LLM"],authors:[{name:"Li Fei",inst:"THU",role:"first"},{name:"Yang Ze",inst:"Stanford",role:""}],insts:["THU","Stanford"],citations:198},
+  {id:13,title:"Multimodal Foundation Models for Robotics",conf:"RSS",year:2025,type:"",topics:["多模态","具身","VLA"],authors:[{name:"Brohan Anthony",inst:"Google",role:"first"},{name:"Chi Cheng",inst:"CMU",role:""}],insts:["Google","CMU"],citations:155},
+  {id:14,title:"Text-to-3D Generation with Score Distillation",conf:"ICLR",year:2024,type:"Oral",topics:["3D","生成扩散"],authors:[{name:"Poole Ben",inst:"Google",role:"first"},{name:"Jain Ajay",inst:"NVIDIA",role:"corresponding"}],insts:["Google","NVIDIA"],citations:890},
+  {id:15,title:"Chain-of-Thought Reasoning in Large Language Models",conf:"NeurIPS",year:2023,type:"Oral",topics:["LLM"],authors:[{name:"Wei Jason",inst:"Google",role:"first"},{name:"Wang Xuezhi",inst:"Google",role:""}],insts:["Google"],citations:5600},
+  {id:16,title:"Language-Guided World Models for Interactive Agents",conf:"AAAI",year:2025,type:"Oral",topics:["LLM","世界模型","强化学习"],authors:[{name:"Gao Shanghua",inst:"PKU",role:"first"},{name:"Luo Ping",inst:"HKU",role:"corresponding"}],insts:["PKU","HKU"],citations:78},
+  {id:17,title:"Robust Visual SLAM for Dynamic Environments",conf:"ICRA",year:2025,type:"",topics:["CV","具身"],authors:[{name:"Zhang Yunzhou",inst:"SJTU",role:"first"},{name:"Wang Dan",inst:"ZJU",role:""}],insts:["SJTU","ZJU"],citations:34},
+  {id:18,title:"Efficient LLM Inference via Speculative Decoding",conf:"ICML",year:2024,type:"Spotlight",topics:["LLM","高效"],authors:[{name:"Leviathan Yaniv",inst:"Google",role:"first"},{name:"Chen Matan",inst:"Google",role:""}],insts:["Google"],citations:456},
+  {id:19,title:"Open-Vocabulary 3D Object Detection",conf:"CVPR",year:2024,type:"Oral",topics:["3D","CV","多模态"],authors:[{name:"Peng Songyou",inst:"ETH",role:"first"},{name:"Nießner Matthias",inst:"TUM",role:"corresponding"}],insts:["ETH","TUM"],citations:234},
+  {id:20,title:"Autonomous Driving with Foundation Models: A Survey",conf:"EMNLP",year:2024,type:"",topics:["自驾","LLM","多模态"],authors:[{name:"Hu Zhengjie",inst:"HKUST",role:"first"},{name:"Chen Liang",inst:"NUS",role:"corresponding"}],insts:["HKUST","NUS"],citations:167},
+  {id:21,title:"Embodied Task Planning with Large Language Models",conf:"CoRL",year:2025,type:"Oral",topics:["具身","LLM"],authors:[{name:"Huang Wenlong",inst:"UCB",role:"first"},{name:"Xia Fangkai",inst:"Microsoft",role:""}],insts:["UCB","Microsoft"],citations:289},
+  {id:22,title:"Self-Improving Agents via Code Generation",conf:"ACL",year:2025,type:"Spotlight",topics:["LLM","强化学习"],authors:[{name:"Shinn Noah",inst:"Stanford",role:"first"},{name:"Yao Zhihao",inst:"CUHK",role:""}],insts:["Stanford","CUHK"],citations:178},
+  {id:23,title:"Point Cloud Registration with Deep Features",conf:"ICCV",year:2023,type:"",topics:["3D","CV"],authors:[{name:"Qin Zheng",inst:"HIT",role:"first"},{name:"Wang Haiping",inst:"HIT",role:"corresponding"}],insts:["HIT"],citations:145},
+  {id:24,title:"Dexterous Manipulation with Sim-to-Real Transfer",conf:"ICRA",year:2025,type:"Oral",topics:["具身","强化学习"],authors:[{name:"Chen Tao",inst:"PKU",role:"first"},{name:"Li Fei",inst:"THU",role:"corresponding"}],insts:["PKU","THU"],citations:98},
+  {id:25,title:"Knowledge Graph Enhanced LLM Reasoning",conf:"AAAI",year:2024,type:"",topics:["LLM","图学习"],authors:[{name:"Pan Shirui",inst:"Griffith",role:"first"},{name:"Luo Ping",inst:"HKU",role:"corresponding"}],insts:["Griffith","HKU"],citations:312},
+  {id:26,title:"Robot Learning from Human Videos",conf:"CoRL",year:2024,type:"Oral",topics:["具身","多模态","VLA"],authors:[{name:"Du Yuqing",inst:"Stanford",role:"first"},{name:"Yang Ze",inst:"Stanford",role:"corresponding"}],insts:["Stanford"],citations:234},
+  {id:27,title:"Efficient Multi-Query Attention for LLMs",conf:"ICLR",year:2024,type:"Spotlight",topics:["LLM","高效"],authors:[{name:"Ainslie Joshua",inst:"Google",role:"first"},{name:"Lee James",inst:"Google",role:""}],insts:["Google"],citations:678},
+  {id:28,title:"Neural Radiance Fields for Dynamic Humans",conf:"CVPR",year:2023,type:"Oral",topics:["3D","CV","生成扩散"],authors:[{name:"Guo Yuan",inst:"ZJU",role:"first"},{name:"Xu Lan",inst:"ZJU",role:"corresponding"}],insts:["ZJU"],citations:423},
+  {id:29,title:"Multi-Agent Reinforcement Learning for Traffic Control",conf:"NeurIPS",year:2024,type:"",topics:["强化学习","自驾"],authors:[{name:"Jin Jiahui",inst:"MIT",role:"first"},{name:"Wu Cathy",inst:"MIT",role:"corresponding"}],insts:["MIT"],citations:156},
+  {id:30,title:"Speech-to-Text Foundation Models for Low-Resource Languages",conf:"ACL",year:2024,type:"Spotlight",topics:["多模态","LLM"],authors:[{name:"Zhang Yu",inst:"NUS",role:"first"},{name:"Chen Liang",inst:"NUS",role:"corresponding"}],insts:["NUS"],citations:267},
+  {id:31,title:"Fine-Grained Visual Reasoning with Chain-of-Thought",conf:"EMNLP",year:2025,type:"Oral",topics:["多模态","LLM","CV"],authors:[{name:"Yao Zhihao",inst:"CUHK",role:"first"},{name:"Luo Ping",inst:"HKU",role:"corresponding"}],insts:["CUHK","HKU"],citations:89},
+  {id:32,title:"Diffusion Models for 3D Shape Generation",conf:"ICML",year:2025,type:"",topics:["3D","生成扩散"],authors:[{name:"Wang Nanyang",inst:"NUS",role:"first"},{name:"Zhang Yu",inst:"NUS",role:""}],insts:["NUS"],citations:145},
+  {id:33,title:"Autonomous Navigation in Unstructured Environments",conf:"IROS",year:2025,type:"",topics:["自驾","具身","强化学习"],authors:[{name:"Li Mingyu",inst:"NWPU",role:"first"},{name:"Yang Fan",inst:"NWPU",role:"corresponding"}],insts:["NWPU"],citations:56},
+  {id:34,title:"Graph Transformers for Scene Understanding",conf:"CVPR",year:2025,type:"Spotlight",topics:["图学习","CV","多模态"],authors:[{name:"Shi Yujun",inst:"CUHK",role:"first"},{name:"Yao Zhihao",inst:"CUHK",role:"corresponding"}],insts:["CUHK"],citations:178},
+  {id:35,title:"Towards Generalist Embodied AI Agents",conf:"ICLR",year:2026,type:"Oral",topics:["具身","LLM","VLA","世界模型"],authors:[{name:"Li Fei",inst:"THU",role:"first"},{name:"Luo Ping",inst:"HKU",role:"corresponding"}],insts:["THU","HKU"],citations:23}
+];
+
+const DEMO_AUTHORS = [
+  {id:1,name:"Li Fei",inst:"THU",hindex:128,totalPapers:450,totalCitations:186000,lastYear:2026,firstAuthor:45,source:"DBLP",topics:["LLM","具身","VLA","世界模型"]},
+  {id:2,name:"Luo Ping",inst:"HKU",hindex:72,totalPapers:180,totalCitations:45000,lastYear:2026,firstAuthor:30,source:"S2",topics:["图学习","LLM","多模态"]},
+  {id:3,name:"Yao Zhihao",inst:"CUHK",hindex:56,totalPapers:95,totalCitations:28000,lastYear:2026,firstAuthor:35,source:"DBLP",topics:["VLA","具身","多模态"]},
+  {id:4,name:"Wang Yunpeng",inst:"THU",hindex:48,totalPapers:120,totalCitations:22000,lastYear:2025,firstAuthor:25,source:"S2",topics:["自驾","世界模型","LLM"]},
+  {id:5,name:"Chi Cheng",inst:"CMU",hindex:45,totalPapers:78,totalCitations:18000,lastYear:2025,firstAuthor:28,source:"DBLP",topics:["具身","生成扩散","强化学习"]},
+  {id:6,name:"Yang Ze",inst:"Stanford",hindex:52,totalPapers:88,totalCitations:25000,lastYear:2025,firstAuthor:32,source:"S2",topics:["具身","自驾","VLA"]},
+  {id:7,name:"Chen Ming",inst:"Stanford",hindex:38,totalPapers:65,totalCitations:15000,lastYear:2025,firstAuthor:20,source:"DBLP",topics:["自驾","LLM"]},
+  {id:8,name:"Zhang Li",inst:"HKU",hindex:42,totalPapers:90,totalCitations:16000,lastYear:2025,firstAuthor:18,source:"S2",topics:["自驾","CV"]},
+  {id:9,name:"Kerbl Bernhard",inst:"INRIA",hindex:35,totalPapers:28,totalCitations:8500,lastYear:2024,firstAuthor:12,source:"DBLP",topics:["3D","CV"]},
+  {id:10,name:"Ma Jun",inst:"THU",hindex:40,totalPapers:72,totalCitations:12000,lastYear:2025,firstAuthor:22,source:"S2",topics:["CV","多模态"]},
+  {id:11,name:"Gao Shanghua",inst:"PKU",hindex:32,totalPapers:55,totalCitations:8000,lastYear:2025,firstAuthor:18,source:"DBLP",topics:["LLM","世界模型"]},
+  {id:12,name:"Huang Wenlong",inst:"UCB",hindex:36,totalPapers:48,totalCitations:11000,lastYear:2025,firstAuthor:22,source:"S2",topics:["具身","LLM"]},
+  {id:13,name:"Shinn Noah",inst:"Stanford",hindex:28,totalPapers:22,totalCitations:6500,lastYear:2025,firstAuthor:15,source:"DBLP",topics:["LLM","强化学习"]},
+  {id:14,name:"Peng Songyou",inst:"ETH",hindex:38,totalPapers:42,totalCitations:14000,lastYear:2024,firstAuthor:18,source:"S2",topics:["3D","CV"]},
+  {id:15,name:"Pan Shirui",inst:"Griffith",hindex:55,totalPapers:145,totalCitations:20000,lastYear:2025,firstAuthor:15,source:"DBLP",topics:["图学习","LLM"]},
+  {id:16,name:"Du Yuqing",inst:"Stanford",hindex:30,totalPapers:35,totalCitations:7500,lastYear:2025,firstAuthor:20,source:"S2",topics:["具身","VLA"]},
+  {id:17,name:"Qin Zheng",inst:"HIT",hindex:33,totalPapers:60,totalCitations:9500,lastYear:2024,firstAuthor:15,source:"DBLP",topics:["3D","CV"]},
+  {id:18,name:"Chen Tao",inst:"PKU",hindex:29,totalPapers:40,totalCitations:6000,lastYear:2025,firstAuthor:18,source:"S2",topics:["具身","强化学习"]},
+  {id:19,name:"Wei Jason",inst:"Google",hindex:62,totalPapers:85,totalCitations:42000,lastYear:2024,firstAuthor:12,source:"DBLP",topics:["LLM"]},
+  {id:20,name:"Hu Zhengjie",inst:"HKUST",hindex:25,totalPapers:32,totalCitations:5000,lastYear:2024,firstAuthor:10,source:"S2",topics:["自驾","LLM"]},
+  {id:21,name:"Zhang Yu",inst:"NUS",hindex:35,totalPapers:58,totalCitations:11000,lastYear:2025,firstAuthor:16,source:"DBLP",topics:["多模态","LLM"]},
+  {id:22,name:"Shi Yujun",inst:"CUHK",hindex:27,totalPapers:30,totalCitations:5500,lastYear:2025,firstAuthor:14,source:"S2",topics:["图学习","CV"]},
+  {id:23,name:"Li Mingyu",inst:"NWPU",hindex:22,totalPapers:28,totalCitations:3200,lastYear:2025,firstAuthor:12,source:"DBLP",topics:["自驾","具身"]},
+  {id:24,name:"Guo Yuan",inst:"ZJU",hindex:34,totalPapers:45,totalCitations:9800,lastYear:2024,firstAuthor:16,source:"S2",topics:["3D","CV"]},
+  {id:25,name:"Jin Jiahui",inst:"MIT",hindex:31,totalPapers:38,totalCitations:7200,lastYear:2025,firstAuthor:14,source:"DBLP",topics:["强化学习","自驾"]}
+];
+
+const DEMO_CANDIDATES = [
+  {id:1,name:"Li Fei",inst:"THU",status:"pending",tags:["LLM","具身","VLA"],hindex:128,citations:186000,firstAuthor:45,notes:"顶级学者，长期关注具身智能",updated:"2026-05-20"},
+  {id:2,name:"Luo Ping",inst:"HKU",status:"contacted",tags:["图学习","LLM"],hindex:72,citations:45000,firstAuthor:30,notes:"已邮件联系，待回复",updated:"2026-05-18"},
+  {id:3,name:"Yao Zhihao",inst:"CUHK",status:"pending",tags:["VLA","具身","多模态"],hindex:56,citations:28000,firstAuthor:35,notes:"青年才俊，VLA方向新星",updated:"2026-05-22"},
+  {id:4,name:"Chi Cheng",inst:"CMU",status:"contacted",tags:["具身","生成扩散"],hindex:45,citations:18000,firstAuthor:28,notes:"Diffusion Policy 一作",updated:"2026-05-15"},
+  {id:5,name:"Yang Ze",inst:"Stanford",status:"pending",tags:["具身","自驾","VLA"],hindex:52,citations:25000,firstAuthor:32,notes:"UniSim 一作，潜力巨大",updated:"2026-05-21"},
+  {id:6,name:"Huang Wenlong",inst:"UCB",status:"contacted",tags:["具身","LLM"],hindex:36,citations:11000,firstAuthor:22,notes:"已视频面谈",updated:"2026-05-10"},
+  {id:7,name:"Ma Jun",inst:"THU",status:"pending",tags:["CV","多模态"],hindex:40,citations:12000,firstAuthor:22,notes:"医学图像分割领域活跃",updated:"2026-05-19"},
+  {id:8,name:"Shinn Noah",inst:"Stanford",status:"rejected",tags:["LLM","强化学习"],hindex:28,citations:6500,firstAuthor:15,notes:"决定留美",updated:"2026-04-28"},
+  {id:9,name:"Zhang Yu",inst:"NUS",status:"pending",tags:["多模态","LLM"],hindex:35,citations:11000,firstAuthor:16,notes:"NUS博士后，方向契合",updated:"2026-05-23"},
+  {id:10,name:"Shi Yujun",inst:"CUHK",status:"contacted",tags:["图学习","CV"],hindex:27,citations:5500,firstAuthor:14,notes:"待安排第二次面试",updated:"2026-05-17"}
+];
+
+const CHANNELS = [
+  {icon:"🔬",name:"Google Scholar",build:(n,i)=>`https://scholar.google.com/scholar?q=author:"${n}"+${i}`},
+  {icon:"📚",name:"DBLP",build:(n)=>`https://dblp.org/search?q=${n}`},
+  {icon:"🧠",name:"Semantic Scholar",build:(n)=>`https://www.semanticscholar.org/search?q=${n}&sort=relevance`},
+  {icon:"📄",name:"ArXiv",build:(n)=>`https://arxiv.org/search/?searchtype=author&query=${n}`},
+  {icon:"💬",name:"OpenReview",build:(n)=>`https://openreview.net/search?term=${n}&content=all&group=all&source=all`},
+  {icon:"💻",name:"GitHub",build:(n)=>`https://github.com/search?q=${n}&type=users`},
+  {icon:"🤗",name:"HuggingFace",build:(n)=>`https://huggingface.co/search/full-text?q=${n}`},
+  {icon:"💼",name:"LinkedIn",build:(n)=>`https://www.linkedin.com/search/results/all/?keywords=${n}`},
+  {icon:"🔗",name:"ResearchGate",build:(n)=>`https://www.researchgate.net/search/publication?q=${n}`},
+  {icon:"📖",name:"ACM DL",build:(n)=>`https://dl.acm.org/action/doSearch?AllField=${n}`},
+  {icon:"🐦",name:"X/Twitter",build:(n)=>`https://x.com/search?q=${n}&src=typed_query`},
+  {icon:"📕",name:"知网",build:(n)=>`https://kns.cnki.net/kns8s/defaultresult/index?kw=${n}`},
+  {icon:"💡",name:"知乎",build:(n)=>`https://www.zhihu.com/search?q=${n}&type=people`},
+  {icon:"📱",name:"微信公众号",build:(n)=>`https://weixin.sogou.com/weixin?type=1&query=${n}`},
+  {icon:"🏠",name:"个人主页",build:(n)=>`https://www.google.com/search?q=${n}+homepage+site:edu`}
+];
+
+const EMAIL_TEMPLATES = {
+  "HKU": ["{f}.{l}@hku.hk","{fl}@hku.hk","{l}@cs.hku.hk"],
+  "CUHK": ["{f}.{l}@cuhk.edu.hk","{fl}@cuhk.edu.hk","{l}@cse.cuhk.edu.hk"],
+  "HKUST": ["{f}.{l}@ust.hk","{fl}@ust.hk","{l}@cse.ust.hk"],
+  "PolyU": ["{f}.{l}@polyu.edu.hk","{fl}@polyu.edu.hk"],
+  "CityU": ["{f}.{l}@cityu.edu.hk","{fl}@cityu.edu.hk"],
+  "NUS": ["{f}.{l}@nus.edu.sg","{fl}@nus.edu.sg","{l}@comp.nus.edu.sg"],
+  "NTU": ["{f}.{l}@ntu.edu.sg","{fl}@ntu.edu.sg","{l}@ntu.edu.sg"],
+  "THU": ["{f}.{l}@tsinghua.edu.cn","{fl}@mail.tsinghua.edu.cn","{l}@tsinghua.edu.cn"],
+  "PKU": ["{f}.{l}@pku.edu.cn","{fl}@pku.edu.cn","{l}@cs.pku.edu.cn"],
+  "ZJU": ["{f}.{l}@zju.edu.cn","{fl}@zju.edu.cn"],
+  "SJTU": ["{f}.{l}@sjtu.edu.cn","{fl}@sjtu.edu.cn"],
+  "USTC": ["{f}.{l}@ustc.edu.cn","{fl}@ustc.edu.cn"],
+  "Stanford": ["{f}{l}@stanford.edu","{fl}@stanford.edu","{l}@cs.stanford.edu"],
+  "MIT": ["{f}{l}@mit.edu","{fl}@mit.edu","{l}@csail.mit.edu"],
+  "CMU": ["{f}{l}@cmu.edu","{fl}@cmu.edu","{l}@cs.cmu.edu"],
+  "UCB": ["{f}{l}@berkeley.edu","{fl}@berkeley.edu","{l}@cs.berkeley.edu"],
+  "UIUC": ["{f}{l}@illinois.edu","{fl}@illinois.edu"],
+  "ETH": ["{f}.{l}@ethz.ch","{fl}@ethz.ch"],
+  "EPFL": ["{f}.{l}@epfl.ch","{fl}@epfl.ch"],
+  "Oxford": ["{f}.{l}@ox.ac.uk","{fl}@ox.ac.uk"],
+  "Cambridge": ["{f}.{l}@cam.ac.uk","{fl}@cam.ac.uk"],
+  "UCL": ["{f}.{l}@ucl.ac.uk","{fl}@ucl.ac.uk"],
+  "TUM": ["{f}.{l}@tum.de","{fl}@tum.de"],
+  "Google": ["{f}{l}@google.com","{fl}@google.com"],
+  "Microsoft": ["{f}{l}@microsoft.com","{fl}@microsoft.com"]
+};
+
+// ============ STATE ============
+let candidates = JSON.parse(localStorage.getItem('ah_candidates')) || DEMO_CANDIDATES;
+let searchHistory = JSON.parse(localStorage.getItem('ah_history')) || [];
+let scanResults = [];
+let authorResults = [];
+let selectedAuthor = null;
+
+function saveCandidates(){ localStorage.setItem('ah_candidates', JSON.stringify(candidates)); }
+function saveHistory(){ localStorage.setItem('ah_history', JSON.stringify(searchHistory)); }
+
+// ============ TAB SYSTEM ============
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ============ PILL TOGGLE ============
+function togglePill(el){
+  el.classList.toggle('selected');
+}
+
+function toggleDir(btn){
+  btn.classList.toggle('active');
+  const dir = btn.dataset.dir;
+  const confMap = {
+    llm: ['ICLR','ICML','NeurIPS','AAAI','ACL','EMNLP'],
+    cv: ['CVPR','ICCV','ECCV','CoRL','ICRA','IROS','RSS'],
+    robot: ['CoRL','ICRA','IROS','RSS']
+  };
+  const confs = confMap[dir] || [];
+  const checkboxes = document.querySelectorAll('#confGrid input[type="checkbox"]');
+  if(btn.classList.contains('active')){
+    confs.forEach(c => {
+      checkboxes.forEach(cb => { if(cb.value === c){ cb.checked = true; cb.closest('.conf-item').classList.add('selected'); }});
+    });
+  } else {
+    confs.forEach(c => {
+      checkboxes.forEach(cb => { if(cb.value === c){ cb.checked = false; cb.closest('.conf-item').classList.remove('selected'); }});
+    });
+  }
+}
+
+// Conference checkbox visual sync
+document.querySelectorAll('#confGrid input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    cb.closest('.conf-item').classList.toggle('selected', cb.checked);
+  });
+});
+
+// ============ TAB 1: SCAN ============
+function getSelectedConfs(){
+  return [...document.querySelectorAll('#confGrid input:checked')].map(c => c.value);
+}
+function getSelectedYears(){
+  return [...document.querySelectorAll('#yearPills .pill.selected')].map(p => +p.dataset.year);
+}
+function getSelectedSchools(){
+  return [...document.querySelectorAll('#schoolPills .pill.selected')].map(p => p.dataset.school);
+}
+function getSelectedTopics(){
+  return [...document.querySelectorAll('#dirPills .pill.selected')].map(p => p.dataset.topic);
+}
+
+function runScan(){
+  const confs = getSelectedConfs();
+  const years = getSelectedYears();
+  const schools = getSelectedSchools();
+  const topics = getSelectedTopics();
+  const keyword = document.getElementById('keywordInput').value.trim().toLowerCase();
+  const oralOnly = document.getElementById('oralOnly').checked;
+
+  scanResults = DEMO_PAPERS.filter(p => {
+    if(confs.length && !confs.includes(p.conf)) return false;
+    if(years.length && !years.includes(p.year)) return false;
+    if(schools.length && !p.insts.some(i => schools.includes(i))) return false;
+    if(topics.length && !p.topics.some(t => topics.includes(t))) return false;
+    if(keyword && !p.title.toLowerCase().includes(keyword)) return false;
+    if(oralOnly && p.type !== 'Oral' && p.type !== 'Spotlight') return false;
+    return true;
+  });
+
+  renderScanResults();
+}
+
+function renderScanResults(){
+  const container = document.getElementById('scanResults');
+  const summary = document.getElementById('scanSummary');
+  const circle = document.getElementById('circleOverview');
+
+  if(!scanResults.length){
+    container.innerHTML = '<div class="glass-card" style="text-align:center;color:var(--muted)">暂无匹配结果，请调整筛选条件后重新扫描</div>';
+    summary.style.display = 'none';
+    circle.style.display = 'none';
+    return;
+  }
+
+  // Stats
+  const allAuthors = new Set();
+  const allInsts = new Set();
+  scanResults.forEach(p => {
+    p.authors.forEach(a => allAuthors.add(a.name));
+    p.insts.forEach(i => allInsts.add(i));
+  });
+  summary.style.display = 'flex';
+  document.getElementById('scanTotalPapers').textContent = scanResults.length;
+  document.getElementById('scanTotalAuthors').textContent = allAuthors.size;
+  document.getElementById('scanTotalInst').textContent = allInsts.size;
+
+  // Circle overview
+  const authorFreq = {};
+  scanResults.forEach(p => {
+    p.authors.forEach(a => {
+      if(!authorFreq[a.name]) authorFreq[a.name] = {count:0, inst:a.inst, citations:0, role:a.role};
+      authorFreq[a.name].count++;
+      authorFreq[a.name].citations += p.citations;
+      if(a.role === 'first') authorFreq[a.name].hasFirst = true;
+    });
+  });
+  const frequent = Object.entries(authorFreq).filter(([,v]) => v.count >= 2).sort((a,b) => b[1].count - a[1].count);
+  if(frequent.length){
+    circle.style.display = 'block';
+    let circleHtml = '';
+    frequent.forEach(([name, data], i) => {
+      const topClass = i < 3 ? ' top-3' : '';
+      circleHtml += `<div class="circle-item${topClass}">
+        <span class="circle-freq">×${data.count}</span>
+        <span class="circle-name" onclick="jumpToAuthor('${name}')">${name}</span>
+        <span class="circle-inst">${data.inst}</span>
+        <span class="circle-cite">${data.citations.toLocaleString()} 引用</span>
+      </div>`;
+    });
+    document.getElementById('circleList').innerHTML = circleHtml;
+  } else {
+    circle.style.display = 'none';
+  }
+
+  // Paper cards
+  let html = '';
+  scanResults.forEach(p => {
+    const authorsHtml = p.authors.map(a => {
+      let cls = '';
+      let suffix = '';
+      if(a.role === 'first'){ cls = 'role-first'; suffix = ' ✦一作'; }
+      else if(a.role === 'corresponding'){ cls = 'role-corresponding'; suffix = ' ✉通讯'; }
+      return `<span class="${cls}">${a.name}${suffix}(${a.inst})</span>`;
+    }).join(' | ');
+
+    const typeBadge = p.type === 'Oral' ? '<span class="badge badge-oral">Oral</span>' :
+                      p.type === 'Spotlight' ? '<span class="badge badge-spotlight">Spotlight</span>' : '';
+    const topicTags = p.topics.map(t => `<span class="badge" style="background:rgba(123,94,160,0.12);color:var(--secondary)">${t}</span>`).join(' ');
+
+    html += `<div class="glass-card paper-card">
+      <div class="paper-title">📄 <a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a> ${typeBadge}</div>
+      <div class="paper-meta">
+        <span class="badge badge-conf">${p.conf} ${p.year}</span>
+        <span>方向: ${p.topics.join(', ')}</span>
+      </div>
+      <div class="paper-authors">${authorsHtml}</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:4px">📍 ${p.insts.join(', ')} · 📊 引用: ${p.citations.toLocaleString()} · 📅 ${p.year}</div>
+      <div style="margin-top:10px;display:flex;gap:6px">
+        <button class="btn btn-sm" onclick="jumpToAuthor('${p.authors[0].name}')">查看作者</button>
+        <button class="btn btn-sm" onclick="broadcastSearch('${p.authors[0].name}','${p.authors[0].inst}')">广播找人</button>
+        <button class="btn btn-sm" onclick="addCandidateFromPaper(${p.id})">标记候选人</button>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function sortScan(by){
+  if(!scanResults.length) return;
+  if(by === 'papers'){
+    // sort by author paper count
+  } else if(by === 'citations'){
+    scanResults.sort((a,b) => b.citations - a.citations);
+  } else if(by === 'freq'){
+    // sort by first author frequency
+  }
+  renderScanResults();
+}
+
+function resetScan(){
+  document.querySelectorAll('#confGrid input').forEach(cb => { cb.checked = false; cb.closest('.conf-item').classList.remove('selected'); });
+  document.querySelectorAll('.pill.selected').forEach(p => p.classList.remove('selected'));
+  document.querySelectorAll('.dir-btn.active').forEach(b => b.classList.remove('active'));
+  document.getElementById('keywordInput').value = '';
+  document.getElementById('oralOnly').checked = false;
+  scanResults = [];
+  document.getElementById('scanResults').innerHTML = '';
+  document.getElementById('scanSummary').style.display = 'none';
+  document.getElementById('circleOverview').style.display = 'none';
+}
+
+function exportScanResults(){
+  if(!scanResults.length) return;
+  const rows = [['标题','会议','年份','类型','方向','作者','机构','引用']];
+  scanResults.forEach(p => {
+    rows.push([p.title, p.conf, p.year, p.type, p.topics.join(';'), p.authors.map(a=>a.name+'('+a.inst+')').join(';'), p.insts.join(';'), p.citations]);
+  });
+  downloadCSV(rows, 'conference_scan_results.csv');
+}
+
+function addCandidateFromPaper(paperId){
+  const p = DEMO_PAPERS.find(x => x.id === paperId);
+  if(!p) return;
+  const first = p.authors[0];
+  if(candidates.find(c => c.name === first.name)){
+    alert(`${first.name} 已在候选人列表中`);
+    return;
+  }
+  candidates.push({
+    id: Date.now(), name: first.name, inst: first.inst, status: 'pending',
+    tags: p.topics, hindex: 0, citations: 0, firstAuthor: 0,
+    notes: `来自论文: <a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a>`, updated: new Date().toISOString().slice(0,10)
+  });
+  saveCandidates();
+  alert(`已添加 ${first.name} 到候选人列表`);
+}
+
+function jumpToAuthor(name){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelector('[data-tab="tab-author"]').classList.add('active');
+  document.getElementById('tab-author').classList.add('active');
+  document.getElementById('authorSearchInput').value = name;
+  searchAuthor();
+}
+
+// ============ TAB 2: AUTHOR SEARCH ============
+function generateNameVariants(input){
+  const parts = input.trim().toLowerCase().split(/\s+/);
+  const variants = new Set();
+  variants.add(input.trim());
+  if(parts.length >= 2){
+    const first = parts[0], last = parts[parts.length - 1];
+    variants.add(`${capitalize(first)} ${capitalize(last)}`);
+    variants.add(`${capitalize(last)} ${capitalize(first)}`);
+    variants.add(`${first[0].toUpperCase()}. ${capitalize(last)}`);
+    variants.add(`${capitalize(last)}, ${capitalize(first)}`);
+    variants.add(`${first.toUpperCase()[0]}${last.toUpperCase()[0]}`);
+    // pinyin variants
+    parts.forEach(p => {
+      variants.add(capitalize(p));
+      variants.add(p.toUpperCase());
+    });
+  }
+  return [...variants].filter(v => v.length > 1);
+}
+
+function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
+
+function searchAuthor(){
+  const input = document.getElementById('authorSearchInput').value.trim();
+  if(!input) return;
+
+  const variants = generateNameVariants(input);
+  const queryLower = input.toLowerCase();
+
+  authorResults = DEMO_AUTHORS.filter(a => {
+    const nameLower = a.name.toLowerCase();
+    return variants.some(v => nameLower.includes(v.toLowerCase())) || nameLower.includes(queryLower);
+  }).map(a => ({...a}));
+
+  // Also find from papers
+  const paperAuthors = {};
+  DEMO_PAPERS.forEach(p => {
+    p.authors.forEach(a => {
+      if(variants.some(v => a.name.toLowerCase().includes(v.toLowerCase())) || a.name.toLowerCase().includes(queryLower)){
+        if(!paperAuthors[a.name]){
+          paperAuthors[a.name] = {name:a.name, inst:a.inst, paperCount:0, citations:0, topics:new Set()};
+        }
+        paperAuthors[a.name].paperCount++;
+        paperAuthors[a.name].citations += p.citations;
+        p.topics.forEach(t => paperAuthors[a.name].topics.add(t));
+      }
+    });
+  });
+
+  // Merge
+  const existingNames = new Set(authorResults.map(a => a.name));
+  Object.values(paperAuthors).forEach(pa => {
+    if(!existingNames.has(pa.name)){
+      authorResults.push({
+        id: Date.now() + Math.random(), name: pa.name, inst: pa.inst,
+        hindex: 0, totalPapers: pa.paperCount, totalCitations: pa.citations,
+        lastYear: 2025, firstAuthor: 0, source: 'Paper', topics: [...pa.topics]
+      });
+    }
+  });
+
+  document.getElementById('authorResults').style.display = authorResults.length ? 'block' : 'block';
+  if(!authorResults.length){
+    document.getElementById('authorList').innerHTML = '<div class="glass-card" style="color:var(--muted);text-align:center">未找到匹配的作者</div>';
+    document.getElementById('authorResults').style.display = 'block';
+    return;
+  }
+
+  renderAuthorList();
+  if(authorResults.length === 1) selectAuthor(authorResults[0].name);
+}
+
+function renderAuthorList(){
+  const container = document.getElementById('authorList');
+  let html = '';
+  authorResults.forEach(a => {
+    const srcBadge = a.source === 'DBLP' ? '<span class="badge" style="background:rgba(96,165,250,0.12);color:var(--info)">DBLP</span>' :
+                     a.source === 'S2' ? '<span class="badge" style="background:rgba(74,222,128,0.12);color:var(--success)">S2</span>' :
+                     '<span class="badge" style="background:rgba(255,255,255,0.08);color:var(--muted)">Paper</span>';
+    html += `<div class="glass-card candidate-card" onclick="selectAuthor('${a.name}')" style="padding:14px">
+      <div class="cand-name">${a.name} ${srcBadge}</div>
+      <div class="cand-inst">${a.inst} · h-index: ${a.hindex} · 论文: ${a.totalPapers || '?'} · 最近: ${a.lastYear}</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function selectAuthor(name){
+  selectedAuthor = DEMO_AUTHORS.find(a => a.name === name) || authorResults.find(a => a.name === name);
+  // Highlight
+  document.querySelectorAll('.candidate-card').forEach(c => c.classList.remove('selected'));
+  event && event.currentTarget && event.currentTarget.classList && event.currentTarget.classList.add('selected');
+
+  if(!selectedAuthor) return;
+  const a = selectedAuthor;
+
+  // Signal card
+  const signalEl = document.getElementById('signalCard');
+  signalEl.style.display = 'block';
+
+  const badges = [];
+  if(a.lastYear >= 2024) badges.push({text:'🔵 近年高产',bg:'rgba(96,165,250,0.15)',color:'var(--info)'});
+  if(a.totalPapers >= 5) badges.push({text:`🟡 顶会×${a.totalPapers}`,bg:'rgba(251,191,36,0.15)',color:'var(--warning)'});
+  if(a.firstAuthor >= 10) badges.push({text:`🟢 一作强势(${a.firstAuthor}篇)`,bg:'rgba(74,222,128,0.15)',color:'var(--success)'});
+  if(a.totalCitations >= 10000) badges.push({text:`🟠 引用量极高 ${a.totalCitations.toLocaleString()}`,bg:'rgba(232,160,64,0.15)',color:'var(--primary)'});
+  if(a.totalPapers >= 50) badges.push({text:`🟣 资深学者(${a.totalPapers}篇)`,bg:'rgba(123,94,160,0.15)',color:'var(--secondary)'});
+
+  signalEl.innerHTML = `
+    <h4 style="font-size:.9rem;margin-bottom:12px">📊 学术质量信号卡 — ${a.name} (${a.inst})</h4>
+    <div class="signal-badges">${badges.map(b => `<span class="signal-badge" style="background:${b.bg};color:${b.color}">${b.text}</span>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.8rem;margin-top:12px">
+      <div>总论文: <strong>${a.totalPapers}</strong></div>
+      <div>一作: <strong>${a.firstAuthor}</strong></div>
+      <div>h-index: <strong>${a.hindex}</strong></div>
+      <div>总引用: <strong>${a.totalCitations.toLocaleString()}</strong></div>
+      <div>方向: <strong>${(a.topics||[]).slice(0,3).join(', ')}</strong></div>
+      <div>最近发表: <strong>${a.lastYear}</strong></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <a href="https://scholar.google.com/scholar?q=author:${encodeURIComponent(a.name)}" target="_blank" class="btn btn-sm">Google Scholar ↗</a>
+      <a href="https://dblp.org/search?q=${encodeURIComponent(a.name)}" target="_blank" class="btn btn-sm">DBLP ↗</a>
+      <a href="https://api.semanticscholar.org/graph/v1/author/search?query=${encodeURIComponent(a.name)}" target="_blank" class="btn btn-sm">+ S2 引用数</a>
+      <button class="btn btn-sm btn-primary" onclick="addCandidateFromAuthor()">标记候选人</button>
+    </div>
+  `;
+
+  // Publication list
+  renderPubList(a.name);
+}
+
+function renderPubList(name){
+  document.getElementById('pubList').style.display = 'block';
+  const pubs = DEMO_PAPERS.filter(p => p.authors.some(a => a.name === name))
+    .sort((a,b) => b.year - a.year);
+
+  const yearFrom = document.getElementById('pubYearFrom').value;
+  const yearTo = document.getElementById('pubYearTo').value;
+  const filtered = pubs.filter(p => {
+    if(yearFrom && p.year < +yearFrom) return false;
+    if(yearTo && p.year > +yearTo) return false;
+    return true;
+  });
+
+  let html = '';
+  filtered.forEach(p => {
+    const role = p.authors.find(a => a.name === name);
+    let roleHtml = '';
+    if(role.role === 'first') roleHtml = '<span style="color:var(--primary)">✦ 一作</span>';
+    else if(role.role === 'corresponding') roleHtml = '<span style="color:var(--secondary)">✉ 通讯</span>';
+    else roleHtml = '—';
+
+    const topicTags = p.topics.map(t => `<span class="badge" style="background:rgba(123,94,160,0.1);color:var(--secondary);font-size:.65rem">${t}</span>`).join(' ');
+
+    html += `<tr>
+      <td>${p.year}</td>
+      <td><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a> <br>${topicTags}</td>
+      <td><span class="badge badge-conf">${p.conf}</span></td>
+      <td>${roleHtml}</td>
+      <td style="font-family:'JetBrains Mono',monospace">${p.citations.toLocaleString()}</td>
+    </tr>`;
+  });
+  document.getElementById('pubBody').innerHTML = html || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">暂无发表记录</td></tr>';
+}
+
+function filterPubs(){
+  if(selectedAuthor) renderPubList(selectedAuthor.name);
+}
+
+function filterAuthors(){
+  const kw = document.getElementById('authorFilterInput').value.toLowerCase();
+  document.querySelectorAll('#authorList .candidate-card').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(kw) ? 'block' : 'none';
+  });
+}
+
+function sortAuthors(by){
+  if(by === 'papers') authorResults.sort((a,b) => (b.totalPapers||0) - (a.totalPapers||0));
+  else if(by === 'hindex') authorResults.sort((a,b) => b.hindex - a.hindex);
+  renderAuthorList();
+}
+
+function addCandidateFromAuthor(){
+  if(!selectedAuthor) return;
+  if(candidates.find(c => c.name === selectedAuthor.name)){
+    alert(`${selectedAuthor.name} 已在候选人列表中`);
+    return;
+  }
+  candidates.push({
+    id: Date.now(), name: selectedAuthor.name, inst: selectedAuthor.inst, status: 'pending',
+    tags: selectedAuthor.topics || [], hindex: selectedAuthor.hindex, citations: selectedAuthor.totalCitations,
+    firstAuthor: selectedAuthor.firstAuthor, notes: '', updated: new Date().toISOString().slice(0,10)
+  });
+  saveCandidates();
+  alert(`已添加 ${selectedAuthor.name} 到候选人列表`);
+}
+
+// ============ TAB 3: TITLE SEARCH ============
+function searchTitle(){
+  const kw = document.getElementById('titleSearchInput').value.trim().toLowerCase();
+  if(!kw) return;
+  const includeArxiv = document.getElementById('arxivToggle').checked;
+
+  const results = DEMO_PAPERS.filter(p => p.title.toLowerCase().includes(kw));
+
+  const container = document.getElementById('titleResults');
+  if(!results.length){
+    container.innerHTML = '<div class="glass-card" style="color:var(--muted);text-align:center">未找到匹配论文</div>';
+    return;
+  }
+
+  let html = `<div class="stats-bar"><span>找到 <span class="stat-val">${results.length}</span> 篇论文</span></div>`;
+  results.forEach(p => {
+    const authorsHtml = p.authors.map(a => {
+      let cls = '';
+      if(a.role === 'first') cls = 'color:var(--primary)';
+      else if(a.role === 'corresponding') cls = 'color:var(--secondary)';
+      return `<span style="${cls};cursor:pointer" onclick="jumpToAuthor('${a.name}')">${a.name}(${a.inst})</span>`;
+    }).join(' | ');
+
+    html += `<div class="glass-card paper-card">
+      <div class="paper-title"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px"><a href="${getPaperLinks(p).dblp}" target="_blank" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(240,180,41,0.3);text-underline-offset:3px">${p.title}</a></a></a></div>
+      <div class="paper-meta"><span class="badge badge-conf">${p.conf} ${p.year}</span></div>
+      <div class="paper-authors" style="margin-top:6px">${authorsHtml}</div>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:4px">📍 ${p.insts.join(', ')} · 引用: ${p.citations}</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+// ============ TAB 4: BROADCAST ============
+function initChannels(){
+  const grid = document.getElementById('channelGrid');
+  grid.innerHTML = CHANNELS.map((ch, i) => `
+    <div class="channel-card" onclick="openChannel(${i})">
+      <div class="ch-icon">${ch.icon}</div>
+      <div class="ch-name">${ch.name}</div>
+    </div>
+  `).join('');
+}
+
+function openChannel(idx){
+  const name = document.getElementById('bcName').value.trim();
+  if(!name){ alert('请先输入姓名'); return; }
+  const inst = document.getElementById('bcInst').value.trim();
+  const ch = CHANNELS[idx];
+  const url = ch.build(encodeURIComponent(name), encodeURIComponent(inst));
+  window.open(url, '_blank');
+
+  // Save to history
+  searchHistory.unshift({name, inst, channel: ch.name, time: new Date().toISOString()});
+  if(searchHistory.length > 50) searchHistory = searchHistory.slice(0, 50);
+  saveHistory();
+  renderBroadcastHistory();
+}
+
+function broadcastSearch(name, inst){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelector('[data-tab="tab-broadcast"]').classList.add('active');
+  document.getElementById('tab-broadcast').classList.add('active');
+  document.getElementById('bcName').value = name;
+  document.getElementById('bcInst').value = inst || '';
+}
+
+function inferEmail(){
+  const fullName = document.getElementById('emailName').value.trim();
+  const inst = document.getElementById('emailInst').value.trim();
+  if(!fullName || !inst){ alert('请输入姓名和机构关键词'); return; }
+
+  const parts = fullName.split(/\s+/);
+  const f = parts[0]?.toLowerCase() || '';
+  const l = parts[parts.length - 1]?.toLowerCase() || '';
+  const fl = (f[0] || '') + l;
+
+  const container = document.getElementById('emailResults');
+  let matched = false;
+
+  Object.entries(EMAIL_TEMPLATES).forEach(([key, templates]) => {
+    if(key.toLowerCase().includes(inst.toLowerCase()) || inst.toLowerCase().includes(key.toLowerCase())){
+      matched = true;
+      const emails = templates.map(t => {
+        return t.replace('{f}', f).replace('{l}', l).replace('{fl}', fl);
+      });
+      let html = `<div style="margin-bottom:8px;font-size:.8rem;color:var(--primary);font-weight:600">${key}</div>`;
+      html += '<div class="email-grid">';
+      emails.forEach(email => {
+        html += `<div class="email-item"><span>${email}</span><button class="btn btn-sm" onclick="copyEmail('${email}')">复制</button></div>`;
+      });
+      html += '</div>';
+      container.innerHTML = (container.innerHTML || '') + html;
+    }
+  });
+
+  if(!matched){
+    // Generate generic patterns
+    const generic = [`${f}.${l}@gmail.com`, `${fl}@gmail.com`, `${f}${l}@outlook.com`];
+    container.innerHTML = `<div style="margin-bottom:8px;font-size:.8rem;color:var(--warning)">未找到 ${inst} 的模板，显示通用猜测：</div>` +
+      '<div class="email-grid">' + generic.map(e => `<div class="email-item"><span>${e}</span><button class="btn btn-sm" onclick="copyEmail('${e}')">复制</button></div>`).join('') + '</div>';
+  }
+}
+
+function copyEmail(email){
+  navigator.clipboard.writeText(email).then(() => {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = '已复制';
+    btn.style.color = 'var(--success)';
+    setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 1500);
+  });
+}
+
+function renderBroadcastHistory(){
+  const container = document.getElementById('broadcastHistory');
+  if(!searchHistory.length){
+    container.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px;font-size:.8rem">暂无搜索历史</div>';
+    return;
+  }
+  container.innerHTML = searchHistory.slice(0, 20).map((h, i) => `
+    <div class="history-item" onclick="repeatHistory(${i})">
+      <span>${h.name}${h.inst ? ' · ' + h.inst : ''}</span>
+      <span style="font-size:.68rem">${h.channel} · ${new Date(h.time).toLocaleDateString()}</span>
+    </div>
+  `).join('');
+}
+
+function repeatHistory(idx){
+  const h = searchHistory[idx];
+  document.getElementById('bcName').value = h.name;
+  document.getElementById('bcInst').value = h.inst || '';
+}
+
+function clearBroadcastHistory(){
+  searchHistory = [];
+  saveHistory();
+  renderBroadcastHistory();
+}
+
+// ============ TAB 5: CANDIDATE MANAGEMENT ============
+function renderCandidates(){
+  const statusF = document.getElementById('statusFilter').value;
+  const instF = document.getElementById('instFilter').value.toLowerCase();
+  const dirF = document.getElementById('dirFilter').value.toLowerCase();
+  const sortBy = document.getElementById('sortFilter').value;
+
+  let filtered = candidates.filter(c => {
+    if(statusF !== 'all' && c.status !== statusF) return false;
+    if(instF && !c.inst.toLowerCase().includes(instF)) return false;
+    if(dirF && !c.tags.some(t => t.toLowerCase().includes(dirF))) return false;
+    return true;
+  });
+
+  if(sortBy === 'name') filtered.sort((a,b) => a.name.localeCompare(b.name));
+  else if(sortBy === 'hindex') filtered.sort((a,b) => b.hindex - a.hindex);
+  else filtered.sort((a,b) => new Date(b.updated) - new Date(a.updated));
+
+  // Stats
+  const pending = candidates.filter(c => c.status === 'pending').length;
+  const contacted = candidates.filter(c => c.status === 'contacted').length;
+  const rejected = candidates.filter(c => c.status === 'rejected').length;
+  document.getElementById('cntPending').textContent = pending;
+  document.getElementById('cntContacted').textContent = contacted;
+  document.getElementById('cntRejected').textContent = rejected;
+  document.getElementById('cntTotal').textContent = candidates.length;
+
+  const body = document.getElementById('candidateBody');
+  if(!filtered.length){
+    body.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px">暂无候选人数据</td></tr>';
+    return;
+  }
+
+  const statusMap = {pending:'🟡 待跟进', contacted:'🔵 已联系', rejected:'⚫ 不合适'};
+  body.innerHTML = filtered.map(c => `<tr>
+    <td><strong>${c.name}</strong></td>
+    <td>${c.inst}</td>
+    <td>${statusMap[c.status] || c.status}</td>
+    <td>${c.tags.map(t => `<span class="badge" style="background:rgba(123,94,160,0.1);color:var(--secondary);margin-right:3px">${t}</span>`).join('')}</td>
+    <td style="font-family:'JetBrains Mono',monospace">${c.hindex}</td>
+    <td style="font-family:'JetBrains Mono',monospace">${c.citations.toLocaleString()}</td>
+    <td style="font-family:'JetBrains Mono',monospace">${c.firstAuthor}</td>
+    <td style="max-width:180px;font-size:.75rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.notes || '—'}</td>
+    <td>
+      <button class="btn btn-sm" onclick="editCandidate(${c.id})">✏ 编辑</button>
+      <button class="btn btn-sm" onclick="broadcastSearch('${c.name}','${c.inst}')">📡</button>
+      <button class="btn btn-sm" onclick="removeCandidate(${c.id})" style="color:var(--error)">🗑</button>
+    </td>
+  </tr>`).join('');
+}
+
+function editCandidate(id){
+  const c = candidates.find(x => x.id === id);
+  if(!c) return;
+  document.getElementById('editId').value = id;
+  document.getElementById('editName').value = c.name;
+  document.querySelector(`input[name="editStatus"][value="${c.status}"]`).checked = true;
+  document.getElementById('editNotes').value = c.notes || '';
+  document.getElementById('editTags').value = c.tags.join(', ');
+  document.getElementById('editModal').classList.add('show');
+}
+
+function saveCandidate(){
+  const id = +document.getElementById('editId').value;
+  const c = candidates.find(x => x.id === id);
+  if(!c) return;
+  c.status = document.querySelector('input[name="editStatus"]:checked').value;
+  c.notes = document.getElementById('editNotes').value;
+  c.tags = document.getElementById('editTags').value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+  c.updated = new Date().toISOString().slice(0,10);
+  saveCandidates();
+  closeModal();
+  renderCandidates();
+}
+
+function closeModal(){
+  document.getElementById('editModal').classList.remove('show');
+}
+
+function removeCandidate(id){
+  if(!confirm('确定移除此候选人？')) return;
+  candidates = candidates.filter(c => c.id !== id);
+  saveCandidates();
+  renderCandidates();
+}
+
+function exportCSV(){
+  if(!candidates.length) return;
+  const BOM = '\uFEFF';
+  const header = ['姓名','机构','状态','方向标签','h-index','引用','一作数','备注','最近更新'];
+  const statusMap = {pending:'待跟进', contacted:'已联系', rejected:'不合适'};
+  const rows = [header, ...candidates.map(c => [
+    c.name, c.inst, statusMap[c.status] || c.status, c.tags.join(';'),
+    c.hindex, c.citations, c.firstAuthor, c.notes || '', c.updated
+  ])];
+  const csv = BOM + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'candidates_export.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importCSV(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const text = e.target.result.replace(/^\uFEFF/, '');
+    const lines = text.split('\n').filter(l => l.trim());
+    if(lines.length < 2){ alert('CSV 格式错误'); return; }
+    const statusReverse = {'待跟进':'pending','已联系':'contacted','不合适':'rejected'};
+    let count = 0;
+    for(let i = 1; i < lines.length; i++){
+      const cols = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g);
+      if(!cols || cols.length < 4) continue;
+      const clean = cols.map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"'));
+      if(candidates.find(x => x.name === clean[0])) continue;
+      candidates.push({
+        id: Date.now() + i, name: clean[0], inst: clean[1] || '',
+        status: statusReverse[clean[2]] || 'pending',
+        tags: (clean[3] || '').split(/[;；]/).filter(Boolean),
+        hindex: parseInt(clean[4]) || 0, citations: parseInt(clean[5]) || 0,
+        firstAuthor: parseInt(clean[6]) || 0, notes: clean[7] || '',
+        updated: clean[8] || new Date().toISOString().slice(0,10)
+      });
+      count++;
+    }
+    saveCandidates();
+    renderCandidates();
+    alert(`成功导入 ${count} 位候选人`);
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ============ KEYBOARD SHORTCUTS ============
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeModal();
+  }
+  if((e.ctrlKey || e.metaKey) && e.key === 'f'){
+    // Focus on current tab's main search input
+    const activePane = document.querySelector('.tab-pane.active');
+    if(activePane){
+      const input = activePane.querySelector('input[type="text"], input[type="search"]');
+      if(input){ e.preventDefault(); input.focus(); }
+    }
+  }
+});
+
+// Click outside modal to close
+document.getElementById('editModal').addEventListener('click', e => {
+  if(e.target === document.getElementById('editModal')) closeModal();
+});
+
+// ============ INIT ============
+initChannels();
+renderBroadcastHistory();
+renderCandidates();
+
+
+function getPaperLinks(paper) {
+  const t = encodeURIComponent(paper.title || '');
+  const q = (paper.title || '').replace(/[^\w\s]/g, '');
+  return {
+    dblp: 'https://dblp.org/search?q=' + t,
+    scholar: 'https://scholar.google.com/scholar?q=' + t,
+    arxiv: 'https://arxiv.org/search/?query=' + q + '&searchtype=all',
+    semantic: 'https://www.semanticscholar.org/search?q=' + t + '&sort=relevance',
+    openreview: 'https://openreview.net/search?term=' + t + '&content=all',
+  };
+}
+function getAuthorLinks(name) {
+  const n = encodeURIComponent(name || '');
+  return {
+    dblp: 'https://dblp.org/search/author?q=' + n,
+    scholar: 'https://scholar.google.com/citations?hl=en&user=' + n,
+    semantic: 'https://www.semanticscholar.org/search?q=' + n + '&sort=relevance',
+    arxiv: 'https://arxiv.org/search/?query=' + n + '&searchtype=author',
+    github: 'https://github.com/search?q=' + n + '&type=users',
+    linkedin: 'https://www.linkedin.com/search/results/all/?keywords=' + n,
+    homepage: 'https://www.google.com/search?q=%22' + n + '%22+homepage+site:edu',
+  };
+}
+
+
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('collapseBtn');
+  if (sb) {
+    sb.classList.toggle('collapsed');
+    if (btn) btn.textContent = sb.classList.contains('collapsed') ? '▶' : '◀';
+    localStorage.setItem('sidebar_collapsed', sb.classList.contains('collapsed'));
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const sb = document.getElementById('sidebar');
+  const btn = document.getElementById('collapseBtn');
+  if (sb && localStorage.getItem('sidebar_collapsed') === 'true') {
+    sb.classList.add('collapsed');
+    if (btn) btn.textContent = '▶';
+  }
+});
 
 
 
+function getPaperLinks(paper) {
+  const t = encodeURIComponent(paper.title || '');
+  const q = (paper.title || '').replace(/[^\w\s]/g, '');
+  return {
+    dblp: 'https://dblp.org/search?q=' + t,
+    scholar: 'https://scholar.google.com/scholar?q=' + t,
+    arxiv: 'https://arxiv.org/search/?query=' + q + '&searchtype=all',
+    semantic: 'https://www.semanticscholar.org/search?q=' + t + '&sort=relevance',
+    openreview: 'https://openreview.net/search?term=' + t + '&content=all',
+  };
+}
+function getAuthorLinks(name) {
+  const n = encodeURIComponent(name || '');
+  return {
+    dblp: 'https://dblp.org/search/author?q=' + n,
+    scholar: 'https://scholar.google.com/citations?hl=en&user=' + n,
+    semantic: 'https://www.semanticscholar.org/search?q=' + n + '&sort=relevance',
+    arxiv: 'https://arxiv.org/search/?query=' + n + '&searchtype=author',
+    github: 'https://github.com/search?q=' + n + '&type=users',
+    linkedin: 'https://www.linkedin.com/search/results/all/?keywords=' + n,
+    homepage: 'https://www.google.com/search?q=%22' + n + '%22+homepage+site:edu',
+  };
+}
+
+
+
+
+
+function getPaperLinks(paper) {
+  const t = encodeURIComponent(paper.title || '');
+  const q = (paper.title || '').replace(/[^\w\s]/g, '');
+  return {
+    dblp: 'https://dblp.org/search?q=' + t,
+    scholar: 'https://scholar.google.com/scholar?q=' + t,
+    arxiv: 'https://arxiv.org/search/?query=' + q + '&searchtype=all',
+    semantic: 'https://www.semanticscholar.org/search?q=' + t + '&sort=relevance',
+    openreview: 'https://openreview.net/search?term=' + t + '&content=all',
+  };
+}
+function getAuthorLinks(name) {
+  const n = encodeURIComponent(name || '');
+  return {
+    dblp: 'https://dblp.org/search/author?q=' + n,
+    scholar: 'https://scholar.google.com/citations?hl=en&user=' + n,
+    semantic: 'https://www.semanticscholar.org/search?q=' + n + '&sort=relevance',
+    arxiv: 'https://arxiv.org/search/?query=' + n + '&searchtype=author',
+    github: 'https://github.com/search?q=' + n + '&type=users',
+    linkedin: 'https://www.linkedin.com/search/results/all/?keywords=' + n,
+    homepage: 'https://www.google.com/search?q=%22' + n + '%22+homepage+site:edu',
+  };
+}
+
+
+// === SIDEBAR TOGGLE ===
+function toggleSidebar(){
+  var sb=document.getElementById('sidebar');
+  var btn=document.getElementById('collapseBtn');
+  if(!sb)return;
+  sb.classList.toggle('collapsed');
+  if(btn)btn.textContent=sb.classList.contains('collapsed')?'▶':'◀';
+  try{localStorage.setItem('sidebar_collapsed',sb.classList.contains('collapsed'))}catch(e){}
+}
+function toggleMobile(){
+  var sb=document.getElementById('sidebar');
+  if(sb)sb.classList.toggle('mobile-open');
+}
+document.addEventListener('DOMContentLoaded',function(){
+  try{
+    if(localStorage.getItem('sidebar_collapsed')==='true'){
+      var sb=document.getElementById('sidebar');
+      var btn=document.getElementById('collapseBtn');
+      if(sb&&!sb.classList.contains('collapsed')){sb.classList.add('collapsed');if(btn)btn.textContent='▶';}
+    }
+  }catch(e){}
+});
+// === END SIDEBAR TOGGLE ===
+</script>
+</body>
+</html>
