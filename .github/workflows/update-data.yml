@@ -19,6 +19,10 @@ on:
           - scores
           - admission
 
+permissions:
+  contents: write
+  pull-requests: write
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
@@ -56,15 +60,6 @@ jobs:
         id: check_changes
         run: |
           git diff --quiet && echo "changed=false" >> $GITHUB_OUTPUT || echo "changed=true" >> $GITHUB_OUTPUT
-      
-      - name: Commit and push changes
-        if: steps.check_changes.outputs.changed == 'true'
-        run: |
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add -A
-          git commit -m "chore: auto-update data $(date +%Y-%m-%d)"
-          git push
       
       - name: Create PR
         if: steps.check_changes.outputs.changed == 'true'
