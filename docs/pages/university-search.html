@@ -618,7 +618,7 @@ function renderCards() {
     const bpPct = ((u.bplus||0)/total*100).toFixed(0);
     const showEn = u.en && u.en !== u.name;
     return `<div class="uni-card" style="animation-delay:${i*0.03}s" onclick="openDetail(${u.id})" tabindex="0" role="button" aria-label="${u.name}">
-      <div class="rank-badge">${u.isInternational ? 'QS' : '软科'}#${u.ranking || 'N/A'}${u.qs ? ' · QS#'+u.qs : ''}</div>
+      <div class="rank-badge">${u.isInternational ? 'QS' : '软科'}#${u.ranking || 'N/A'}${!u.isInternational && u.qs ? ' · QS#'+u.qs : ''}</div>
       <h3>${u.name}</h3>
       ${showEn ? `<div class="en-name">${u.en}</div>` : ''}
       <div class="card-tags">${tags}${c9}${intl}</div>
