@@ -30,7 +30,7 @@
 
 - **100% 兼容** — 完整包含 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的所有数据和能力
 - **🔬 学术猎头（NEW）** — 13 个 AI/CS 顶会论文扫描 + 作者学术画像 + 15 渠道一键找人 + 候选人跟进管理
-- **🖥️ HTML 数据看板** — 高校信息检索 + 学术猎头两个在线看板，深色主题 + 毛玻璃卡片，[在线体验](https://mrlmrml.github.io/university-insight/)
+- **🖥️ HTML 数据看板** — 高校信息检索 + 学术猎头两个在线看板，深色主题 + 毛玻璃卡片，[在线体验](file://wsl.localhost/Ubuntu/tmp/university-insight/docs/pages/index.html)
 - **人才排名** — 基于企业内部数据的结果导向高校排名
 - **JD 解析** — 自然语言输入，自动解析岗位需求
 - **多维指标** — 6 个一级指标，覆盖专业能力、AI 能力、潜力等
@@ -63,7 +63,7 @@ cd ~/.opencode/skills/university-insight && git pull
 | 🏆 **人才排名** | 人才分析（人才画像/匹配度/结果导向排名） | 需导入数据 |
 | 🔬 **学术猎头** | 学术人才（顶会扫描/作者画像/15渠道找人/候选人管理） | API 驱动 |
 
-在线看板：[mrlmrml.github.io/university-insight](https://mrlmrml.github.io/university-insight/)
+在线看板：[mrlmrml.github.io/university-insight](file://wsl.localhost/Ubuntu/tmp/university-insight/docs/pages/index.html)
 
 ---
 
@@ -138,7 +138,7 @@ cd ~/.opencode/skills/university-insight && git pull
 
 ## 🖥️ HTML 数据看板
 
-**🔗 在线体验：[mrlmrml.github.io/university-insight](https://mrlmrml.github.io/university-insight/)**
+**🔗 在线体验：[mrlmrml.github.io/university-insight](file://wsl.localhost/Ubuntu/tmp/university-insight/docs/pages/index.html)**
 
 | 看板 | 功能亮点 |
 |------|----------|
