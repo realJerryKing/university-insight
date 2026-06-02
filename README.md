@@ -2,7 +2,7 @@
 
 # 🎓 全球高校洞察系统
 
-**覆盖 323+ 高校 · 5 大功能模块 · 结果导向排名 + 学术猎头的 AI Agent 高校情报 + 人才分析系统**
+**覆盖 337 所高校 · 5 大功能模块 · 结果导向排名 + 学术猎头的 AI Agent 高校情报 + 人才分析系统**
 
 [![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/MRLMRML/JerryKing-s-Trove)
 
@@ -22,20 +22,20 @@
 
 ## 📢 关联项目
 
-> 💡 本项目是 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的**升级版**，在原有 3 个 Skill 的基础上新增了**人才排名**和**学术猎头**功能，并为全部 5 个 Skill 配套了统一风格的 HTML 数据看板。
+> 💡 本项目是 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的**升级版**，在原有 3 个 Skill 的基础上新增了**人才排名**和**学术猎头**功能，并配套了本地 HTML 数据看板。
 
 ---
 
 ## ✨ 特性
 
 - **100% 兼容** — 完整包含 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的所有数据和能力
-- **🔬 学术猎头（NEW）** — 13 个 AI/CS 顶会论文扫描 + 作者学术画像 + 15 渠道一键找人 + 候选人跟进管理
-- **🖥️ HTML 数据看板** — 高校信息检索 + 学术猎头两个在线看板，深色主题 + 毛玻璃卡片，[在线体验](file://wsl.localhost/Ubuntu/tmp/university-insight/docs/pages/index.html)
+- **🔬 学术猎头** — 13 个 AI/CS 顶会论文扫描 + 作者学术画像 + 15 渠道一键找人 + 候选人跟进管理
+- **🖥️ 本地 HTML 看板** — 安装后双击即可打开，深色主题 + 毛玻璃卡片，无需联网
 - **人才排名** — 基于企业内部数据的结果导向高校排名
 - **JD 解析** — 自然语言输入，自动解析岗位需求
 - **多维指标** — 6 个一级指标，覆盖专业能力、AI 能力、潜力等
 - **数据安全** — 原始数据不存储，只保留脱敏指标
-- **全球覆盖** — 323+ 高校，27 个国家/地区
+- **全球覆盖** — 337 所高校，27 个国家/地区
 - **智能补充** — 本地数据不足时自动通过 Web Search 获取最新信息
 
 ---
@@ -53,7 +53,7 @@ bash ~/.opencode/skills/university-insight/install.sh
 cd ~/.opencode/skills/university-insight && git pull
 ```
 
-**安装后会自动注册五个 Skill + HTML 数据看板：**
+**安装后自动注册五个 Skill：**
 
 | Skill | 用途 | 数据要求 |
 |-------|------|----------|
@@ -63,7 +63,35 @@ cd ~/.opencode/skills/university-insight && git pull
 | 🏆 **人才排名** | 人才分析（人才画像/匹配度/结果导向排名） | 需导入数据 |
 | 🔬 **学术猎头** | 学术人才（顶会扫描/作者画像/15渠道找人/候选人管理） | API 驱动 |
 
-在线看板：[mrlmrml.github.io/university-insight](file://wsl.localhost/Ubuntu/tmp/university-insight/docs/pages/index.html)
+---
+
+## 🖥️ 本地 HTML 数据看板
+
+安装后 HTML 看板会复制到本地，双击即可在浏览器中打开，**无需联网**：
+
+```
+~/university-insight-pages/index.html          ← 总入口（导航首页）
+~/university-insight-pages/university-search.html  ← 🏛️ 高校信息检索
+~/university-insight-pages/academic-headhunter.html ← 🔬 学术猎头
+```
+
+```bash
+# macOS
+open ~/university-insight-pages/index.html
+
+# Linux
+xdg-open ~/university-insight-pages/index.html
+
+# Windows
+start %USERPROFILE%\university-insight-pages\index.html
+```
+
+| 看板 | 功能亮点 |
+|------|----------|
+| 🏛️ **高校信息检索** | 337 所高校搜索 / 两级国家地区筛选 / 软科+QS 双排名 / 卡片表格对比视图 / 详情模态框 |
+| 🔬 **学术猎头** | 13 个顶会扫描(2018-2026) / 作者学术画像(DBLP+S2) / 15 渠道广播找人 / 候选人管理 |
+
+择校分析、校招助手、人才排名仅支持作为 Skill 使用（无独立 HTML 页面）。
 
 ---
 
@@ -127,28 +155,11 @@ cd ~/.opencode/skills/university-insight && git pull
 | 类别 | 数据量 |
 |------|--------|
 | 中国高校 | 148 所（含全部 147 所双一流） |
-| 国际高校 | 192 所（27 个国家/地区） |
+| 国际高校 | 189 所（27 个国家/地区） |
 | 学科评估 | 1483 条（95 学科 A+/A/A-/B+） |
-| 学术会议 | 50 个（44 国际 + 6 国内） |
+| 学术会议 | 13 个顶会（ICLR/ICML/NeurIPS/CVPR 等） |
 | 竞赛赛事 | 48 个（28 国际 + 20 国内） |
 | 实验室 | 56 个（36 国内 + 20 国际） |
-| 学科排名 | 10 学科 QS 2026 TOP20 |
-
----
-
-## 🖥️ HTML 数据看板
-
-**🔗 在线体验：[mrlmrml.github.io/university-insight](file://wsl.localhost/Ubuntu/tmp/university-insight/docs/pages/index.html)**
-
-| 看板 | 功能亮点 |
-|------|----------|
-| 🏛️ **高校信息检索** | 337 所高校搜索/两级国家地区筛选/软科+QS 双排名/卡片表格对比视图/详情模态框 |
-| 🔬 **学术猎头** | 13 个顶会扫描(2018-2026)/作者学术画像(DBLP+S2)/15 渠道广播找人/候选人管理 |
-| 📊 **总入口** | 导航首页 |
-
-择校分析、校招助手、人才排名仅支持作为 Skill 使用（无独立 HTML 页面）。
-
-**设计特点**：深色主题 + 毛玻璃卡片 + 银蓝主色调 + 响应式布局 + 键盘可访问
 
 ---
 
@@ -317,7 +328,7 @@ university-insight/
 │   └── generate_report.py            # 报告生成
 │
 └── docs/
-    └── pages/                        # HTML 数据看板
+    └── pages/                        # 本地 HTML 数据看板
         ├── index.html                # 导航入口
         ├── university-search.html    # 🏛️ 高校信息检索
         ├── academic-headhunter.html  # 🔬 学术猎头
@@ -330,7 +341,7 @@ university-insight/
 
 - 本 Skill 专注信息检索和人才分析，不提供志愿填报建议或录取分数预测
 - 人才排名基于企业内部数据，仅供参考，不作为唯一决策依据
-- 学术数据来自公开 API（DBLP/Semantic Scholar），引用数可能有几个月延迟
+- 学术数据来自公开 API（DBLP/Semantic Scholar），引用数可能有延迟
 - 就业/科研数据为概括性参考，具体以各校官方发布为准
 - 原始数据不存储，只保留脱敏指标
 
