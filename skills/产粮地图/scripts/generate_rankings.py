@@ -53,9 +53,12 @@ def calculate_university_rankings(metrics_db, output_db):
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             scope TEXT,
             position_type TEXT,
+            university TEXT,
+            college TEXT,
+            major TEXT,
             rankings TEXT,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            UNIQUE(scope, position_type)
+            UNIQUE(scope, position_type, university, college, major)
         )
     ''')
     
@@ -119,10 +122,16 @@ def calculate_university_rankings(metrics_db, output_db):
     # 生成汇总排名
     generate_summary_rankings(out_conn)
     
+    # 生成学院级排名
+    college_count = generate_college_rankings(metrics_db, out_conn)
+    
+    # 生成专业级排名
+    major_count = generate_major_rankings(metrics_db, out_conn)
+    
     conn.close()
     out_conn.close()
     
-    return len(results)
+    return len(results), college_count, major_count
 
 
 def generate_summary_rankings(conn):
@@ -187,6 +196,123 @@ def generate_summary_rankings(conn):
     conn.commit()
 
 
+def generate_college_rankings(metrics_db, conn):
+    """生成学院级排名"""
+    cursor = conn.cursor()
+    m_conn = sqlite3.connect(metrics_db)
+    m_cursor = m_conn.cursor()
+    
+    # 按高校+学院+岗位类型聚合
+    m_cursor.execute('''
+        SELECT university, college, position_type,
+               AVG(composite_score) as avg_score,
+               COUNT(*) as sample_size
+        FROM employee_metrics
+        WHERE college != '' AND college IS NOT NULL
+        GROUP BY university, college, position_type
+        HAVING COUNT(*) >= 1
+    ''')
+    
+    results = m_cursor.fetchall()
+    
+    for university, college, position_type, avg_score, sample_size in results:
+        # 获取各维度平均分
+        m_cursor.execute('''
+            SELECT AVG(ability_score), AVG(ai_capability_score),
+                   AVG(performance_score), AVG(potential_score),
+                   AVG(culture_fit_score), AVG(business_contribution_score)
+            FROM employee_metrics
+            WHERE university = ? AND college = ? AND position_type = ?
+        ''', (university, college, position_type))
+        
+        dims = m_cursor.fetchone()
+        dimension_scores = {
+            'ability': round(dims[0] or 0, 2),
+            'ai': round(dims[1] or 0, 2),
+            'performance': round(dims[2] or 0, 2),
+            'potential': round(dims[3] or 0, 2),
+            'culture_fit': round(dims[4] or 0, 2),
+            'business_contribution': round(dims[5] or 0, 2),
+        }
+        
+        confidence = min(1.0, sample_size / 50)
+        final_score = avg_score * confidence
+        
+        cursor.execute('''
+            INSERT OR REPLACE INTO ranking_summary 
+            (scope, position_type, university, college, major, rankings)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', ('college', position_type, university, college, '', json.dumps({
+            'score': round(final_score, 2),
+            'avg_score': round(avg_score, 2),
+            'sample_size': sample_size,
+            'confidence': '高' if sample_size >= 50 else ('中' if sample_size >= 20 else '低'),
+            'dimensions': dimension_scores,
+        }, ensure_ascii=False)))
+    
+    conn.commit()
+    m_conn.close()
+    return len(results)
+
+
+def generate_major_rankings(metrics_db, conn):
+    """生成专业级排名"""
+    cursor = conn.cursor()
+    m_conn = sqlite3.connect(metrics_db)
+    m_cursor = m_conn.cursor()
+    
+    # 按专业+高校聚合（跨校对比同一专业）
+    m_cursor.execute('''
+        SELECT major, university, position_type,
+               AVG(composite_score) as avg_score,
+               COUNT(*) as sample_size
+        FROM employee_metrics
+        WHERE major != '' AND major IS NOT NULL
+        GROUP BY major, university, position_type
+        HAVING COUNT(*) >= 1
+    ''')
+    
+    results = m_cursor.fetchall()
+    
+    for major, university, position_type, avg_score, sample_size in results:
+        m_cursor.execute('''
+            SELECT AVG(ability_score), AVG(ai_capability_score),
+                   AVG(performance_score), AVG(potential_score),
+                   AVG(culture_fit_score), AVG(business_contribution_score)
+            FROM employee_metrics
+            WHERE major = ? AND university = ? AND position_type = ?
+        ''', (major, university, position_type))
+        
+        dims = m_cursor.fetchone()
+        dimension_scores = {
+            'ability': round(dims[0] or 0, 2),
+            'ai': round(dims[1] or 0, 2),
+            'performance': round(dims[2] or 0, 2),
+            'potential': round(dims[3] or 0, 2),
+            'culture_fit': round(dims[4] or 0, 2),
+            'business_contribution': round(dims[5] or 0, 2),
+        }
+        
+        confidence = min(1.0, sample_size / 50)
+        final_score = avg_score * confidence
+        
+        cursor.execute('''
+            INSERT OR REPLACE INTO ranking_summary 
+            (scope, position_type, university, college, major, rankings)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', ('major', position_type, university, '', major, json.dumps({
+            'score': round(final_score, 2),
+            'avg_score': round(avg_score, 2),
+            'sample_size': sample_size,
+            'confidence': '高' if sample_size >= 50 else ('中' if sample_size >= 20 else '低'),
+            'dimensions': dimension_scores,
+        }, ensure_ascii=False)))
+    
+    conn.commit()
+    m_conn.close()
+    return len(results)
+
+
 def main():
     parser = argparse.ArgumentParser(description='生成高校排名')
     parser.add_argument('--input', default='data/rank-insight/metrics.db', help='输入数据库路径')
@@ -201,10 +327,12 @@ def main():
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     
     # 生成排名
-    count = calculate_university_rankings(args.input, args.output)
+    uni_count, college_count, major_count = calculate_university_rankings(args.input, args.output)
     
     print(f"\n✅ 排名生成完成")
-    print(f"  处理高校: {count} 个")
+    print(f"  高校排名: {uni_count} 个")
+    print(f"  学院排名: {college_count} 个")
+    print(f"  专业排名: {major_count} 个")
     print(f"\n📁 输出文件: {args.output}")
 
 

@@ -69,6 +69,41 @@ def hash_identifier(identifier, salt='university-insight'):
     return hashlib.sha256(f"{salt}{identifier}".encode()).hexdigest()[:16]
 
 
+# 专业→学院推断规则
+MAJOR_TO_COLLEGE = {
+    '计算机': '计算机学院', '软件': '计算机学院', 'CS': '计算机学院', '人工智能': '计算机学院',
+    '信息安全': '计算机学院', '网络工程': '计算机学院', '数据科学': '计算机学院',
+    '电子': '电子工程学院', '通信': '电子工程学院', '微电子': '电子工程学院', '集成电路': '电子工程学院',
+    '自动化': '自动化学院', '控制': '自动化学院',
+    '机械': '机械工程学院', '车辆': '机械工程学院',
+    '材料': '材料学院', '化工': '材料学院', '化学': '材料学院',
+    '数学': '数学学院', '统计': '数学学院', '应用数学': '数学学院',
+    '物理': '物理学院', '光电': '物理学院', '光学': '物理学院',
+    '经济': '经济学院', '金融': '经济学院', '国际贸易': '经济学院',
+    '管理': '管理学院', '工商': '管理学院', '会计': '管理学院', 'MBA': '管理学院',
+    '法学': '法学院', '法律': '法学院',
+    '医学': '医学院', '临床': '医学院', '口腔': '医学院', '药学': '医学院',
+    '文学': '文学院', '新闻': '文学院', '传播': '文学院', '中文': '文学院',
+    '外语': '外国语学院', '英语': '外国语学院', '日语': '外国语学院',
+    '建筑': '建筑学院', '土木': '土木工程学院', '水利': '水利学院',
+    '电气': '电气工程学院', '能源': '能源学院', '动力': '能源学院',
+    '生物': '生命科学学院', '生物医学': '生命科学学院',
+    '环境': '环境学院', '生态': '环境学院',
+    '艺术': '艺术学院', '设计': '设计学院', '工业设计': '设计学院',
+    '教育': '教育学院', '心理': '心理学院',
+}
+
+
+def infer_college(major):
+    """根据专业名称推断学院"""
+    if not major:
+        return ''
+    for keyword, college in MAJOR_TO_COLLEGE.items():
+        if keyword in major:
+            return college
+    return ''
+
+
 def calculate_tenure_score(hire_date):
     """计算在职时长得分"""
     if isinstance(hire_date, str):
@@ -147,6 +182,7 @@ def create_metrics_db(db_path):
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             employee_hash TEXT UNIQUE,
             university TEXT,
+            college TEXT,
             major TEXT,
             degree TEXT,
             hire_year INTEGER,
@@ -200,17 +236,23 @@ def process_csv(file_path, conn):
                 # 计算综合得分
                 composite = calculate_composite_score(row)
                 
+                # 推断学院
+                college = row.get('college', '').strip()
+                if not college:
+                    college = infer_college(row.get('major', ''))
+                
                 # 插入数据库
                 conn.execute('''
                     INSERT OR REPLACE INTO employee_metrics 
-                    (employee_hash, university, major, degree, hire_year, 
+                    (employee_hash, university, college, major, degree, hire_year, 
                      department_hash, position_type, ability_score, 
                      ai_capability_score, performance_score, potential_score,
                      culture_fit_score, business_contribution_score, composite_score)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ''', (
                     hash_identifier(row.get('employee_id', '')),
                     row.get('university', ''),
+                    college,
                     row.get('major', ''),
                     row.get('degree', ''),
                     int(row.get('hire_date', '2023-01-01')[:4]),
