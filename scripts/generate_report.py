@@ -62,7 +62,7 @@ def generate_overall_report(db_path, top_n=10):
     rankings = load_rankings(db_path, 'overall', 'all', top_n)
     
     report = []
-    report.append("# 🎯 高校人才排名报告")
+    report.append("# 🎯 高校产粮地图报告")
     report.append(f"\n生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}")
     report.append("\n## 📊 综合排名 TOP {}".format(top_n))
     report.append("\n| 排名 | 高校 | 综合得分 | 样本量 | 置信度 |")
@@ -82,7 +82,7 @@ def generate_position_report(db_path, position_type, top_n=10):
     rankings = load_rankings(db_path, 'by_position', position_type, top_n)
     
     report = []
-    report.append(f"# 🎯 {position_type}人才排名报告")
+    report.append(f"# 🎯 {position_type}产粮地图报告")
     report.append(f"\n生成时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}")
     report.append(f"\n## 📊 {position_type}排名 TOP {top_n}")
     report.append("\n| 排名 | 高校 | 综合得分 | 样本量 | 置信度 |")

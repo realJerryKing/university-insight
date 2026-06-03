@@ -569,7 +569,7 @@ def main():
         with open(path, "w", encoding="utf-8") as f:
             f.write(html)
 
-    # 4. 人才排名
+    # 4. 产粮地图
     print("📊 talent-ranking.html")
     talent_data = load_json_data("talent-ranking.js")
     if talent_data:

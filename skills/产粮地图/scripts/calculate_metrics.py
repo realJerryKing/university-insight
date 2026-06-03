@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 指标计算脚本
-用法：python scripts/人才排名/calculate_metrics.py --input <file> --output <db>
+用法：python scripts/产粮地图/calculate_metrics.py --input <file> --output <db>
 """
 
 import argparse

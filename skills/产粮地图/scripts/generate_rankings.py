@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 生成排名脚本
-用法：python skills/人才排名/scripts/generate_rankings.py --input <db> --output <db>
+用法：python skills/产粮地图/scripts/generate_rankings.py --input <db> --output <db>
 """
 
 import argparse

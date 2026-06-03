@@ -40,7 +40,7 @@ SIDEBAR_HTML = """<button class="mobile-menu-btn" onclick="toggleMobile()" aria-
     <a href="university-search.html"><span class="icon">🏛️</span>高校信息检索</a>
     <a href="school-selection.html"><span class="icon">📚</span>择校分析</a>
     <a href="campus-recruitment.html"><span class="icon">💼</span>校招助手</a>
-    <a href="talent-ranking.html"><span class="icon">🏆</span>人才排名</a>
+    <a href="talent-ranking.html"><span class="icon">🏆</span>产粮地图</a>
     <a href="academic-headhunter.html"><span class="icon">🔬</span>学术猎头</a>
   </nav>
   <div class="sidebar-footer">University Insight Suite</div>
@@ -270,7 +270,7 @@ def fix_campus_recruitment():
 
 
 def fix_talent_ranking():
-    """修复人才排名的所有问题"""
+    """修复产粮地图的所有问题"""
     path = os.path.join(PAGES, "talent-ranking.html")
     with open(path, encoding="utf-8") as f:
         html = f.read()
