@@ -2,7 +2,7 @@
 
 # 🎓 全球高校洞察系统
 
-**覆盖 337 所高校 · 5 大功能模块 · 结果导向排名 + 学术猎头的 AI Agent 高校情报 + 人才分析系统**
+**覆盖 337 所高校 · 5 大功能模块 · 三级人才定位 · 学术猎头的 AI Agent Skill**
 
 [![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/MRLMRML/JerryKing-s-Trove)
 
@@ -12,30 +12,20 @@
 [![OpenClaw](https://img.shields.io/badge/OpenClaw-Compatible-orange.svg)](https://github.com/openclaw)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[中文](#-特性) | [English](README_en.md)
-
-> 让 AI Agent 成为你的高校情报 + 人才分析助手
+> 让 AI Agent 成为你的高校情报 + 人才分析 + 学术猎头助手
 
 </div>
 
 ---
 
-## 📢 关联项目
-
-> 💡 本项目是 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的**升级版**，在原有 3 个 Skill 的基础上新增了**产粮地图**和**学术猎头**功能，并配套了本地 HTML 数据看板。
-
----
-
 ## ✨ 特性
 
-- **100% 兼容** — 完整包含 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的所有数据和能力
-- **🔬 学术猎头** — 13 个 AI/CS 顶会论文扫描 + 作者学术画像 + 15 渠道一键找人 + 候选人跟进管理
-- **🖥️ 本地 HTML 看板** — 安装后双击即可打开，深色主题 + 毛玻璃卡片，无需联网
-- **产粮地图** — 基于企业内部数据的结果导向高校排名
-- **JD 解析** — 自然语言输入，自动解析岗位需求
-- **多维指标** — 6 个一级指标，覆盖专业能力、AI 能力、潜力等
+- **5 大 Skill** — 高校信息检索、择校分析、校招助手、产粮地图、学术猎头
+- **产粮地图** — 三级定位：高校 → 学院 → 专业，精确到哪个院系产出人才最多
+- **学术猎头** — 13 个 AI/CS 顶会论文扫描 + 作者学术画像 + 15 渠道找人 + 候选人管理
+- **337 所高校** — 148 所中国（含全部双一流）+ 189 所国际（27 个国家）
+- **本地 HTML 看板** — 安装后双击即可打开，深色主题，无需联网
 - **数据安全** — 原始数据不存储，只保留脱敏指标
-- **全球覆盖** — 337 所高校，27 个国家/地区
 - **智能补充** — 本地数据不足时自动通过 Web Search 获取最新信息
 
 ---
@@ -60,7 +50,7 @@ cd ~/.opencode/skills/university-insight && git pull
 | 🏛️ **高校信息检索** | 通用查询（学科/排名/就业/师资/分数线） | 开箱即用 |
 | 📚 **择校分析** | 学生场景（考研难度/性价比择校/调剂建议） | 开箱即用 |
 | 💼 **校招助手** | HR 专用（目标校筛选/校招策略/ROI估算） | 开箱即用 |
-| 🏆 **产粮地图** | 人才分析（人才画像/匹配度/结果导向排名） | 需导入数据 |
+| 🗺️ **产粮地图** | 人才产出地图（高校/学院/专业三级定位） | 需导入数据 |
 | 🔬 **学术猎头** | 学术人才（顶会扫描/作者画像/15渠道找人/候选人管理） | API 驱动 |
 
 ---
@@ -70,20 +60,9 @@ cd ~/.opencode/skills/university-insight && git pull
 安装后 HTML 看板会复制到本地，双击即可在浏览器中打开，**无需联网**：
 
 ```
-~/university-insight-pages/index.html          ← 总入口（导航首页）
+~/university-insight-pages/index.html              ← 总入口
 ~/university-insight-pages/university-search.html  ← 🏛️ 高校信息检索
 ~/university-insight-pages/academic-headhunter.html ← 🔬 学术猎头
-```
-
-```bash
-# macOS
-open ~/university-insight-pages/index.html
-
-# Linux
-xdg-open ~/university-insight-pages/index.html
-
-# Windows
-start %USERPROFILE%\university-insight-pages\index.html
 ```
 
 | 看板 | 功能亮点 |
@@ -97,32 +76,17 @@ start %USERPROFILE%\university-insight-pages\index.html
 
 ## 📖 使用示例
 
-### 开箱即用（无需额外数据）
+### 开箱即用
 
 ```
 # 高校信息检索
-> 北京大学的基本信息
-> 清华有哪些A+学科？
-> 计算机学科哪些学校最强？
-> 浙大和上交对比一下
-
-# 国际高校 & 留学
-> MIT的QS排名是多少？
-> CMU和斯坦福CS哪个好？
-> 我GPA3.5能冲CMU吗？
-
-# 学术会议 & 赛事
-> NeurIPS是什么级别的会议？
-> CS领域CCF-A顶会有哪些？
-> 挑战杯是什么？
-
-# 实验室查询
-> 清华有哪些重点实验室？
-> MIT CSAIL有哪些研究方向？
+> 北京大学有哪些 A+ 学科？
+> CMU 和斯坦福 CS 哪个好？
+> 清华和浙大对比一下
 
 # 择校分析
-> 考研难度怎么评估？
-> 性价比高的学校有哪些？
+> 考研计算机推荐哪些学校？
+> 性价比高的 985 有哪些？
 
 # 校招助手
 > 我们公司做芯片的，应该去哪些学校招人？
@@ -130,22 +94,24 @@ start %USERPROFILE%\university-insight-pages\index.html
 
 # 学术猎头
 > ICLR 2025 港校发了哪些论文？
-> 查一下某导师的学术背景
 > VLA 方向有哪些活跃研究者？
 > 怎么联系某位学者？
 ```
 
-### 产粮地图（需要导入数据）
+### 产粮地图（需导入数据）
 
 ```
-# 首次使用（自动引导导入数据）
+# 高校级：哪些学校产出好
 > 哪些学校毕业的工程师表现最好？
 
-# 导入数据后
-> 哪些学校毕业的工程师表现最好？
+# 学院级：哪个院系产出高
+> 清华大学哪个学院的毕业生表现最好？
+
+# 专业级：同专业跨校对比
+> 计算机专业哪些学校毕业的表现最好？
+
+# JD 匹配
 > 帮我分析这个岗位应该去哪些学校招人 [粘贴 JD]
-> 算法工程师推荐哪些学校？
-> 清华和北大毕业的员工哪个表现好？
 ```
 
 ---
@@ -163,9 +129,17 @@ start %USERPROFILE%\university-insight-pages\index.html
 
 ---
 
-## 🎯 产粮地图功能
+## 🗺️ 产粮地图功能
 
-### 指标体系
+### 三级定位体系
+
+| 级别 | 触发词示例 | 输出 |
+|------|-----------|------|
+| **高校级** | "哪些学校毕业的工程师表现好" | 学校排名 TOP 10 |
+| **学院级** | "清华大学哪个学院产出高" | 计算机学院 > 电子工程系 > ... |
+| **专业级** | "计算机专业哪些学校强" | 清华计算机 > 北大计算机 > ... |
+
+### 指标体系（6 维）
 
 | 指标 | 权重 | 说明 |
 |------|------|------|
@@ -198,6 +172,7 @@ start %USERPROFILE%\university-insight-pages\index.html
 |------|------|------|
 | employee_id | 员工ID | EMP001 |
 | university | 毕业院校 | 清华大学 |
+| college | 学院 | 计算机学院（可选，无则按专业推断） |
 | major | 专业 | 计算机科学与技术 |
 | degree | 学历 | 本科/硕士/博士 |
 | hire_date | 入职日期 | 2023-07-01 |
@@ -216,27 +191,17 @@ start %USERPROFILE%\university-insight-pages\index.html
 | culture_fit_score | 文化适配得分 (0-100) |
 | business_contribution_score | 业务贡献得分 (0-100) |
 
-**导入方式：**
+**学院推断规则**（无 college 字段时自动推断）：
 
-```
-# 方式一：CSV 文件
-> 我要导入员工数据，文件在 /Users/me/data/employees.csv
-
-# 方式二：Excel 文件
-> 我要导入员工数据，文件在 /Users/me/data/employees.xlsx
-
-# 方式三：飞书表格
-> 我要导入员工数据，飞书表格导出的 JSON 文件在 /Users/me/data/employees.json
-```
-
-**数据模板：**
-
-| 模板 | 路径 | 说明 |
-|------|------|------|
-| CSV 模板 | `data/templates/employee_basic.csv` | 空白 CSV 模板，含表头 |
-| Excel 模板 | `data/templates/employee_template.xlsx` | 空白 Excel 模板，含表头 |
-
-模板包含所有必填字段和可选字段，可直接填写后导入。
+| 专业关键词 | 推断学院 |
+|-----------|----------|
+| 计算机、软件、AI | 计算机学院 |
+| 电子、通信、微电子 | 电子工程学院 |
+| 自动化、控制 | 自动化学院 |
+| 机械、车辆 | 机械工程学院 |
+| 经济、金融 | 经济学院 |
+| 管理、工商 | 管理学院 |
+| ... | （30+ 规则覆盖主流专业） |
 
 ---
 
@@ -246,13 +211,13 @@ start %USERPROFILE%\university-insight-pages\index.html
 
 | 能力 | 说明 | 数据源 |
 |------|------|--------|
-| 📄 顶会论文扫描 | 按会议×学校×方向批量筛选，13 个顶会 2018-2026 | DBLP API |
-| 👤 作者找人 | DBLP + S2 并行查询，学术质量信号卡（6 维评估） | DBLP + S2 API |
-| 🔎 标题找人 | 输入标题关键词，返回论文和作者列表 | DBLP API |
-| 📡 广播找人 | 15 渠道一键跳转 + 25 机构邮箱推断 | URL 生成 |
-| 📋 候选人管理 | 状态追踪(🟡/🔵/⚫) + 备注 + CSV 导出 | 本地 CSV |
+| 📄 **顶会论文扫描** | 按会议×学校×方向批量筛选，13 个顶会 2018-2026 | DBLP API |
+| 👤 **作者找人** | DBLP + S2 并行查询，学术质量信号卡（6 维评估） | DBLP + S2 API |
+| 🔎 **标题找人** | 输入标题关键词，返回论文和作者列表 | DBLP API |
+| 📡 **广播找人** | 15 渠道一键跳转 + 25 机构邮箱推断 | URL 生成 |
+| 📋 **候选人管理** | 状态追踪(🟡/🔵/⚫) + 备注 + CSV 导出 | 本地 CSV |
 
-### 学术质量信号卡（6 维评估）
+### 学术质量信号卡（6 维）
 
 | 维度 | 标签示例 |
 |------|----------|
@@ -276,22 +241,20 @@ start %USERPROFILE%\university-insight-pages\index.html
 ## 📈 数据管理
 
 ```bash
-# 检查数据时效
-python scripts/update/check_updates.py
-
-# 更新公开数据
-python scripts/update/update_all.py
-
 # 导入员工数据
 python scripts/import/import_employee_data.py --input <file>
+
+# 生成产粮地图排名（含学院/专业级）
+python skills/产粮地图/scripts/generate_rankings.py
 
 # 生成报告
 python scripts/generate_report.py --type overall --top 10
 
-# 备份数据
-python scripts/backup_data.py
+# 更新公开数据
+python scripts/update/update_all.py
 
-# 恢复数据
+# 备份/恢复
+python scripts/backup_data.py
 python scripts/backup/restore_data.py --backup <backup_dir>
 ```
 
@@ -303,36 +266,28 @@ python scripts/backup/restore_data.py --backup <backup_dir>
 university-insight/
 │
 ├── SKILL.md                          # 入口指引（5 Skills）
-├── README.md                         # 项目说明
+├── README.md
 ├── install.sh                        # 一键安装
 │
 ├── skills/
 │   ├── 高校信息检索/                  # 通用查询
 │   ├── 择校分析/                      # 学生场景
 │   ├── 校招助手/                      # HR 专用
-│   ├── 产粮地图/                      # 人才分析
+│   ├── 产粮地图/                      # 人才产出地图（三级定位）
+│   │   ├── SKILL.md
+│   │   └── scripts/                  # 指标计算 + 排名生成
 │   └── 学术猎头/                      # 学术人才发现
-│       ├── SKILL.md                  # 5 大能力指令
+│       ├── SKILL.md
 │       └── references/               # 会议/API/学校映射
 │
-├── data/
-│   ├── universities.db               # 高校数据
-│   ├── disciplines.csv               # 学科评估
-│   ├── templates/                    # 数据模板
-│   └── rank-insight/                 # 产粮地图数据
+├── data/                             # 公开数据 + 模板
 │
-├── scripts/
-│   ├── import/                       # 数据导入
-│   ├── update/                       # 数据更新
-│   ├── backup/                       # 备份恢复
-│   └── generate_report.py            # 报告生成
+├── scripts/                          # 数据管理脚本
 │
-└── docs/
-    └── pages/                        # 本地 HTML 数据看板
-        ├── index.html                # 导航入口
-        ├── university-search.html    # 🏛️ 高校信息检索
-        ├── academic-headhunter.html  # 🔬 学术猎头
-        └── data/                     # 内嵌数据
+└── docs/pages/                       # 本地 HTML 看板
+    ├── index.html
+    ├── university-search.html        # 🏛️ 高校信息检索
+    └── academic-headhunter.html      # 🔬 学术猎头
 ```
 
 ---
@@ -364,4 +319,3 @@ university-insight/
 - 💡 **功能建议** — 有新查询场景或数据维度的想法？欢迎讨论
 - 🌍 **国际化** — 帮助补充更多国家/地区的高校数据
 - 🏫 **校企合作** — 高校/教育机构/招聘平台的数据合作
-- 📝 **文档翻译** — 帮助翻译或优化多语言文档
