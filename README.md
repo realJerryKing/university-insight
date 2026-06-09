@@ -4,7 +4,7 @@
 
 **337 所高校 · 5 大 Skill · 三级人才定位 · 学术猎头 · 本地 HTML 看板**
 
-[![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/MRLMRML/JerryKing-s-Trove)
+[![收录于 JerryKing's Trove](https://img.shields.io/badge/收录于-JerryKing's%20Trove-blue)](https://github.com/realJerryKing/JerryKing-s-Trove)
 [![OpenCode](https://img.shields.io/badge/OpenCode-Compatible-blue.svg)](https://github.com/sst/opencode)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Compatible-purple.svg)](https://docs.anthropic.com/en/docs/claude-code)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -17,7 +17,7 @@
 
 ## 📢 项目简介
 
-本项目是 [全球高校信息检索 Skill](https://github.com/MRLMRML/university-info-skill) 的升级版，在原有 3 个 Skill 的基础上新增了**产粮地图**和**学术猎头**，并配套了本地 HTML 数据看板。
+本项目是 [全球高校信息检索 Skill](https://github.com/realJerryKing/university-info-skill) 的升级版，在原有 3 个 Skill 的基础上新增了**产粮地图**和**学术猎头**，并配套了本地 HTML 数据看板。
 
 **核心能力：**
 
@@ -33,7 +33,7 @@
 
 ```bash
 mkdir -p ~/.opencode/skills
-git clone https://github.com/MRLMRML/university-insight.git /tmp/university-insight
+git clone https://github.com/realJerryKing/university-insight.git /tmp/university-insight
 cp -r /tmp/university-insight ~/.opencode/skills/university-insight
 bash ~/.opencode/skills/university-insight/install.sh
 ```
